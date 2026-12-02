@@ -1,0 +1,511 @@
+{
+    "_comment": "Images pour la suite du jeu (proposées par Claude, pas encore branchées) : boîtes à ouvrir version enfants (crate-*), paquets de pièces et de gemmes, icônes d'interface et bonus (ui-*), mascotte (une caisse vivante, mascot-*), badges des 20 séries de content/kids-items.json (badge-*). python scripts/art/generate.py --content content/future-art.json --workflow scripts/art/workflow_qwen_fast.json --variants 1, puis --pick <id>=1 (art/future/<id>.webp).",
+    "template": "A stylized 3D cartoon game icon of a collectible item for a children's collecting game: {scene} Cute and friendly, made for young children, chunky toy-like simplified proportions, slightly exaggerated rounded shapes, smooth clay-like matte materials with soft highlights, soft studio lighting from the top left, gentle shading, crisp clean silhouette, low detail, bright cheerful colors, not realistic, not a product photo. A single object, three-quarter view, centered, the whole object inside the frame filling about 80% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the object. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.",
+    "templates": {
+        "f-m": "A stylized 3D cartoon game icon of a collectible item for a children's collecting game: {scene} Cute and friendly, made for young children, chunky toy-like simplified proportions, slightly exaggerated rounded shapes, smooth clay-like matte materials with soft highlights, soft studio lighting from the top left, gentle shading, crisp clean silhouette, low detail, bright cheerful colors, not realistic, not a product photo. A single object, three-quarter view, centered, the whole object inside the frame filling about 80% of it, opaque (nothing see-through), on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the object. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark."
+    },
+    "negative": "text, letters, numbers, logo, brand, watermark, signature, frame, border, background scenery, shadow, glow, halo, multiple objects, cropped, blurry, deformed, scary, creepy, violent, weapon, realistic, photorealistic, product photo, gradient background, vignette, spotlight, transparent glass",
+    "kinds": {
+        "f": {
+            "size": [1024, 1024],
+            "out": [512, 512],
+            "dir": "art/future",
+            "max": 60000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "f-m": {
+            "size": [1024, 1024],
+            "out": [512, 512],
+            "dir": "art/future",
+            "max": 60000,
+            "alpha": true,
+            "key": [255, 0, 255]
+        }
+    },
+    "items": [
+        {
+            "id": "crate-wood",
+            "kind": "f-m",
+            "group": "crate",
+            "name": "crate-wood",
+            "scene": "a small wooden toy crate with a big rounded lid and a cute yellow star sticker, closed."
+        },
+        {
+            "id": "crate-gift",
+            "kind": "f",
+            "group": "crate",
+            "name": "crate-gift",
+            "scene": "a pink gift box with a big fluffy white ribbon bow, closed."
+        },
+        {
+            "id": "crate-star",
+            "kind": "f",
+            "group": "crate",
+            "name": "crate-star",
+            "scene": "a sky blue box covered in little yellow stars with a star-shaped clasp, closed."
+        },
+        {
+            "id": "crate-candy",
+            "kind": "f",
+            "group": "crate",
+            "name": "crate-candy",
+            "scene": "a round candy tin striped pink and white like a lollipop, closed."
+        },
+        {
+            "id": "crate-toy",
+            "kind": "f",
+            "group": "crate",
+            "name": "crate-toy",
+            "scene": "a red and yellow toy chest with rounded corners and a smiling face on the front, closed."
+        },
+        {
+            "id": "crate-space",
+            "kind": "f",
+            "group": "crate",
+            "name": "crate-space",
+            "scene": "a white and orange space capsule box with a round porthole, closed."
+        },
+        {
+            "id": "crate-ocean",
+            "kind": "f",
+            "group": "crate",
+            "name": "crate-ocean",
+            "scene": "a box shaped like a big pink seashell, closed."
+        },
+        {
+            "id": "crate-magic",
+            "kind": "f",
+            "group": "crate",
+            "name": "crate-magic",
+            "scene": "a lavender box with a moon and stars pattern and a glowing keyhole, closed."
+        },
+        {
+            "id": "crate-gold",
+            "kind": "f",
+            "group": "crate",
+            "name": "crate-gold",
+            "scene": "a shiny golden treasure chest with rounded corners and pink gems, closed."
+        },
+        {
+            "id": "crate-holo",
+            "kind": "f-m",
+            "group": "crate",
+            "name": "crate-holo",
+            "scene": "an iridescent holographic rainbow box with soft pastel reflections and a pearl clasp, closed."
+        },
+        {
+            "id": "crate-open",
+            "kind": "f-m",
+            "group": "crate",
+            "name": "crate-open",
+            "scene": "a wooden toy chest wide open with warm golden sparkles and light coming out of it."
+        },
+        {
+            "id": "coins-few",
+            "kind": "f-m",
+            "group": "pack",
+            "name": "coins-few",
+            "scene": "three shiny gold coins with a star stamped on them, stacked."
+        },
+        {
+            "id": "coins-bag",
+            "kind": "f",
+            "group": "pack",
+            "name": "coins-bag",
+            "scene": "a small cloth bag tied with a ribbon, full of gold star coins spilling out."
+        },
+        {
+            "id": "coins-chest",
+            "kind": "f",
+            "group": "pack",
+            "name": "coins-chest",
+            "scene": "a small open treasure chest overflowing with gold star coins."
+        },
+        {
+            "id": "gem-one",
+            "kind": "f",
+            "group": "pack",
+            "name": "gem-one",
+            "scene": "a single big pink heart-shaped gem."
+        },
+        {
+            "id": "gems-pile",
+            "kind": "f",
+            "group": "pack",
+            "name": "gems-pile",
+            "scene": "a little pile of colorful gems: pink, blue and yellow."
+        },
+        {
+            "id": "gems-chest",
+            "kind": "f",
+            "group": "pack",
+            "name": "gems-chest",
+            "scene": "a small open chest full of shiny pink, blue and yellow gems."
+        },
+        {
+            "id": "ui-gift",
+            "kind": "f",
+            "group": "ui",
+            "name": "ui-gift",
+            "scene": "a daily present: a red gift box with a yellow ribbon and a little tag."
+        },
+        {
+            "id": "ui-calendar",
+            "kind": "f-m",
+            "group": "ui",
+            "name": "ui-calendar",
+            "scene": "a cute desk calendar page with a big red ring and a gold star sticker."
+        },
+        {
+            "id": "ui-heart",
+            "kind": "f",
+            "group": "ui",
+            "name": "ui-heart",
+            "scene": "a big glossy red heart, plump and happy."
+        },
+        {
+            "id": "ui-bolt",
+            "kind": "f-m",
+            "group": "ui",
+            "name": "ui-bolt",
+            "scene": "a chunky yellow lightning bolt for energy."
+        },
+        {
+            "id": "ui-clock",
+            "kind": "f",
+            "group": "ui",
+            "name": "ui-clock",
+            "scene": "a round pink alarm clock with two little bells."
+        },
+        {
+            "id": "ui-hourglass",
+            "kind": "f",
+            "group": "ui",
+            "name": "ui-hourglass",
+            "scene": "a wooden hourglass with pink sand."
+        },
+        {
+            "id": "ui-magnifier",
+            "kind": "f",
+            "group": "ui",
+            "name": "ui-magnifier",
+            "scene": "a magnifying glass with a chunky yellow handle and a clear light blue glass lens, for a hint."
+        },
+        {
+            "id": "ui-shuffle",
+            "kind": "f",
+            "group": "ui",
+            "name": "ui-shuffle",
+            "scene": "two chunky curved arrows chasing each other in a circle, orange and blue, for shuffle."
+        },
+        {
+            "id": "ui-hammer",
+            "kind": "f",
+            "group": "ui",
+            "name": "ui-hammer",
+            "scene": "a soft toy hammer with a red head and a yellow handle."
+        },
+        {
+            "id": "ui-wand",
+            "kind": "f",
+            "group": "ui",
+            "name": "ui-wand",
+            "scene": "a magic wand with a pink star on top and sparkles."
+        },
+        {
+            "id": "ui-rainbowball",
+            "kind": "f-m",
+            "group": "ui",
+            "name": "ui-rainbowball",
+            "scene": "a glossy rainbow ball that glows softly, a special booster."
+        },
+        {
+            "id": "ui-firework",
+            "kind": "f",
+            "group": "ui",
+            "name": "ui-firework",
+            "scene": "a cute party popper bursting with colorful confetti."
+        },
+        {
+            "id": "ui-lock",
+            "kind": "f-m",
+            "group": "ui",
+            "name": "ui-lock",
+            "scene": "a chunky golden padlock, closed."
+        },
+        {
+            "id": "ui-unlock",
+            "kind": "f-m",
+            "group": "ui",
+            "name": "ui-unlock",
+            "scene": "a chunky golden padlock, open."
+        },
+        {
+            "id": "ui-bell",
+            "kind": "f-m",
+            "group": "ui",
+            "name": "ui-bell",
+            "scene": "a golden notification bell with a little red ribbon."
+        },
+        {
+            "id": "ui-gear",
+            "kind": "f",
+            "group": "ui",
+            "name": "ui-gear",
+            "scene": "a chunky light blue settings gear."
+        },
+        {
+            "id": "ui-speaker",
+            "kind": "f",
+            "group": "ui",
+            "name": "ui-speaker",
+            "scene": "a round pink speaker with sound waves."
+        },
+        {
+            "id": "ui-trophy",
+            "kind": "f-m",
+            "group": "ui",
+            "name": "ui-trophy",
+            "scene": "a golden trophy cup with a star."
+        },
+        {
+            "id": "ui-medal-gold",
+            "kind": "f-m",
+            "group": "ui",
+            "name": "ui-medal-gold",
+            "scene": "a gold medal with a star and a blue ribbon."
+        },
+        {
+            "id": "ui-medal-silver",
+            "kind": "f-m",
+            "group": "ui",
+            "name": "ui-medal-silver",
+            "scene": "a silver medal with a star and a red ribbon."
+        },
+        {
+            "id": "ui-medal-bronze",
+            "kind": "f-m",
+            "group": "ui",
+            "name": "ui-medal-bronze",
+            "scene": "a bronze medal with a star and a green ribbon."
+        },
+        {
+            "id": "ui-crown",
+            "kind": "f",
+            "group": "ui",
+            "name": "ui-crown",
+            "scene": "a small golden crown with three pink gems."
+        },
+        {
+            "id": "ui-scroll",
+            "kind": "f-m",
+            "group": "ui",
+            "name": "ui-scroll",
+            "scene": "a rolled parchment scroll tied with a red ribbon, for missions."
+        },
+        {
+            "id": "ui-map",
+            "kind": "f-m",
+            "group": "ui",
+            "name": "ui-map",
+            "scene": "a folded treasure map with a red dotted path."
+        },
+        {
+            "id": "ui-album",
+            "kind": "f-m",
+            "group": "ui",
+            "name": "ui-album",
+            "scene": "a thick photo album for a collection, blue cover with a gold star."
+        },
+        {
+            "id": "ui-friends",
+            "kind": "f",
+            "group": "ui",
+            "name": "ui-friends",
+            "scene": "two cute round smiling balls side by side, one pink and one blue, touching."
+        },
+        {
+            "id": "mascot-wave",
+            "kind": "f",
+            "group": "mascot",
+            "name": "mascot-wave",
+            "scene": "the same cute living toy crate mascot waving hello with one tiny arm, light wood and pink accents."
+        },
+        {
+            "id": "mascot-wow",
+            "kind": "f-m",
+            "group": "mascot",
+            "name": "mascot-wow",
+            "scene": "the same cute living toy crate mascot amazed, mouth open in a big O, sparkles around, light wood and pink accents."
+        },
+        {
+            "id": "mascot-party",
+            "kind": "f-m",
+            "group": "mascot",
+            "name": "mascot-party",
+            "scene": "the same cute living toy crate mascot celebrating with both arms up, confetti around, light wood and pink accents."
+        },
+        {
+            "id": "mascot-sleep",
+            "kind": "f-m",
+            "group": "mascot",
+            "name": "mascot-sleep",
+            "scene": "a cute living toy crate mascot: a light wooden crate body with pink corner caps, big friendly eyes, tiny arms and legs, sleeping peacefully with closed eyes, a little blue Z floating above."
+        },
+        {
+            "id": "mascot-sad",
+            "kind": "f-m",
+            "group": "mascot",
+            "name": "mascot-sad",
+            "scene": "a cute living toy crate mascot: a light wooden crate body with pink corner caps, big friendly eyes, tiny arms and legs, looking a little sad, with one tiny tear."
+        },
+        {
+            "id": "mascot-think",
+            "kind": "f-m",
+            "group": "mascot",
+            "name": "mascot-think",
+            "scene": "a cute living toy crate mascot: a light wooden crate body with pink corner caps, big friendly eyes, tiny arms and legs, thinking, one tiny hand on its chin."
+        },
+        {
+            "id": "badge-sweets",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-sweets",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a swirly lollipop."
+        },
+        {
+            "id": "badge-fruits",
+            "kind": "f-m",
+            "group": "badge",
+            "name": "badge-fruits",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a red apple."
+        },
+        {
+            "id": "badge-snacks",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-snacks",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a pretzel."
+        },
+        {
+            "id": "badge-toys",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-toys",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a rubber duck."
+        },
+        {
+            "id": "badge-plush",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-plush",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a teddy bear head."
+        },
+        {
+            "id": "badge-school",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-school",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a pencil."
+        },
+        {
+            "id": "badge-music",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-music",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a music note."
+        },
+        {
+            "id": "badge-sport",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-sport",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a soccer ball."
+        },
+        {
+            "id": "badge-beach",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-beach",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a sun with sunglasses."
+        },
+        {
+            "id": "badge-winter",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-winter",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a snowflake."
+        },
+        {
+            "id": "badge-garden",
+            "kind": "f-m",
+            "group": "badge",
+            "name": "badge-garden",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a sunflower."
+        },
+        {
+            "id": "badge-animals",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-animals",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a paw print."
+        },
+        {
+            "id": "badge-ocean",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-ocean",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a wave."
+        },
+        {
+            "id": "badge-space",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-space",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a rocket."
+        },
+        {
+            "id": "badge-dinos",
+            "kind": "f-m",
+            "group": "badge",
+            "name": "badge-dinos",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a dinosaur footprint."
+        },
+        {
+            "id": "badge-vehicles",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-vehicles",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a toy car."
+        },
+        {
+            "id": "badge-magic",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-magic",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a magic wand."
+        },
+        {
+            "id": "badge-kitchen",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-kitchen",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a chef's hat."
+        },
+        {
+            "id": "badge-crafts",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-crafts",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a paintbrush."
+        },
+        {
+            "id": "badge-treasure",
+            "kind": "f",
+            "group": "badge",
+            "name": "badge-treasure",
+            "scene": "a round collection badge with a thick colorful rim and, in the middle, a diamond."
+        }
+    ]
+}

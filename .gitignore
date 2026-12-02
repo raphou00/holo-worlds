@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+__pycache__/
+
+# Next.js / outillage
+.next/
+next-env.d.ts
+tsconfig.tsbuildinfo
+test-results/
+
+# Génération des images (scripts/art/) : les essais à relire, l'environnement Python.
+art-review*/
+.venv-art/
+
+# App mobile (Capacitor) : le build exporté, refait par `bun run app:build`.
+/out/

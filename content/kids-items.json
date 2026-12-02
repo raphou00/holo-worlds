@@ -1,0 +1,2362 @@
+{
+    "_comment": "Holo Worlds pour les tout-petits (PEGI 3, App Store 4+) : 248 objets à collectionner, sans casino, tabac, alcool, argent, arme ni rien d'effrayant. Style (27 novembre 2026) : 3D peinte de jeu mobile, contour épais bleu marine (#1b2f6b, la couleur des contours de texte de royaume.css), à la place de l'ancienne 3D en pâte à modeler brillante ; les objets marqués \"redo\" ont encore une image de l'ancien style. Images : python scripts/art/generate.py --content content/kids-items.json --workflow scripts/art/workflow_qwen_hq.json --variants 1 (sans id : tous les objets sans image ou marqués redo), puis --pick <id>=1 (détourage, art/kids/<id>.webp, retire la marque redo ; puis bun run items:doc). Les objets avec du vert sont dessinés sur fond magenta (kind item-m). Qualité (28 novembre 2026) : workflow_qwen_hq.json (50 étapes, environ 3 min par image) ; des descriptions courtes donnent des objets plus propres que des longues. Un objet violet ou rose ne va pas sur fond magenta (le détourage le troue), un objet vert pas sur fond vert.",
+    "template": "A stylized 3D game icon of a collectible item for a children's mobile collecting game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes with slightly exaggerated proportions, cute and friendly, made for young children, hand-painted textures with soft color gradients, matte painted surfaces (not glossy plastic, not clay), strong soft key light from the top left, a warm rim light along the edges, bold saturated cheerful colors, very low detail: simple shapes, broad smooth areas of color, only the few details that make the object recognizable, not realistic, not a product photo. A thick, even, dark navy blue (#1b2f6b) outline all around the silhouette, like a cartoon game sticker, with thinner navy lines on the main inner shapes. A single object, three-quarter view, centered, the whole object inside the frame filling about 80% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the object. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.",
+    "templates": {
+        "item-m": "A stylized 3D game icon of a collectible item for a children's mobile collecting game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes with slightly exaggerated proportions, cute and friendly, made for young children, hand-painted textures with soft color gradients, matte painted surfaces (not glossy plastic, not clay), strong soft key light from the top left, a warm rim light along the edges, bold saturated cheerful colors, very low detail: simple shapes, broad smooth areas of color, only the few details that make the object recognizable, not realistic, not a product photo. A thick, even, dark navy blue (#1b2f6b) outline all around the silhouette, like a cartoon game sticker, with thinner navy lines on the main inner shapes. A single object, three-quarter view, centered, the whole object inside the frame filling about 80% of it, opaque (nothing see-through), on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the object. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark."
+    },
+    "negative": "text, letters, numbers, logo, brand, watermark, signature, frame, border, background scenery, ground, shadow, glow, halo, multiple objects, intricate details, fine textures, many small parts, cropped, blurry, deformed, scary, creepy, violent, weapon, realistic, photorealistic, product photo, glossy plastic, shiny reflections, clay render, gradient background, vignette, spotlight, transparent glass",
+    "kinds": {
+        "item": {
+            "size": [1024, 1024],
+            "out": [512, 512],
+            "dir": "art/kids",
+            "max": 60000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "item-m": {
+            "size": [1024, 1024],
+            "out": [512, 512],
+            "dir": "art/kids",
+            "max": 60000,
+            "alpha": true,
+            "key": [255, 0, 255]
+        }
+    },
+    "series": [
+        {
+            "id": "sweets",
+            "fr": "Bonbons",
+            "en": "Sweets"
+        },
+        {
+            "id": "fruits",
+            "fr": "Fruits",
+            "en": "Fruits"
+        },
+        {
+            "id": "snacks",
+            "fr": "Goûter",
+            "en": "Snack time"
+        },
+        {
+            "id": "toys",
+            "fr": "Jouets",
+            "en": "Toys"
+        },
+        {
+            "id": "plush",
+            "fr": "Peluches",
+            "en": "Plushies"
+        },
+        {
+            "id": "school",
+            "fr": "École",
+            "en": "School"
+        },
+        {
+            "id": "music",
+            "fr": "Musique",
+            "en": "Music"
+        },
+        {
+            "id": "sport",
+            "fr": "Sport",
+            "en": "Sports"
+        },
+        {
+            "id": "beach",
+            "fr": "Plage",
+            "en": "Beach"
+        },
+        {
+            "id": "winter",
+            "fr": "Hiver",
+            "en": "Winter"
+        },
+        {
+            "id": "garden",
+            "fr": "Jardin",
+            "en": "Garden"
+        },
+        {
+            "id": "animals",
+            "fr": "Animaux",
+            "en": "Animals"
+        },
+        {
+            "id": "ocean",
+            "fr": "Océan",
+            "en": "Ocean"
+        },
+        {
+            "id": "space",
+            "fr": "Espace",
+            "en": "Space"
+        },
+        {
+            "id": "dinos",
+            "fr": "Dinosaures",
+            "en": "Dinosaurs"
+        },
+        {
+            "id": "vehicles",
+            "fr": "Véhicules",
+            "en": "Vehicles"
+        },
+        {
+            "id": "magic",
+            "fr": "Contes et magie",
+            "en": "Fairy tales"
+        },
+        {
+            "id": "kitchen",
+            "fr": "Cuisine",
+            "en": "Kitchen"
+        },
+        {
+            "id": "crafts",
+            "fr": "Arts plastiques",
+            "en": "Arts and crafts"
+        },
+        {
+            "id": "treasure",
+            "fr": "Trésors",
+            "en": "Treasures"
+        }
+    ],
+    "items": [
+        {
+            "id": "lollipop",
+            "kind": "item",
+            "series": "sweets",
+            "rarity": "c",
+            "name": "Sucette",
+            "en": "Lollipop",
+            "scene": "a round swirl lollipop with pink and white spirals on a white stick."
+        },
+        {
+            "id": "candy",
+            "kind": "item",
+            "series": "sweets",
+            "rarity": "c",
+            "name": "Bonbon",
+            "en": "Wrapped candy",
+            "scene": "a round pink candy in a shiny pink wrapper twisted at both ends."
+        },
+        {
+            "id": "gummybear",
+            "kind": "item",
+            "series": "sweets",
+            "rarity": "c",
+            "name": "Ourson gélifié",
+            "en": "Gummy bear",
+            "scene": "a single red gummy bear sitting, smooth and opaque."
+        },
+        {
+            "id": "cupcake",
+            "kind": "item",
+            "series": "sweets",
+            "rarity": "c",
+            "name": "Cupcake",
+            "en": "Cupcake",
+            "scene": "a cupcake with swirly pink frosting, pink, yellow and blue sprinkles and a cherry on top, in a blue paper cup."
+        },
+        {
+            "id": "donut",
+            "kind": "item-m",
+            "series": "sweets",
+            "rarity": "c",
+            "name": "Beignet",
+            "en": "Donut",
+            "scene": "a round donut with pink icing and pink, yellow and blue sprinkles."
+        },
+        {
+            "id": "macaron",
+            "kind": "item",
+            "series": "sweets",
+            "rarity": "u",
+            "name": "Macarons",
+            "en": "Macarons",
+            "scene": "a stack of three macarons in pink, yellow and lavender."
+        },
+        {
+            "id": "icecream",
+            "kind": "item",
+            "series": "sweets",
+            "rarity": "u",
+            "name": "Cornet de glace",
+            "en": "Ice cream cone",
+            "scene": "a waffle cone with a strawberry scoop and a vanilla scoop and a cherry on top."
+        },
+        {
+            "id": "cottoncandy",
+            "kind": "item",
+            "series": "sweets",
+            "rarity": "u",
+            "name": "Barbe à papa",
+            "en": "Cotton candy",
+            "scene": "a fluffy pink and light blue cotton candy on a white paper stick."
+        },
+        {
+            "id": "chocobar",
+            "kind": "item",
+            "series": "sweets",
+            "rarity": "r",
+            "name": "Tablette de chocolat",
+            "en": "Chocolate bar",
+            "scene": "a chocolate bar partly unwrapped from shiny purple foil, a few squares showing, no writing."
+        },
+        {
+            "id": "candyjar",
+            "kind": "item",
+            "series": "sweets",
+            "rarity": "r",
+            "name": "Bocal de bonbons",
+            "en": "Candy jar",
+            "scene": "a round jar with a red lid, filled to the top with colorful round candies, the candies fill the whole jar so nothing behind it shows through."
+        },
+        {
+            "id": "birthdaycake",
+            "kind": "item",
+            "series": "sweets",
+            "rarity": "e",
+            "name": "Gâteau d'anniversaire",
+            "en": "Birthday cake",
+            "scene": "a three-layer birthday cake with pink frosting, white drips and three small lit candles."
+        },
+        {
+            "id": "gingerhouse",
+            "kind": "item",
+            "series": "sweets",
+            "rarity": "e",
+            "name": "Maison en pain d'épices",
+            "en": "Gingerbread house",
+            "scene": "a small gingerbread house with white icing on the roof and red and white candy decorations."
+        },
+        {
+            "id": "rainbowlolly",
+            "kind": "item-m",
+            "series": "sweets",
+            "rarity": "l",
+            "name": "Sucette arc-en-ciel",
+            "en": "Rainbow lollipop",
+            "scene": "a round rainbow swirl lollipop on a white stick."
+        },
+        {
+            "id": "strawberry",
+            "kind": "item-m",
+            "series": "fruits",
+            "rarity": "c",
+            "name": "Fraise",
+            "en": "Strawberry",
+            "scene": "a big red strawberry with tiny seeds and small green leaves on top."
+        },
+        {
+            "id": "banana",
+            "kind": "item",
+            "series": "fruits",
+            "rarity": "c",
+            "name": "Banane",
+            "en": "Banana",
+            "scene": "a ripe yellow banana."
+        },
+        {
+            "id": "apple",
+            "kind": "item-m",
+            "series": "fruits",
+            "rarity": "c",
+            "name": "Pomme",
+            "en": "Apple",
+            "scene": "a shiny red apple with a brown stem and one small green leaf."
+        },
+        {
+            "id": "orange",
+            "kind": "item-m",
+            "series": "fruits",
+            "rarity": "c",
+            "name": "Orange",
+            "en": "Orange",
+            "scene": "a round orange with a brown stem and one small green leaf."
+        },
+        {
+            "id": "cherries",
+            "kind": "item-m",
+            "series": "fruits",
+            "rarity": "c",
+            "name": "Cerises",
+            "en": "Cherries",
+            "scene": "two red cherries joined by their brown stems."
+        },
+        {
+            "id": "grapes",
+            "kind": "item",
+            "series": "fruits",
+            "rarity": "u",
+            "name": "Raisin",
+            "en": "Grapes",
+            "scene": "a bunch of round purple grapes with a brown stem."
+        },
+        {
+            "id": "pineapple",
+            "kind": "item-m",
+            "series": "fruits",
+            "rarity": "u",
+            "name": "Ananas",
+            "en": "Pineapple",
+            "scene": "a golden pineapple with its spiky green crown."
+        },
+        {
+            "id": "watermelon",
+            "kind": "item-m",
+            "series": "fruits",
+            "rarity": "u",
+            "name": "Pastèque",
+            "en": "Watermelon",
+            "scene": "a triangle slice of watermelon, red flesh with black seeds and a green rind."
+        },
+        {
+            "id": "coconut",
+            "kind": "item",
+            "series": "fruits",
+            "rarity": "r",
+            "name": "Noix de coco",
+            "en": "Coconut",
+            "scene": "a brown coconut cut in half showing its white flesh."
+        },
+        {
+            "id": "fruitbasket",
+            "kind": "item-m",
+            "series": "fruits",
+            "rarity": "r",
+            "name": "Panier de fruits",
+            "en": "Fruit basket",
+            "scene": "a wicker basket filled with red apples, yellow bananas and oranges."
+        },
+        {
+            "id": "dragonfruit",
+            "kind": "item",
+            "series": "fruits",
+            "rarity": "e",
+            "name": "Fruit du dragon",
+            "en": "Dragon fruit",
+            "scene": "a pink dragon fruit cut in half, white flesh with tiny black seeds."
+        },
+        {
+            "id": "goldenapple",
+            "kind": "item",
+            "series": "fruits",
+            "rarity": "l",
+            "name": "Pomme d'or",
+            "en": "Golden apple",
+            "scene": "an apple made of polished gold with a golden leaf."
+        },
+        {
+            "id": "cookie",
+            "kind": "item",
+            "series": "snacks",
+            "rarity": "c",
+            "name": "Cookie",
+            "en": "Cookie",
+            "scene": "a round chocolate chip cookie."
+        },
+        {
+            "id": "pretzel",
+            "kind": "item",
+            "series": "snacks",
+            "rarity": "c",
+            "name": "Bretzel",
+            "en": "Pretzel",
+            "scene": "a soft golden-brown pretzel with a few salt grains."
+        },
+        {
+            "id": "popcorn",
+            "kind": "item",
+            "series": "snacks",
+            "rarity": "c",
+            "name": "Pop-corn",
+            "en": "Popcorn",
+            "scene": "a red and white striped paper box overflowing with popcorn, no writing."
+        },
+        {
+            "id": "juicebox",
+            "kind": "item",
+            "series": "snacks",
+            "rarity": "c",
+            "name": "Brique de jus",
+            "en": "Juice box",
+            "scene": "a small orange juice box with a bendy straw, a simple orange drawn on it, no writing."
+        },
+        {
+            "id": "croissant",
+            "kind": "item",
+            "series": "snacks",
+            "rarity": "c",
+            "name": "Croissant",
+            "en": "Croissant",
+            "scene": "a golden flaky croissant."
+        },
+        {
+            "id": "pancakes",
+            "kind": "item",
+            "series": "snacks",
+            "rarity": "u",
+            "name": "Pancakes",
+            "en": "Pancakes",
+            "scene": "a stack of three pancakes with a pat of butter and maple syrup dripping down."
+        },
+        {
+            "id": "pizza",
+            "kind": "item",
+            "series": "snacks",
+            "rarity": "u",
+            "name": "Part de pizza",
+            "en": "Pizza slice",
+            "scene": "a triangle slice of cheese pizza with round red tomato slices."
+        },
+        {
+            "id": "sandwich",
+            "kind": "item-m",
+            "series": "snacks",
+            "rarity": "u",
+            "name": "Sandwich",
+            "en": "Sandwich",
+            "scene": "a simple triangle sandwich seen from the side: two golden toast slices with a thin layer of green lettuce, red tomato and yellow cheese between them."
+        },
+        {
+            "id": "milkshake",
+            "kind": "item",
+            "series": "snacks",
+            "rarity": "r",
+            "name": "Milk-shake",
+            "en": "Milkshake",
+            "scene": "a pink strawberry milkshake in a tall opaque cup with whipped cream, a cherry and a striped straw."
+        },
+        {
+            "id": "lunchbox",
+            "kind": "item",
+            "series": "snacks",
+            "rarity": "r",
+            "name": "Boîte à goûter",
+            "en": "Lunch box",
+            "scene": "a sky blue lunch box with a handle and a small star sticker."
+        },
+        {
+            "id": "picnicbasket",
+            "kind": "item",
+            "series": "snacks",
+            "rarity": "e",
+            "name": "Panier de pique-nique",
+            "en": "Picnic basket",
+            "scene": "a wicker picnic basket with a red and white checkered cloth peeking out."
+        },
+        {
+            "id": "honeypot",
+            "kind": "item",
+            "series": "snacks",
+            "rarity": "l",
+            "name": "Pot de miel d'or",
+            "en": "Golden honey pot",
+            "scene": "a golden honey pot overflowing with honey, a wooden honey dipper resting on it."
+        },
+        {
+            "id": "yoyo",
+            "kind": "item",
+            "series": "toys",
+            "rarity": "c",
+            "name": "Yo-yo",
+            "en": "Yo-yo",
+            "scene": "a yo-yo seen at an angle: two round halves, one red and one yellow, joined in the middle, with a white string hanging down from it ending in a small finger loop."
+        },
+        {
+            "id": "spinningtop",
+            "kind": "item",
+            "series": "toys",
+            "rarity": "c",
+            "name": "Toupie",
+            "en": "Spinning top",
+            "scene": "a wooden spinning top with red, yellow and blue stripes."
+        },
+        {
+            "id": "rubberduck",
+            "kind": "item",
+            "series": "toys",
+            "rarity": "c",
+            "name": "Canard de bain",
+            "en": "Rubber duck",
+            "scene": "a yellow rubber duck with an orange beak."
+        },
+        {
+            "id": "bouncyball",
+            "kind": "item",
+            "series": "toys",
+            "rarity": "c",
+            "name": "Balle rebondissante",
+            "en": "Bouncy ball",
+            "scene": "a shiny bouncy ball with red, yellow and blue swirls."
+        },
+        {
+            "id": "buildingbricks",
+            "kind": "item",
+            "series": "toys",
+            "rarity": "c",
+            "name": "Brique de construction",
+            "en": "Building brick",
+            "scene": "one single chunky red toy building brick, a long rectangular block two studs wide and four studs long, with exactly eight big round studs on top in two rows of four, all plain uniform red, generic."
+        },
+        {
+            "id": "kite",
+            "kind": "item-m",
+            "series": "toys",
+            "rarity": "u",
+            "name": "Cerf-volant",
+            "en": "Kite",
+            "scene": "a diamond-shaped kite split into red and yellow quarters, with a wavy string tail carrying three small red bows."
+        },
+        {
+            "id": "puzzlecube",
+            "kind": "item-m",
+            "series": "toys",
+            "rarity": "u",
+            "name": "Cube casse-tête",
+            "en": "Puzzle cube",
+            "scene": "a colorful toy cube, each side a different color."
+        },
+        {
+            "id": "toytrain",
+            "kind": "item",
+            "series": "toys",
+            "rarity": "u",
+            "name": "Petit train en bois",
+            "en": "Wooden toy train",
+            "scene": "a wooden toy train engine painted red and blue with round wheels."
+        },
+        {
+            "id": "robot",
+            "kind": "item",
+            "series": "toys",
+            "rarity": "r",
+            "name": "Robot jouet",
+            "en": "Toy robot",
+            "scene": "a cute round toy robot, silver and blue, simple."
+        },
+        {
+            "id": "rockinghorse",
+            "kind": "item-m",
+            "series": "toys",
+            "rarity": "r",
+            "name": "Cheval à bascule",
+            "en": "Rocking horse",
+            "scene": "a wooden rocking horse painted white with a red saddle and a yellow mane."
+        },
+        {
+            "id": "dollhouse",
+            "kind": "item",
+            "series": "toys",
+            "rarity": "e",
+            "name": "Maison de poupée",
+            "en": "Dollhouse",
+            "scene": "a small pink dollhouse with white windows and a purple roof."
+        },
+        {
+            "id": "musicbox",
+            "kind": "item",
+            "series": "toys",
+            "rarity": "e",
+            "name": "Boîte à musique",
+            "en": "Music box",
+            "scene": "an open music box in pink and gold with a tiny ballerina on top."
+        },
+        {
+            "id": "goldenrobot",
+            "kind": "item",
+            "series": "toys",
+            "rarity": "l",
+            "name": "Robot doré",
+            "en": "Golden robot",
+            "scene": "a friendly toy robot made of polished gold with glowing blue eyes."
+        },
+        {
+            "id": "teddybear",
+            "kind": "item",
+            "series": "plush",
+            "rarity": "c",
+            "name": "Ours en peluche",
+            "en": "Teddy bear",
+            "scene": "a brown teddy bear with a red bow tie."
+        },
+        {
+            "id": "plushbunny",
+            "kind": "item",
+            "series": "plush",
+            "rarity": "c",
+            "name": "Lapin en peluche",
+            "en": "Bunny plush",
+            "scene": "a soft white bunny plush with long floppy ears."
+        },
+        {
+            "id": "plushcat",
+            "kind": "item",
+            "series": "plush",
+            "rarity": "c",
+            "name": "Chat en peluche",
+            "en": "Cat plush",
+            "scene": "a soft orange cat plush sitting."
+        },
+        {
+            "id": "plushdog",
+            "kind": "item",
+            "series": "plush",
+            "rarity": "c",
+            "name": "Chien en peluche",
+            "en": "Puppy plush",
+            "scene": "a soft beige puppy plush with floppy brown ears."
+        },
+        {
+            "id": "plushpanda",
+            "kind": "item",
+            "series": "plush",
+            "rarity": "c",
+            "name": "Panda en peluche",
+            "en": "Panda plush",
+            "scene": "a soft black and white panda plush sitting."
+        },
+        {
+            "id": "plushpenguin",
+            "kind": "item",
+            "series": "plush",
+            "rarity": "u",
+            "name": "Pingouin en peluche",
+            "en": "Penguin plush",
+            "scene": "a soft penguin plush with a little red scarf."
+        },
+        {
+            "id": "plushfox",
+            "kind": "item",
+            "series": "plush",
+            "rarity": "u",
+            "name": "Renard en peluche",
+            "en": "Fox plush",
+            "scene": "a soft orange fox plush with a fluffy white-tipped tail."
+        },
+        {
+            "id": "plushelephant",
+            "kind": "item-m",
+            "series": "plush",
+            "rarity": "u",
+            "name": "Éléphant en peluche",
+            "en": "Elephant plush",
+            "scene": "a soft light blue elephant plush."
+        },
+        {
+            "id": "plushowl",
+            "kind": "item",
+            "series": "plush",
+            "rarity": "r",
+            "name": "Hibou en peluche",
+            "en": "Owl plush",
+            "scene": "a soft brown owl plush with big round eyes."
+        },
+        {
+            "id": "plushdino",
+            "kind": "item",
+            "series": "plush",
+            "rarity": "r",
+            "name": "Dinosaure en peluche",
+            "en": "Dino plush",
+            "scene": "a soft purple dinosaur plush with yellow spikes."
+        },
+        {
+            "id": "plushunicorn",
+            "kind": "item-m",
+            "series": "plush",
+            "rarity": "e",
+            "name": "Licorne en peluche",
+            "en": "Unicorn plush",
+            "scene": "a soft white unicorn plush with a rainbow mane and a golden horn."
+        },
+        {
+            "id": "plushdragon",
+            "kind": "item",
+            "series": "plush",
+            "rarity": "e",
+            "name": "Dragon en peluche",
+            "en": "Dragon plush",
+            "scene": "a soft red baby dragon plush with small yellow wings."
+        },
+        {
+            "id": "goldenteddy",
+            "kind": "item",
+            "series": "plush",
+            "rarity": "l",
+            "name": "Ours d'or",
+            "en": "Golden teddy",
+            "scene": "a teddy bear made of shiny golden fabric wearing a tiny crown."
+        },
+        {
+            "id": "pencil",
+            "kind": "item",
+            "series": "school",
+            "rarity": "c",
+            "name": "Crayon",
+            "en": "Pencil",
+            "scene": "a yellow pencil with a pink eraser and a sharpened tip."
+        },
+        {
+            "id": "colorpencils",
+            "kind": "item",
+            "series": "school",
+            "rarity": "c",
+            "name": "Crayons de couleur",
+            "en": "Colored pencils",
+            "scene": "a bundle of colored pencils in red, orange, yellow, blue and purple."
+        },
+        {
+            "id": "eraser",
+            "kind": "item",
+            "series": "school",
+            "rarity": "c",
+            "name": "Gomme",
+            "en": "Eraser",
+            "scene": "a pastel pink eraser shaped like a cloud."
+        },
+        {
+            "id": "sharpener",
+            "kind": "item",
+            "series": "school",
+            "rarity": "c",
+            "name": "Taille-crayon",
+            "en": "Pencil sharpener",
+            "scene": "a small red rectangular pencil sharpener with one round hole on the front and a small silver blade on top, on its own, no pencil."
+        },
+        {
+            "id": "gluestick",
+            "kind": "item",
+            "series": "school",
+            "rarity": "c",
+            "name": "Bâton de colle",
+            "en": "Glue stick",
+            "scene": "a glue stick with a purple cap, no writing."
+        },
+        {
+            "id": "notebook",
+            "kind": "item",
+            "series": "school",
+            "rarity": "u",
+            "name": "Cahier",
+            "en": "Notebook",
+            "scene": "a spiral notebook with a blue cover and a star sticker, no writing."
+        },
+        {
+            "id": "backpack",
+            "kind": "item",
+            "series": "school",
+            "rarity": "u",
+            "name": "Cartable",
+            "en": "School backpack",
+            "scene": "a red school backpack with front pockets."
+        },
+        {
+            "id": "pencilcase",
+            "kind": "item-m",
+            "series": "school",
+            "rarity": "u",
+            "name": "Trousse",
+            "en": "Pencil case",
+            "scene": "a zipped pencil case in soft orange fabric shaped like a cat, with two cat ears and a zipper along the top."
+        },
+        {
+            "id": "globe",
+            "kind": "item",
+            "series": "school",
+            "rarity": "r",
+            "name": "Globe terrestre",
+            "en": "Globe",
+            "scene": "a desk globe on a wooden stand, blue oceans and beige land."
+        },
+        {
+            "id": "microscope",
+            "kind": "item",
+            "series": "school",
+            "rarity": "r",
+            "name": "Microscope",
+            "en": "Microscope",
+            "scene": "a toy microscope in white and blue."
+        },
+        {
+            "id": "telescope",
+            "kind": "item",
+            "series": "school",
+            "rarity": "e",
+            "name": "Télescope",
+            "en": "Telescope",
+            "scene": "a toy telescope on a tripod, in blue with gold details."
+        },
+        {
+            "id": "goldenpencil",
+            "kind": "item-m",
+            "series": "school",
+            "rarity": "l",
+            "name": "Crayon d'or",
+            "en": "Golden pencil",
+            "scene": "a single pencil made of polished gold with a sparkling clear crystal tip, on its own, gold all over."
+        },
+        {
+            "id": "maracas",
+            "kind": "item",
+            "series": "music",
+            "rarity": "c",
+            "name": "Maracas",
+            "en": "Maracas",
+            "scene": "a pair of maracas painted with red and yellow stripes."
+        },
+        {
+            "id": "recorder",
+            "kind": "item",
+            "series": "music",
+            "rarity": "c",
+            "name": "Flûte à bec",
+            "en": "Recorder",
+            "scene": "a white recorder flute standing upright: a thin straight tube with a beak-shaped mouthpiece at the top, slightly wider at the bottom, a single row of small round holes on the front."
+        },
+        {
+            "id": "tambourine",
+            "kind": "item",
+            "series": "music",
+            "rarity": "c",
+            "name": "Tambourin",
+            "en": "Tambourine",
+            "scene": "a round wooden tambourine with small silver jingles."
+        },
+        {
+            "id": "triangle",
+            "kind": "item-m",
+            "series": "music",
+            "rarity": "c",
+            "name": "Triangle",
+            "en": "Triangle",
+            "scene": "a thin silver musical triangle instrument made of a smooth round metal rod, hanging from a small red string loop at its top corner, with a thin silver striker rod beside it."
+        },
+        {
+            "id": "xylophone",
+            "kind": "item-m",
+            "series": "music",
+            "rarity": "u",
+            "name": "Xylophone",
+            "en": "Xylophone",
+            "scene": "a toy xylophone with red, orange, yellow, green, blue and purple bars and two mallets."
+        },
+        {
+            "id": "ukulele",
+            "kind": "item",
+            "series": "music",
+            "rarity": "u",
+            "name": "Ukulélé",
+            "en": "Ukulele",
+            "scene": "a small wooden ukulele."
+        },
+        {
+            "id": "drum",
+            "kind": "item",
+            "series": "music",
+            "rarity": "u",
+            "name": "Tambour",
+            "en": "Drum",
+            "scene": "a red toy drum with white rims and two drumsticks."
+        },
+        {
+            "id": "trumpet",
+            "kind": "item",
+            "series": "music",
+            "rarity": "r",
+            "name": "Trompette",
+            "en": "Trumpet",
+            "scene": "a golden toy trumpet seen from the side: one mouthpiece on the left, a short looped tube with three valves on top, and one single wide bell opening on the right."
+        },
+        {
+            "id": "toypiano",
+            "kind": "item",
+            "series": "music",
+            "rarity": "r",
+            "name": "Piano jouet",
+            "en": "Toy piano",
+            "scene": "a small red toy grand piano with black and white keys."
+        },
+        {
+            "id": "guitar",
+            "kind": "item",
+            "series": "music",
+            "rarity": "e",
+            "name": "Guitare",
+            "en": "Guitar",
+            "scene": "an acoustic guitar in light wood."
+        },
+        {
+            "id": "harp",
+            "kind": "item-m",
+            "series": "music",
+            "rarity": "e",
+            "name": "Harpe",
+            "en": "Harp",
+            "scene": "a small golden harp."
+        },
+        {
+            "id": "goldmic",
+            "kind": "item-m",
+            "series": "music",
+            "rarity": "l",
+            "name": "Micro d'or",
+            "en": "Golden microphone",
+            "scene": "a vintage stage microphone in polished gold, a round grille ball on top, a short gold handle."
+        },
+        {
+            "id": "football",
+            "kind": "item-m",
+            "series": "sport",
+            "rarity": "c",
+            "name": "Ballon de foot",
+            "en": "Soccer ball",
+            "scene": "a classic black and white soccer ball."
+        },
+        {
+            "id": "basketball",
+            "kind": "item",
+            "series": "sport",
+            "rarity": "c",
+            "name": "Ballon de basket",
+            "en": "Basketball",
+            "scene": "an orange basketball with black seams."
+        },
+        {
+            "id": "tennisball",
+            "kind": "item",
+            "series": "sport",
+            "rarity": "c",
+            "name": "Balle de tennis",
+            "en": "Tennis ball",
+            "scene": "a bright yellow tennis ball with a white curved line."
+        },
+        {
+            "id": "shuttlecock",
+            "kind": "item",
+            "series": "sport",
+            "rarity": "c",
+            "name": "Volant de badminton",
+            "en": "Shuttlecock",
+            "scene": "a white badminton shuttlecock."
+        },
+        {
+            "id": "jumprope",
+            "kind": "item-m",
+            "series": "sport",
+            "rarity": "c",
+            "name": "Corde à sauter",
+            "en": "Jump rope",
+            "scene": "a jump rope lying flat: one continuous green rope forming a single round loop like a big letter O, its two ends joined to two red handles side by side at the bottom."
+        },
+        {
+            "id": "frisbee",
+            "kind": "item",
+            "series": "sport",
+            "rarity": "u",
+            "name": "Frisbee",
+            "en": "Flying disc",
+            "scene": "a blue flying disc."
+        },
+        {
+            "id": "skateboard",
+            "kind": "item",
+            "series": "sport",
+            "rarity": "u",
+            "name": "Skateboard",
+            "en": "Skateboard",
+            "scene": "a purple skateboard seen slightly from above, one big yellow star on the deck, four simple round white wheels."
+        },
+        {
+            "id": "rollerskate",
+            "kind": "item",
+            "series": "sport",
+            "rarity": "u",
+            "name": "Patin à roulettes",
+            "en": "Roller skate",
+            "scene": "a single white roller skate with pink wheels."
+        },
+        {
+            "id": "bicycle",
+            "kind": "item-m",
+            "series": "sport",
+            "rarity": "r",
+            "name": "Vélo",
+            "en": "Bicycle",
+            "scene": "a kid's bicycle in sky blue with a little front basket."
+        },
+        {
+            "id": "kickscooter",
+            "kind": "item",
+            "series": "sport",
+            "rarity": "r",
+            "name": "Trottinette",
+            "en": "Kick scooter",
+            "scene": "a kick scooter in bright red with small black wheels, seen from the side."
+        },
+        {
+            "id": "trophy",
+            "kind": "item-m",
+            "series": "sport",
+            "rarity": "e",
+            "name": "Trophée",
+            "en": "Trophy",
+            "scene": "a gold trophy cup with two handles and a star on the front."
+        },
+        {
+            "id": "medal",
+            "kind": "item",
+            "series": "sport",
+            "rarity": "e",
+            "name": "Médaille d'or",
+            "en": "Gold medal",
+            "scene": "a round gold medal with a star in relief on a blue and white ribbon."
+        },
+        {
+            "id": "goldenball",
+            "kind": "item-m",
+            "series": "sport",
+            "rarity": "l",
+            "name": "Ballon doré",
+            "en": "Golden ball",
+            "scene": "a soccer ball made of polished gold panels."
+        },
+        {
+            "id": "seashell",
+            "kind": "item",
+            "series": "beach",
+            "rarity": "c",
+            "name": "Coquillage",
+            "en": "Seashell",
+            "scene": "a pink scallop seashell."
+        },
+        {
+            "id": "sandbucket",
+            "kind": "item",
+            "series": "beach",
+            "rarity": "c",
+            "name": "Seau et pelle",
+            "en": "Bucket and spade",
+            "scene": "a red sand bucket with a yellow spade."
+        },
+        {
+            "id": "flipflops",
+            "kind": "item",
+            "series": "beach",
+            "rarity": "c",
+            "name": "Tongs",
+            "en": "Flip-flops",
+            "scene": "a pair of blue flip-flops."
+        },
+        {
+            "id": "sunhat",
+            "kind": "item-m",
+            "series": "beach",
+            "rarity": "c",
+            "name": "Chapeau de paille",
+            "en": "Sun hat",
+            "scene": "a wide straw sun hat with a pink ribbon around it, seen from the side, the hat alone with nothing under it."
+        },
+        {
+            "id": "beachball",
+            "kind": "item-m",
+            "series": "beach",
+            "rarity": "c",
+            "name": "Ballon de plage",
+            "en": "Beach ball",
+            "scene": "a beach ball with red, blue, yellow and white stripes."
+        },
+        {
+            "id": "swimring",
+            "kind": "item-m",
+            "series": "beach",
+            "rarity": "u",
+            "name": "Bouée",
+            "en": "Swim ring",
+            "scene": "an inflatable swim ring with pink and white stripes."
+        },
+        {
+            "id": "sandcastle",
+            "kind": "item",
+            "series": "beach",
+            "rarity": "u",
+            "name": "Château de sable",
+            "en": "Sandcastle",
+            "scene": "a small sandcastle with towers and a little red flag."
+        },
+        {
+            "id": "starglasses",
+            "kind": "item-m",
+            "series": "beach",
+            "rarity": "u",
+            "name": "Lunettes étoiles",
+            "en": "Star sunglasses",
+            "scene": "a pair of kids' sunglasses with pink star-shaped frames and dark lenses, front view, the glasses alone."
+        },
+        {
+            "id": "surfboard",
+            "kind": "item",
+            "series": "beach",
+            "rarity": "r",
+            "name": "Planche de surf",
+            "en": "Surfboard",
+            "scene": "an orange surfboard with a white stripe."
+        },
+        {
+            "id": "snorkel",
+            "kind": "item-m",
+            "series": "beach",
+            "rarity": "r",
+            "name": "Masque et tuba",
+            "en": "Snorkel set",
+            "scene": "a diving mask and snorkel in yellow and blue."
+        },
+        {
+            "id": "treasurechest",
+            "kind": "item",
+            "series": "beach",
+            "rarity": "e",
+            "name": "Coffre au trésor",
+            "en": "Treasure chest",
+            "scene": "a small open wooden treasure chest filled with pearls and colorful gems."
+        },
+        {
+            "id": "goldenshell",
+            "kind": "item",
+            "series": "beach",
+            "rarity": "l",
+            "name": "Coquillage d'or",
+            "en": "Golden shell",
+            "scene": "a golden seashell holding a large white pearl."
+        },
+        {
+            "id": "mittens",
+            "kind": "item",
+            "series": "winter",
+            "rarity": "c",
+            "name": "Moufles",
+            "en": "Mittens",
+            "scene": "a pair of red knitted mittens."
+        },
+        {
+            "id": "beanie",
+            "kind": "item",
+            "series": "winter",
+            "rarity": "c",
+            "name": "Bonnet",
+            "en": "Beanie",
+            "scene": "a knitted winter beanie in mustard yellow with a pompom."
+        },
+        {
+            "id": "scarf",
+            "kind": "item",
+            "series": "winter",
+            "rarity": "c",
+            "name": "Écharpe",
+            "en": "Scarf",
+            "scene": "a striped knitted scarf in red and white."
+        },
+        {
+            "id": "hotcocoa",
+            "kind": "item-m",
+            "series": "winter",
+            "rarity": "c",
+            "name": "Chocolat chaud",
+            "en": "Hot cocoa",
+            "scene": "a mug of hot chocolate topped with whipped cream and pink marshmallows."
+        },
+        {
+            "id": "snowman",
+            "kind": "item-m",
+            "series": "winter",
+            "rarity": "c",
+            "name": "Bonhomme de neige",
+            "en": "Snowman",
+            "scene": "a small snowman with a carrot nose, coal buttons and a red scarf."
+        },
+        {
+            "id": "sled",
+            "kind": "item",
+            "series": "winter",
+            "rarity": "u",
+            "name": "Luge",
+            "en": "Sled",
+            "scene": "a wooden sled with red runners."
+        },
+        {
+            "id": "earmuffs",
+            "kind": "item",
+            "series": "winter",
+            "rarity": "u",
+            "name": "Cache-oreilles",
+            "en": "Earmuffs",
+            "scene": "pink fluffy earmuffs: two round puffy balls on a thin headband."
+        },
+        {
+            "id": "snowglobe",
+            "kind": "item",
+            "series": "winter",
+            "rarity": "u",
+            "name": "Boule à neige",
+            "en": "Snow globe",
+            "scene": "a snow globe with a tiny snowy house inside, on a round red base; the globe is filled with an opaque deep night-blue sky with white snowflakes, so nothing behind it shows through."
+        },
+        {
+            "id": "iceskate",
+            "kind": "item",
+            "series": "winter",
+            "rarity": "r",
+            "name": "Patin à glace",
+            "en": "Ice skate",
+            "scene": "a single white ice skate with a silver blade."
+        },
+        {
+            "id": "skis",
+            "kind": "item",
+            "series": "winter",
+            "rarity": "r",
+            "name": "Skis",
+            "en": "Skis",
+            "scene": "a pair of orange skis standing upright side by side."
+        },
+        {
+            "id": "christmastree",
+            "kind": "item-m",
+            "series": "winter",
+            "rarity": "e",
+            "name": "Sapin décoré",
+            "en": "Decorated tree",
+            "scene": "a small decorated fir tree with red and gold baubles and a yellow star on top."
+        },
+        {
+            "id": "crystalflake",
+            "kind": "item",
+            "series": "winter",
+            "rarity": "l",
+            "name": "Flocon de cristal",
+            "en": "Crystal snowflake",
+            "scene": "a large ice-blue crystal snowflake ornament."
+        },
+        {
+            "id": "flowerpot",
+            "kind": "item-m",
+            "series": "garden",
+            "rarity": "c",
+            "name": "Pot de fleurs",
+            "en": "Flower pot",
+            "scene": "a terracotta pot with three red tulips on green stems."
+        },
+        {
+            "id": "wateringcan",
+            "kind": "item",
+            "series": "garden",
+            "rarity": "c",
+            "name": "Arrosoir",
+            "en": "Watering can",
+            "scene": "a blue watering can."
+        },
+        {
+            "id": "ladybug",
+            "kind": "item-m",
+            "series": "garden",
+            "rarity": "c",
+            "name": "Coccinelle",
+            "en": "Ladybug",
+            "scene": "a cute ladybug, a round red shell with black dots and a black head with two small antennae."
+        },
+        {
+            "id": "butterfly",
+            "kind": "item-m",
+            "series": "garden",
+            "rarity": "c",
+            "name": "Papillon",
+            "en": "Butterfly",
+            "scene": "a butterfly with blue and orange wings."
+        },
+        {
+            "id": "mushroom",
+            "kind": "item",
+            "series": "garden",
+            "rarity": "c",
+            "name": "Champignon",
+            "en": "Mushroom",
+            "scene": "a cute red mushroom with white dots."
+        },
+        {
+            "id": "sunflower",
+            "kind": "item-m",
+            "series": "garden",
+            "rarity": "u",
+            "name": "Tournesol",
+            "en": "Sunflower",
+            "scene": "a big sunflower with yellow petals, a brown center and a green stem with leaves."
+        },
+        {
+            "id": "birdhouse",
+            "kind": "item",
+            "series": "garden",
+            "rarity": "u",
+            "name": "Nichoir",
+            "en": "Birdhouse",
+            "scene": "a wooden birdhouse with a red roof."
+        },
+        {
+            "id": "snail",
+            "kind": "item",
+            "series": "garden",
+            "rarity": "u",
+            "name": "Escargot",
+            "en": "Snail",
+            "scene": "a cute snail with a beige body and a spiral orange shell."
+        },
+        {
+            "id": "beehive",
+            "kind": "item",
+            "series": "garden",
+            "rarity": "r",
+            "name": "Ruche",
+            "en": "Beehive",
+            "scene": "a wooden beehive with a cute little bee flying beside it."
+        },
+        {
+            "id": "gnome",
+            "kind": "item",
+            "series": "garden",
+            "rarity": "r",
+            "name": "Nain de jardin",
+            "en": "Garden gnome",
+            "scene": "a friendly garden gnome with a red pointy hat and a white beard."
+        },
+        {
+            "id": "rainbowflower",
+            "kind": "item-m",
+            "series": "garden",
+            "rarity": "e",
+            "name": "Fleur arc-en-ciel",
+            "en": "Rainbow flower",
+            "scene": "a flower with rainbow-colored petals in a small white pot."
+        },
+        {
+            "id": "goldenrose",
+            "kind": "item-m",
+            "series": "garden",
+            "rarity": "l",
+            "name": "Rose d'or",
+            "en": "Golden rose",
+            "scene": "a rose made of polished gold."
+        },
+        {
+            "id": "chick",
+            "kind": "item",
+            "series": "animals",
+            "rarity": "c",
+            "name": "Poussin",
+            "en": "Chick",
+            "scene": "a fluffy yellow chick."
+        },
+        {
+            "id": "bunny",
+            "kind": "item",
+            "series": "animals",
+            "rarity": "c",
+            "name": "Lapin",
+            "en": "Bunny",
+            "scene": "a little white bunny sitting."
+        },
+        {
+            "id": "kitten",
+            "kind": "item",
+            "series": "animals",
+            "rarity": "c",
+            "name": "Chaton",
+            "en": "Kitten",
+            "scene": "a small grey kitten sitting."
+        },
+        {
+            "id": "puppy",
+            "kind": "item",
+            "series": "animals",
+            "rarity": "c",
+            "name": "Chiot",
+            "en": "Puppy",
+            "scene": "a beige puppy sitting, floppy ears."
+        },
+        {
+            "id": "hamster",
+            "kind": "item",
+            "series": "animals",
+            "rarity": "c",
+            "name": "Hamster",
+            "en": "Hamster",
+            "scene": "an orange and white hamster holding a seed."
+        },
+        {
+            "id": "hedgehog",
+            "kind": "item",
+            "series": "animals",
+            "rarity": "u",
+            "name": "Hérisson",
+            "en": "Hedgehog",
+            "scene": "a cute brown hedgehog."
+        },
+        {
+            "id": "koala",
+            "kind": "item",
+            "series": "animals",
+            "rarity": "u",
+            "name": "Koala",
+            "en": "Koala",
+            "scene": "a grey koala sitting."
+        },
+        {
+            "id": "penguin",
+            "kind": "item",
+            "series": "animals",
+            "rarity": "u",
+            "name": "Manchot",
+            "en": "Penguin",
+            "scene": "a fluffy grey baby penguin."
+        },
+        {
+            "id": "fox",
+            "kind": "item-m",
+            "series": "animals",
+            "rarity": "r",
+            "name": "Renard",
+            "en": "Fox",
+            "scene": "a sitting red fox with a fluffy tail."
+        },
+        {
+            "id": "panda",
+            "kind": "item-m",
+            "series": "animals",
+            "rarity": "r",
+            "name": "Panda",
+            "en": "Panda",
+            "scene": "a baby panda holding a green bamboo stalk."
+        },
+        {
+            "id": "lioncub",
+            "kind": "item",
+            "series": "animals",
+            "rarity": "e",
+            "name": "Lionceau",
+            "en": "Lion cub",
+            "scene": "a fluffy lion cub sitting."
+        },
+        {
+            "id": "whitetiger",
+            "kind": "item-m",
+            "series": "animals",
+            "rarity": "e",
+            "name": "Tigre blanc",
+            "en": "White tiger",
+            "scene": "a white tiger cub with grey stripes."
+        },
+        {
+            "id": "unicorn",
+            "kind": "item-m",
+            "series": "animals",
+            "rarity": "l",
+            "name": "Licorne",
+            "en": "Unicorn",
+            "scene": "a white unicorn with a rainbow mane and a golden horn."
+        },
+        {
+            "id": "clownfish",
+            "kind": "item",
+            "series": "ocean",
+            "rarity": "c",
+            "name": "Poisson clown",
+            "en": "Clownfish",
+            "scene": "an orange and white clownfish."
+        },
+        {
+            "id": "starfish",
+            "kind": "item",
+            "series": "ocean",
+            "rarity": "c",
+            "name": "Étoile de mer",
+            "en": "Starfish",
+            "scene": "an orange starfish."
+        },
+        {
+            "id": "crab",
+            "kind": "item",
+            "series": "ocean",
+            "rarity": "c",
+            "name": "Crabe",
+            "en": "Crab",
+            "scene": "a red crab with friendly eyes."
+        },
+        {
+            "id": "jellyfish",
+            "kind": "item",
+            "series": "ocean",
+            "rarity": "c",
+            "name": "Méduse",
+            "en": "Jellyfish",
+            "scene": "a pink jellyfish, opaque, with curly tentacles."
+        },
+        {
+            "id": "seahorse",
+            "kind": "item-m",
+            "series": "ocean",
+            "rarity": "c",
+            "name": "Hippocampe",
+            "en": "Seahorse",
+            "scene": "a yellow seahorse."
+        },
+        {
+            "id": "seaturtle",
+            "kind": "item",
+            "series": "ocean",
+            "rarity": "u",
+            "name": "Tortue de mer",
+            "en": "Sea turtle",
+            "scene": "a sea turtle with a brown shell and a yellow body."
+        },
+        {
+            "id": "octopus",
+            "kind": "item",
+            "series": "ocean",
+            "rarity": "u",
+            "name": "Pieuvre",
+            "en": "Octopus",
+            "scene": "a purple octopus with curly tentacles."
+        },
+        {
+            "id": "dolphin",
+            "kind": "item",
+            "series": "ocean",
+            "rarity": "u",
+            "name": "Dauphin",
+            "en": "Dolphin",
+            "scene": "a blue dolphin leaping."
+        },
+        {
+            "id": "whale",
+            "kind": "item",
+            "series": "ocean",
+            "rarity": "r",
+            "name": "Baleine",
+            "en": "Whale",
+            "scene": "a blue whale with a small water spout."
+        },
+        {
+            "id": "submarine",
+            "kind": "item",
+            "series": "ocean",
+            "rarity": "r",
+            "name": "Sous-marin",
+            "en": "Submarine",
+            "scene": "a yellow toy submarine with round windows."
+        },
+        {
+            "id": "narwhal",
+            "kind": "item-m",
+            "series": "ocean",
+            "rarity": "e",
+            "name": "Narval",
+            "en": "Narwhal",
+            "scene": "a white narwhal with a spiral horn."
+        },
+        {
+            "id": "giantpearl",
+            "kind": "item",
+            "series": "ocean",
+            "rarity": "l",
+            "name": "Perle géante",
+            "en": "Giant pearl",
+            "scene": "a giant shiny pearl in an open seashell."
+        },
+        {
+            "id": "star",
+            "kind": "item",
+            "series": "space",
+            "rarity": "c",
+            "name": "Étoile",
+            "en": "Star",
+            "scene": "a smiling yellow star."
+        },
+        {
+            "id": "moon",
+            "kind": "item-m",
+            "series": "space",
+            "rarity": "c",
+            "name": "Lune",
+            "en": "Moon",
+            "scene": "a yellow crescent moon with a sleepy smiling face."
+        },
+        {
+            "id": "planet",
+            "kind": "item",
+            "series": "space",
+            "rarity": "c",
+            "name": "Planète",
+            "en": "Planet",
+            "scene": "a ringed planet in orange and purple."
+        },
+        {
+            "id": "comet",
+            "kind": "item-m",
+            "series": "space",
+            "rarity": "c",
+            "name": "Comète",
+            "en": "Comet",
+            "scene": "a cute cartoon comet: a round yellow glowing head with a smiling face and a long swooshing blue and white tail."
+        },
+        {
+            "id": "rocket",
+            "kind": "item",
+            "series": "space",
+            "rarity": "c",
+            "name": "Fusée",
+            "en": "Rocket",
+            "scene": "a red and white toy rocket."
+        },
+        {
+            "id": "spacehelmet",
+            "kind": "item-m",
+            "series": "space",
+            "rarity": "u",
+            "name": "Casque d'astronaute",
+            "en": "Space helmet",
+            "scene": "a white astronaut helmet with a golden visor."
+        },
+        {
+            "id": "ufo",
+            "kind": "item",
+            "series": "space",
+            "rarity": "u",
+            "name": "Soucoupe volante",
+            "en": "Flying saucer",
+            "scene": "a silver flying saucer with an opaque purple dome."
+        },
+        {
+            "id": "alien",
+            "kind": "item",
+            "series": "space",
+            "rarity": "u",
+            "name": "Petit extraterrestre",
+            "en": "Little alien",
+            "scene": "a friendly little purple alien with big eyes and two antennae."
+        },
+        {
+            "id": "satellite",
+            "kind": "item",
+            "series": "space",
+            "rarity": "r",
+            "name": "Satellite",
+            "en": "Satellite",
+            "scene": "a small satellite with blue solar panels."
+        },
+        {
+            "id": "rover",
+            "kind": "item",
+            "series": "space",
+            "rarity": "r",
+            "name": "Robot d'exploration",
+            "en": "Space rover",
+            "scene": "a six-wheeled space rover in white and orange."
+        },
+        {
+            "id": "spacestation",
+            "kind": "item-m",
+            "series": "space",
+            "rarity": "e",
+            "name": "Station spatiale",
+            "en": "Space station",
+            "scene": "a small cute space station: a round white module with a blue window and two blue solar panels, floating alone."
+        },
+        {
+            "id": "shootingstar",
+            "kind": "item",
+            "series": "space",
+            "rarity": "l",
+            "name": "Étoile filante d'or",
+            "en": "Golden shooting star",
+            "scene": "a golden five-pointed star flying to the right, with a short smooth trail of three soft stripes in pink, blue and purple behind it."
+        },
+        {
+            "id": "dinoegg",
+            "kind": "item-m",
+            "series": "dinos",
+            "rarity": "c",
+            "name": "Œuf de dinosaure",
+            "en": "Dinosaur egg",
+            "scene": "a big smooth oval egg standing on its end, cream shell with round brown spots, nothing else."
+        },
+        {
+            "id": "fossil",
+            "kind": "item",
+            "series": "dinos",
+            "rarity": "c",
+            "name": "Fossile",
+            "en": "Fossil",
+            "scene": "a spiral ammonite fossil in a beige stone."
+        },
+        {
+            "id": "dinobone",
+            "kind": "item",
+            "series": "dinos",
+            "rarity": "c",
+            "name": "Os de dinosaure",
+            "en": "Dinosaur bone",
+            "scene": "a big cartoon dinosaur bone."
+        },
+        {
+            "id": "stegosaurus",
+            "kind": "item",
+            "series": "dinos",
+            "rarity": "c",
+            "name": "Stégosaure",
+            "en": "Stegosaurus",
+            "scene": "a cute orange stegosaurus with purple back plates."
+        },
+        {
+            "id": "triceratops",
+            "kind": "item",
+            "series": "dinos",
+            "rarity": "c",
+            "name": "Tricératops",
+            "en": "Triceratops",
+            "scene": "a cute blue triceratops."
+        },
+        {
+            "id": "brachiosaurus",
+            "kind": "item",
+            "series": "dinos",
+            "rarity": "u",
+            "name": "Brachiosaure",
+            "en": "Brachiosaurus",
+            "scene": "a cute long-necked yellow brachiosaurus."
+        },
+        {
+            "id": "pterodactyl",
+            "kind": "item",
+            "series": "dinos",
+            "rarity": "u",
+            "name": "Ptérodactyle",
+            "en": "Pterodactyl",
+            "scene": "a cute purple pterodactyl with open wings."
+        },
+        {
+            "id": "ankylosaurus",
+            "kind": "item",
+            "series": "dinos",
+            "rarity": "u",
+            "name": "Ankylosaure",
+            "en": "Ankylosaurus",
+            "scene": "a cute brown ankylosaurus with a club tail."
+        },
+        {
+            "id": "trex",
+            "kind": "item",
+            "series": "dinos",
+            "rarity": "r",
+            "name": "T-rex",
+            "en": "T-rex",
+            "scene": "a cute friendly orange T-rex with a big smile and tiny arms."
+        },
+        {
+            "id": "babydino",
+            "kind": "item",
+            "series": "dinos",
+            "rarity": "r",
+            "name": "Bébé dinosaure",
+            "en": "Baby dinosaur",
+            "scene": "a baby blue dinosaur hatching from a cracked egg."
+        },
+        {
+            "id": "volcano",
+            "kind": "item",
+            "series": "dinos",
+            "rarity": "e",
+            "name": "Volcan",
+            "en": "Volcano",
+            "scene": "a small cartoon volcano with orange lava and a puff of smoke."
+        },
+        {
+            "id": "goldendinoegg",
+            "kind": "item-m",
+            "series": "dinos",
+            "rarity": "l",
+            "name": "Œuf de dinosaure d'or",
+            "en": "Golden dinosaur egg",
+            "scene": "a big smooth oval egg standing on its end, its shell made of shiny polished gold with a few round spots, nothing else."
+        },
+        {
+            "id": "toycar",
+            "kind": "item",
+            "series": "vehicles",
+            "rarity": "c",
+            "name": "Petite voiture",
+            "en": "Toy car",
+            "scene": "a small round cartoon toy car in red."
+        },
+        {
+            "id": "schoolbus",
+            "kind": "item",
+            "series": "vehicles",
+            "rarity": "c",
+            "name": "Bus scolaire",
+            "en": "School bus",
+            "scene": "a cute yellow school bus, no writing."
+        },
+        {
+            "id": "tractor",
+            "kind": "item-m",
+            "series": "vehicles",
+            "rarity": "c",
+            "name": "Tracteur",
+            "en": "Tractor",
+            "scene": "a cute red tractor with big black wheels."
+        },
+        {
+            "id": "firetruck",
+            "kind": "item",
+            "series": "vehicles",
+            "rarity": "c",
+            "name": "Camion de pompiers",
+            "en": "Fire truck",
+            "scene": "a cute red fire truck with a ladder."
+        },
+        {
+            "id": "helicopter",
+            "kind": "item",
+            "series": "vehicles",
+            "rarity": "c",
+            "name": "Hélicoptère",
+            "en": "Helicopter",
+            "scene": "a cute blue toy helicopter."
+        },
+        {
+            "id": "sailboat",
+            "kind": "item",
+            "series": "vehicles",
+            "rarity": "u",
+            "name": "Voilier",
+            "en": "Sailboat",
+            "scene": "a small sailboat with white sails and a red hull."
+        },
+        {
+            "id": "steamtrain",
+            "kind": "item",
+            "series": "vehicles",
+            "rarity": "u",
+            "name": "Locomotive",
+            "en": "Steam train",
+            "scene": "a toy steam locomotive in red with yellow trim and black wheels, a puff of white steam from its chimney, no face, a plain front."
+        },
+        {
+            "id": "hotairballoon",
+            "kind": "item-m",
+            "series": "vehicles",
+            "rarity": "u",
+            "name": "Montgolfière",
+            "en": "Hot air balloon",
+            "scene": "a hot air balloon with rainbow stripes and a wicker basket."
+        },
+        {
+            "id": "airplane",
+            "kind": "item",
+            "series": "vehicles",
+            "rarity": "r",
+            "name": "Avion",
+            "en": "Airplane",
+            "scene": "a small white and blue propeller airplane."
+        },
+        {
+            "id": "racecar",
+            "kind": "item",
+            "series": "vehicles",
+            "rarity": "r",
+            "name": "Voiture de course",
+            "en": "Race car",
+            "scene": "a cartoon race car in orange, generic, no numbers."
+        },
+        {
+            "id": "campervan",
+            "kind": "item-m",
+            "series": "vehicles",
+            "rarity": "e",
+            "name": "Van de camping",
+            "en": "Camper van",
+            "scene": "a retro camper van in sky blue and white, with a plain rounded front without any logo or badge."
+        },
+        {
+            "id": "icecreamtruck",
+            "kind": "item",
+            "series": "vehicles",
+            "rarity": "e",
+            "name": "Camion de glaces",
+            "en": "Ice cream truck",
+            "scene": "a pink ice cream truck with a big ice cream cone on its roof, no writing."
+        },
+        {
+            "id": "goldencar",
+            "kind": "item",
+            "series": "vehicles",
+            "rarity": "l",
+            "name": "Voiture d'or",
+            "en": "Golden car",
+            "scene": "a small round cartoon car made of polished gold."
+        },
+        {
+            "id": "wand",
+            "kind": "item",
+            "series": "magic",
+            "rarity": "c",
+            "name": "Baguette magique",
+            "en": "Magic wand",
+            "scene": "a magic wand topped with a yellow star and a pink ribbon."
+        },
+        {
+            "id": "potion",
+            "kind": "item",
+            "series": "magic",
+            "rarity": "c",
+            "name": "Fiole magique",
+            "en": "Magic bottle",
+            "scene": "a round bottle filled with opaque purple liquid, a cork stopper."
+        },
+        {
+            "id": "storybook",
+            "kind": "item",
+            "series": "magic",
+            "rarity": "c",
+            "name": "Livre de contes",
+            "en": "Storybook",
+            "scene": "a closed storybook with a red cover and a gold star on it, no writing."
+        },
+        {
+            "id": "fairywings",
+            "kind": "item",
+            "series": "magic",
+            "rarity": "c",
+            "name": "Ailes de fée",
+            "en": "Fairy wings",
+            "scene": "a pair of pastel pink and blue fairy wings."
+        },
+        {
+            "id": "wizardhat",
+            "kind": "item",
+            "series": "magic",
+            "rarity": "c",
+            "name": "Chapeau de magicien",
+            "en": "Wizard hat",
+            "scene": "a purple wizard hat decorated with yellow stars and moons."
+        },
+        {
+            "id": "dragonegg",
+            "kind": "item",
+            "series": "magic",
+            "rarity": "u",
+            "name": "Œuf de dragon",
+            "en": "Dragon egg",
+            "scene": "a dragon egg with purple and gold scales."
+        },
+        {
+            "id": "tiara",
+            "kind": "item-m",
+            "series": "magic",
+            "rarity": "u",
+            "name": "Diadème",
+            "en": "Tiara",
+            "scene": "a small golden princess tiara: a thin band with one pink heart gem, not a crown."
+        },
+        {
+            "id": "magiclamp",
+            "kind": "item",
+            "series": "magic",
+            "rarity": "u",
+            "name": "Lampe magique",
+            "en": "Magic lamp",
+            "scene": "a golden oil lamp with a curly spout."
+        },
+        {
+            "id": "flyingcarpet",
+            "kind": "item",
+            "series": "magic",
+            "rarity": "r",
+            "name": "Tapis volant",
+            "en": "Flying carpet",
+            "scene": "a red and gold patterned flying carpet with tassels."
+        },
+        {
+            "id": "crystalslipper",
+            "kind": "item",
+            "series": "magic",
+            "rarity": "r",
+            "name": "Pantoufle de cristal",
+            "en": "Crystal slipper",
+            "scene": "a light blue crystal slipper, opaque."
+        },
+        {
+            "id": "pumpkincarriage",
+            "kind": "item",
+            "series": "magic",
+            "rarity": "e",
+            "name": "Carrosse citrouille",
+            "en": "Pumpkin carriage",
+            "scene": "an orange pumpkin carriage with golden wheels."
+        },
+        {
+            "id": "castle",
+            "kind": "item",
+            "series": "magic",
+            "rarity": "e",
+            "name": "Château",
+            "en": "Castle",
+            "scene": "a small fairy tale castle in pink and white with blue pointy roofs."
+        },
+        {
+            "id": "rainbowcloud",
+            "kind": "item-m",
+            "series": "magic",
+            "rarity": "l",
+            "name": "Arc-en-ciel",
+            "en": "Rainbow",
+            "scene": "a rainbow arching between two fluffy white clouds."
+        },
+        {
+            "id": "whisk",
+            "kind": "item-m",
+            "series": "kitchen",
+            "rarity": "c",
+            "name": "Fouet",
+            "en": "Whisk",
+            "scene": "a silver whisk with a pink handle."
+        },
+        {
+            "id": "rollingpin",
+            "kind": "item-m",
+            "series": "kitchen",
+            "rarity": "c",
+            "name": "Rouleau à pâtisserie",
+            "en": "Rolling pin",
+            "scene": "a wooden rolling pin."
+        },
+        {
+            "id": "apron",
+            "kind": "item-m",
+            "series": "kitchen",
+            "rarity": "c",
+            "name": "Tablier",
+            "en": "Apron",
+            "scene": "a pink apron with a heart-shaped pocket."
+        },
+        {
+            "id": "chefhat",
+            "kind": "item",
+            "series": "kitchen",
+            "rarity": "c",
+            "name": "Toque",
+            "en": "Chef hat",
+            "scene": "a white chef's hat."
+        },
+        {
+            "id": "teacup",
+            "kind": "item",
+            "series": "kitchen",
+            "rarity": "c",
+            "name": "Tasse de thé",
+            "en": "Teacup",
+            "scene": "a white teacup with blue flowers on a saucer."
+        },
+        {
+            "id": "teapot",
+            "kind": "item",
+            "series": "kitchen",
+            "rarity": "u",
+            "name": "Théière",
+            "en": "Teapot",
+            "scene": "a round white teapot with blue flowers."
+        },
+        {
+            "id": "cookiejar",
+            "kind": "item",
+            "series": "kitchen",
+            "rarity": "u",
+            "name": "Pot à biscuits",
+            "en": "Cookie jar",
+            "scene": "a round cream-colored ceramic cookie jar with a lid shaped like a cute brown bear head, two cookies peeking out from under the lid."
+        },
+        {
+            "id": "waffle",
+            "kind": "item",
+            "series": "kitchen",
+            "rarity": "u",
+            "name": "Gaufre",
+            "en": "Waffle",
+            "scene": "a golden waffle with strawberries and whipped cream."
+        },
+        {
+            "id": "standmixer",
+            "kind": "item",
+            "series": "kitchen",
+            "rarity": "r",
+            "name": "Robot pâtissier",
+            "en": "Stand mixer",
+            "scene": "a pastel blue stand mixer, generic."
+        },
+        {
+            "id": "toaster",
+            "kind": "item",
+            "series": "kitchen",
+            "rarity": "r",
+            "name": "Grille-pain",
+            "en": "Toaster",
+            "scene": "a retro red toaster with two slices of toast popping up."
+        },
+        {
+            "id": "toykitchen",
+            "kind": "item",
+            "series": "kitchen",
+            "rarity": "e",
+            "name": "Cuisine jouet",
+            "en": "Toy kitchen",
+            "scene": "a small pink toy kitchen with an oven and a stove."
+        },
+        {
+            "id": "goldenteapot",
+            "kind": "item-m",
+            "series": "kitchen",
+            "rarity": "l",
+            "name": "Théière d'or",
+            "en": "Golden teapot",
+            "scene": "a teapot made of polished gold."
+        },
+        {
+            "id": "paintbrush",
+            "kind": "item-m",
+            "series": "crafts",
+            "rarity": "c",
+            "name": "Pinceau",
+            "en": "Paintbrush",
+            "scene": "a single paintbrush with a wooden handle, a silver band and a blue paint tip, on its own."
+        },
+        {
+            "id": "palette",
+            "kind": "item",
+            "series": "crafts",
+            "rarity": "c",
+            "name": "Palette de peinture",
+            "en": "Paint palette",
+            "scene": "a wooden paint palette with red, blue, yellow, white and purple paint blobs."
+        },
+        {
+            "id": "waxcrayons",
+            "kind": "item",
+            "series": "crafts",
+            "rarity": "c",
+            "name": "Craies grasses",
+            "en": "Wax crayons",
+            "scene": "a few chunky wax crayons in red, blue and yellow."
+        },
+        {
+            "id": "modelingclay",
+            "kind": "item",
+            "series": "crafts",
+            "rarity": "c",
+            "name": "Pâte à modeler",
+            "en": "Modeling clay",
+            "scene": "three balls of modeling clay in pink, blue and yellow."
+        },
+        {
+            "id": "safetyscissors",
+            "kind": "item",
+            "series": "crafts",
+            "rarity": "c",
+            "name": "Ciseaux d'enfant",
+            "en": "Safety scissors",
+            "scene": "kids' safety scissors with rounded tips and orange handles."
+        },
+        {
+            "id": "stickers",
+            "kind": "item-m",
+            "series": "crafts",
+            "rarity": "u",
+            "name": "Autocollants",
+            "en": "Sticker sheet",
+            "scene": "two cute stickers, a yellow star and a pink heart, each with a thick white die-cut border, one corner peeling up, no text."
+        },
+        {
+            "id": "easel",
+            "kind": "item",
+            "series": "crafts",
+            "rarity": "u",
+            "name": "Chevalet",
+            "en": "Easel",
+            "scene": "a wooden easel holding a painting of a smiling sun."
+        },
+        {
+            "id": "beadbracelet",
+            "kind": "item-m",
+            "series": "crafts",
+            "rarity": "u",
+            "name": "Bracelet de perles",
+            "en": "Bead bracelet",
+            "scene": "a stretchy bracelet of big round beads in red, orange, yellow and blue, lying flat."
+        },
+        {
+            "id": "origami",
+            "kind": "item",
+            "series": "crafts",
+            "rarity": "r",
+            "name": "Grue en origami",
+            "en": "Origami crane",
+            "scene": "a pink paper origami crane."
+        },
+        {
+            "id": "yarn",
+            "kind": "item",
+            "series": "crafts",
+            "rarity": "r",
+            "name": "Pelote de laine",
+            "en": "Yarn ball",
+            "scene": "a ball of purple yarn with two knitting needles."
+        },
+        {
+            "id": "vase",
+            "kind": "item-m",
+            "series": "crafts",
+            "rarity": "e",
+            "name": "Vase peint",
+            "en": "Painted vase",
+            "scene": "a hand-painted ceramic vase with blue and yellow flowers."
+        },
+        {
+            "id": "goldenpalette",
+            "kind": "item-m",
+            "series": "crafts",
+            "rarity": "l",
+            "name": "Palette d'or",
+            "en": "Golden palette",
+            "scene": "a golden paint palette with five round paint dots: red, orange, yellow, green and blue."
+        },
+        {
+            "id": "ruby",
+            "kind": "item",
+            "series": "treasure",
+            "rarity": "c",
+            "name": "Rubis",
+            "en": "Ruby",
+            "scene": "a red heart-shaped gemstone with a few large clean facets and two small white sparkles, clearly a cut jewel."
+        },
+        {
+            "id": "sapphire",
+            "kind": "item",
+            "series": "treasure",
+            "rarity": "c",
+            "name": "Saphir",
+            "en": "Sapphire",
+            "scene": "a round faceted blue gem."
+        },
+        {
+            "id": "topaz",
+            "kind": "item",
+            "series": "treasure",
+            "rarity": "c",
+            "name": "Topaze",
+            "en": "Topaz",
+            "scene": "a yellow faceted gem."
+        },
+        {
+            "id": "amethyst",
+            "kind": "item",
+            "series": "treasure",
+            "rarity": "c",
+            "name": "Améthyste",
+            "en": "Amethyst",
+            "scene": "a cluster of purple crystals."
+        },
+        {
+            "id": "geode",
+            "kind": "item",
+            "series": "treasure",
+            "rarity": "c",
+            "name": "Géode",
+            "en": "Geode",
+            "scene": "a geode cut in half with purple crystals inside."
+        },
+        {
+            "id": "emerald",
+            "kind": "item-m",
+            "series": "treasure",
+            "rarity": "u",
+            "name": "Émeraude",
+            "en": "Emerald",
+            "scene": "a faceted green emerald."
+        },
+        {
+            "id": "treasuremap",
+            "kind": "item",
+            "series": "treasure",
+            "rarity": "u",
+            "name": "Carte au trésor",
+            "en": "Treasure map",
+            "scene": "a rolled-open parchment treasure map with a red X and a dotted path, no writing."
+        },
+        {
+            "id": "compass",
+            "kind": "item-m",
+            "series": "treasure",
+            "rarity": "u",
+            "name": "Boussole",
+            "en": "Compass",
+            "scene": "a brass compass with a red needle, no letters."
+        },
+        {
+            "id": "goldenkey",
+            "kind": "item",
+            "series": "treasure",
+            "rarity": "r",
+            "name": "Clé d'or",
+            "en": "Golden key",
+            "scene": "an ornate golden key."
+        },
+        {
+            "id": "royalcrown",
+            "kind": "item",
+            "series": "treasure",
+            "rarity": "r",
+            "name": "Couronne royale",
+            "en": "Royal crown",
+            "scene": "a royal gold crown with red velvet and blue and red gems."
+        },
+        {
+            "id": "bigdiamond",
+            "kind": "item",
+            "series": "treasure",
+            "rarity": "e",
+            "name": "Diamant géant",
+            "en": "Giant diamond",
+            "scene": "a big light blue diamond in the classic gem shape, with only a few large simple facets."
+        },
+        {
+            "id": "rainbowgem",
+            "kind": "item-m",
+            "series": "treasure",
+            "rarity": "e",
+            "name": "Gemme arc-en-ciel",
+            "en": "Rainbow gem",
+            "scene": "a round faceted gemstone with a few large facets, each facet a different soft rainbow color."
+        },
+        {
+            "id": "holocrystal",
+            "kind": "item",
+            "series": "treasure",
+            "rarity": "l",
+            "name": "Cristal holographique",
+            "en": "Holographic crystal",
+            "scene": "a large pointed crystal standing upright, with a few large smooth facets shading from pink to blue to purple."
+        }
+    ]
+}

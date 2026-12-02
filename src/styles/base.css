@@ -1,0 +1,84 @@
+/* Socle commun à toutes les routes : les polices, et rien d'autre.
+ *
+ * Tailwind et DaisyUI ne sont PAS ici. Le casino et la coquille React sont
+ * deux mondes visuels distincts, et DaisyUI revendique onze noms de classes
+ * que le casino utilise déjà — badge, btn, card, display, dock, modal, stack,
+ * stat, stats, status, toast. Son composant `.dock` impose par exemple une
+ * hauteur de 4rem, ce qui écrasait le panneau de mise. Charger DaisyUI
+ * uniquement là où il sert supprime toute la classe de problème d'un coup,
+ * au lieu de renommer au cas par cas. */
+
+/* Polices servies par le site (sous-ensemble latin, licence SIL OFL) :
+   aucun appel à Google au chargement. Outfit pour les titres et les montants,
+   Inter pour le texte (charte « Nuit pro », docs/BRAND.md). Les deux sont
+   variables : une seule requête par police couvre toutes les graisses. */
+@font-face {
+    font-family: "Outfit";
+    font-style: normal;
+    font-weight: 300 900;
+    font-display: swap;
+    src: url("/fonts/outfit-latin.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 300 900;
+    font-display: swap;
+    src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+
+body {
+    margin: 0;
+    background: #0d0a19;
+    color: #f5f3fb;
+    min-height: 100dvh;
+    font-family:
+        "Inter",
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
+}
+
+/* Case à cocher unique pour tout le site (inscription, compte, caisses) :
+   la vraie case, redessinée avec `appearance: none`, donc clavier, lecteurs
+   d'écran et FormData restent ceux du navigateur. Ici et pas dans game.css
+   ou un module : le casino et la coquille React la partagent. Couleurs en
+   dur, la coquille n'ayant pas les variables du casino (accent violet,
+   bleu de focus et rose d'erreur de docs/BRAND.md).
+   La marge haute centre la case sur la PREMIÈRE ligne du texte voisin
+   (1lh = hauteur d'une ligne) : le libellé se pose en `align-items:
+   flex-start` et reste aligné même s'il passe sur deux lignes. */
+input[type="checkbox"] {
+    appearance: none;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: max(0px, calc((1lh - 18px) / 2)) 0 0;
+    border: 1.5px solid rgb(255 255 255 / 0.24);
+    border-radius: 5px;
+    background: rgb(255 255 255 / 0.04) center / 12px 12px no-repeat;
+    cursor: pointer;
+    transition:
+        background-color 0.15s,
+        border-color 0.15s;
+}
+input[type="checkbox"]:hover {
+    border-color: rgb(255 255 255 / 0.42);
+}
+input[type="checkbox"]:checked {
+    border-color: #7c5cff;
+    background-color: #7c5cff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2.5 6.2 2.3 2.3 4.7-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+input[type="checkbox"]:focus-visible {
+    outline: 2px solid #3ba7ff;
+    outline-offset: 2px;
+}
+input[type="checkbox"][aria-invalid="true"] {
+    border-color: #ff4d6d;
+}
+input[type="checkbox"]:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}

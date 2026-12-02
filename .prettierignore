@@ -1,0 +1,10 @@
+# Exports bruts de ComfyUI (scripts/art/generate.py), gardés tels quels.
+scripts/art/workflow_*.json
+
+# Généré par scripts/items/doc.ts : comparé tel quel par tests/items.test.js.
+docs/ITEMS.md
+
+# L'app mobile (Capacitor) : le build exporté et les projets natifs, générés.
+out/
+android/
+ios/

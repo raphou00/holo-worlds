@@ -1,0 +1,18 @@
+{
+  "_comment": "Qwen-Image-Edit 2511 (Apache 2.0) : une image de référence ({{REF1}}, envoyée par generate.py) et une consigne. Réglages du modèle officiel ComfyUI : 40 étapes, CFG 4, référence en index_timestep_zero. La taille de sortie vient du type d'entrée (latent vide), pas de la référence.",
+  "1": { "class_type": "UNETLoader", "inputs": { "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors", "weight_dtype": "default" } },
+  "2": { "class_type": "CLIPLoader", "inputs": { "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors", "type": "qwen_image", "device": "default" } },
+  "3": { "class_type": "VAELoader", "inputs": { "vae_name": "qwen_image_vae.safetensors" } },
+  "4": { "class_type": "ModelSamplingAuraFlow", "inputs": { "shift": 3.1, "model": ["1", 0] } },
+  "5": { "class_type": "CFGNorm", "inputs": { "strength": 1.0, "model": ["4", 0] } },
+  "10": { "class_type": "LoadImage", "inputs": { "image": "{{REF1}}" } },
+  "11": { "class_type": "FluxKontextImageScale", "inputs": { "image": ["10", 0] } },
+  "12": { "class_type": "TextEncodeQwenImageEditPlus", "inputs": { "clip": ["2", 0], "vae": ["3", 0], "image1": ["11", 0], "prompt": "{{PROMPT}}" } },
+  "13": { "class_type": "TextEncodeQwenImageEditPlus", "inputs": { "clip": ["2", 0], "vae": ["3", 0], "image1": ["11", 0], "prompt": "{{NEGATIVE}}" } },
+  "14": { "class_type": "FluxKontextMultiReferenceLatentMethod", "inputs": { "conditioning": ["12", 0], "reference_latents_method": "index_timestep_zero" } },
+  "15": { "class_type": "FluxKontextMultiReferenceLatentMethod", "inputs": { "conditioning": ["13", 0], "reference_latents_method": "index_timestep_zero" } },
+  "16": { "class_type": "EmptySD3LatentImage", "inputs": { "width": 1024, "height": 1024, "batch_size": 1 } },
+  "17": { "class_type": "KSampler", "inputs": { "model": ["5", 0], "positive": ["14", 0], "negative": ["15", 0], "latent_image": ["16", 0], "seed": 0, "steps": 40, "cfg": 4.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0 } },
+  "18": { "class_type": "VAEDecode", "inputs": { "samples": ["17", 0], "vae": ["3", 0] } },
+  "19": { "class_type": "SaveImage", "inputs": { "images": ["18", 0], "filename_prefix": "pounwin/edit" } }
+}

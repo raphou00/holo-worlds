@@ -1,0 +1,124 @@
+{
+    "_comment": "Décor du plateau Cascade : nuages (cloud-*) et cases (card-*, fonds de case vides : pastels, blanche, dorée pour le bonus, holo, allumée). python scripts/art/generate.py --content content/cascade-decor.json --workflow scripts/art/workflow_qwen_fast.json --variants 1, puis --pick <id>=1 (art/cascade/<id>.webp). Les cases vertes, dorées et holo sont dessinées sur fond magenta (card-m), comme les nuages blancs (cloud-m) : le vert se reflétait dessous. Les nuages affichés (cloud-1, 3, 5) sont dans content/cascade-art.json depuis le 29 novembre 2026.",
+    "template": "A stylized 3D cartoon game board tile for a children's match-and-swap puzzle game: {scene} Seen perfectly straight from the front, a square with generously rounded corners and a soft thick bevelled edge, like a chunky toy plastic tile, empty in the middle with nothing on it. Cute and friendly, made for young children, smooth clay-like matte materials with soft highlights, soft studio lighting from the top left, gentle shading, crisp clean silhouette, low detail, not realistic. A single tile, centered, the whole tile inside the frame filling about 85% of it, opaque, on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the object. No text, no letters, no numbers, no logos, no watermark.",
+    "templates": {
+        "cloud": "A stylized 3D cartoon decoration for a children's puzzle game: {scene} Cute and friendly, made for young children, smooth clay-like matte materials with soft highlights, soft studio lighting from the top left, gentle shading, crisp clean silhouette, low detail, not realistic. A single cloud, centered, wide, the whole cloud inside the frame filling about 85% of the width, opaque, on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the object. No text, no letters, no numbers, no logos, no watermark.",
+        "card-m": "A stylized 3D cartoon game board tile for a children's match-and-swap puzzle game: {scene} Seen perfectly straight from the front, a square with generously rounded corners and a soft thick bevelled edge, like a chunky toy plastic tile, empty in the middle with nothing on it. Cute and friendly, made for young children, smooth clay-like matte materials with soft highlights, soft studio lighting from the top left, gentle shading, crisp clean silhouette, low detail, not realistic. A single tile, centered, the whole tile inside the frame filling about 85% of it, opaque, on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the object. No text, no letters, no numbers, no logos, no watermark.",
+        "cloud-m": "A stylized 3D cartoon decoration for a children's puzzle game: {scene} Cute and friendly, made for young children, smooth clay-like matte materials with soft highlights, soft studio lighting from the top left, gentle shading, crisp clean silhouette, low detail, not realistic. A single cloud, centered, wide, the whole cloud inside the frame filling about 85% of the width, opaque, on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the object. No text, no letters, no numbers, no logos, no watermark."
+    },
+    "negative": "text, letters, numbers, logo, brand, watermark, background scenery, shadow, glow halo, multiple objects, cropped, blurry, deformed, scary, realistic, photorealistic, gradient background, vignette, spotlight, perspective, tilted, icon on the tile, symbol, pattern",
+    "kinds": {
+        "cloud": {
+            "size": [1024, 1024],
+            "out": [512, 512],
+            "dir": "art/cascade",
+            "max": 40000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "card": {
+            "size": [1024, 1024],
+            "out": [256, 256],
+            "dir": "art/cascade",
+            "max": 30000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "card-m": {
+            "size": [1024, 1024],
+            "out": [256, 256],
+            "dir": "art/cascade",
+            "max": 30000,
+            "alpha": true,
+            "key": [255, 0, 255]
+        },
+        "cloud-m": {
+            "size": [1024, 1024],
+            "out": [512, 512],
+            "dir": "art/cascade",
+            "max": 40000,
+            "alpha": true,
+            "key": [255, 0, 255]
+        }
+    },
+    "items": [
+        {
+            "id": "cloud-2",
+            "kind": "cloud-m",
+            "name": "cloud-2",
+            "scene": "a long flat white cartoon cloud with many small puffs."
+        },
+        {
+            "id": "cloud-4",
+            "kind": "cloud",
+            "name": "cloud-4",
+            "scene": "a fluffy white cartoon cloud with a pink sunset tint underneath."
+        },
+        {
+            "id": "cloud-6",
+            "kind": "cloud-m",
+            "name": "cloud-6",
+            "scene": "a big fluffy cartoon cloud lined with a thin gold glow on its edges."
+        },
+        {
+            "id": "card-pink",
+            "kind": "card",
+            "name": "card-pink",
+            "scene": "a soft pastel pink tile."
+        },
+        {
+            "id": "card-blue",
+            "kind": "card",
+            "name": "card-blue",
+            "scene": "a soft pastel sky blue tile."
+        },
+        {
+            "id": "card-yellow",
+            "kind": "card",
+            "name": "card-yellow",
+            "scene": "a soft pastel lemon yellow tile."
+        },
+        {
+            "id": "card-mint",
+            "kind": "card-m",
+            "name": "card-mint",
+            "scene": "a soft pastel mint green tile."
+        },
+        {
+            "id": "card-lavender",
+            "kind": "card",
+            "name": "card-lavender",
+            "scene": "a soft pastel lavender tile."
+        },
+        {
+            "id": "card-peach",
+            "kind": "card",
+            "name": "card-peach",
+            "scene": "a soft pastel peach orange tile."
+        },
+        {
+            "id": "card-white",
+            "kind": "card",
+            "name": "card-white",
+            "scene": "a pearly white tile."
+        },
+        {
+            "id": "card-gold",
+            "kind": "card-m",
+            "name": "card-gold",
+            "scene": "a shiny polished gold with a warm glow tile."
+        },
+        {
+            "id": "card-holo",
+            "kind": "card-m",
+            "name": "card-holo",
+            "scene": "a iridescent holographic rainbow pearl, pink blue and mint reflections tile."
+        },
+        {
+            "id": "card-lit",
+            "kind": "card",
+            "name": "card-lit",
+            "scene": "a bright glowing pink, lit up like it is shining tile."
+        }
+    ]
+}

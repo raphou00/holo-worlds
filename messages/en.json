@@ -1,0 +1,426 @@
+{
+    "shell": {
+        "loading": "Loading…",
+        "guestFailed": "Couldn't start the game. Try again.",
+        "offline": "Can't connect. Try again.",
+        "guest": {
+            "title": "Guest mode",
+            "sub": "Your game is only saved on this device.",
+            "saveLabel": "Save my game: create an account",
+            "saveTip": "Save my game",
+            "save": "Save"
+        }
+    },
+    "app": {
+        "retry": "Try again",
+        "close": "Close",
+        "nav": {
+            "label": "Navigation",
+            "home": "Home",
+            "collection": "Collection",
+            "shop": "Shop",
+            "profile": "Profile",
+            "boxes": "Boxes"
+        },
+        "top": {
+            "coins": "Coins",
+            "profile": "My profile, level {level}",
+            "settings": "Settings"
+        },
+        "time": {
+            "hm": "{h} h {m} min",
+            "ms": "{m} min {s} s",
+            "s": "{s} s"
+        },
+        "home": {
+            "pile": "Your boxes",
+            "prev": "Previous box",
+            "next": "Next box",
+            "inPile": "{count, plural, =0 {No boxes} one {# box to open} other {# boxes to open}}",
+            "open": "Open",
+            "empty": {
+                "title": "No boxes left",
+                "text": "A free box arrives every 6 hours.",
+                "freeReady": "Your free box is waiting: grab it right next to this.",
+                "nextFree": "Next free box in {time}.",
+                "shop": "Buy a box"
+            },
+            "free": {
+                "ready": "{count, plural, one {A free box is waiting} other {# free boxes are waiting}}",
+                "next": "Next one in {time}",
+                "full": "Reserve full ({max} at most): grab one!",
+                "got": "{box} added to your pile",
+                "waiting": "Your next box is on its way.",
+                "open": "Open now",
+                "keep": "Keep it for later",
+                "rule": "A free box every {hours} h, up to {max} in reserve."
+            },
+            "daily": {
+                "title": "Daily gift",
+                "gotBox": "{box} added to your pile",
+                "gotCoins": "+{coins} coins",
+                "dayN": "Day {n}",
+                "take": "Take the gift",
+                "comeBackIn": "Next gift in {time}",
+                "rule": "One gift a day, seven days in a row, then it starts again. Missing a day never resets anything."
+            },
+            "missions": {
+                "title": "Today's missions",
+                "resets": "New ones in {time}",
+                "list": {
+                    "cascade": "{count, plural, one {Play # game} other {Play # games}}",
+                    "open": "{count, plural, one {Open # box} other {Open # boxes}}",
+                    "free": "Grab a free box",
+                    "exchange": "Trade in a duplicate"
+                },
+                "gotBox": "{box} added to your pile",
+                "gotCoins": "+{coins} coins",
+                "take": "Take",
+                "claimed": "Collected",
+                "progress": "{n}/{goal}",
+                "bonusTitle": "Bonus: all three missions",
+                "bonusProgress": "{n}/{total} missions collected"
+            },
+            "today": "Today",
+            "fine": "By playing, you accept the <link>terms of use</link> and the <privacy>privacy policy</privacy>."
+        },
+        "open": {
+            "close": "Close",
+            "hold": "Hold the box to open it",
+            "new": "New!",
+            "duplicate": "Duplicate · ×{count}",
+            "series": "{series} series",
+            "xp": "+{xp} XP",
+            "levelUp": "Level {n}! A free {box}",
+            "seriesDone": "{series} series complete! Claim your reward",
+            "nextSame": "{count, plural, one {Open the last one} other {Open the next one (#)}}",
+            "nextOther": "Open: {box}",
+            "toShop": "Out of boxes: the shop",
+            "toCollection": "My collection",
+            "done": "Done",
+            "tap": "Tap the box to open it",
+            "vsBox": "· box {price}",
+            "taps": "Tap the box {count} times to open it",
+            "tapsMore": "{count, plural, one {One more time!} other {# more times!}}"
+        },
+        "collection": {
+            "title": "My collection",
+            "progress": "{found} of {total} items found",
+            "exchangeAll": "Trade in {count, plural, one {# duplicate} other {# duplicates}} · +{coins}",
+            "noDuplicates": "No duplicates",
+            "exchangedAll": "{count, plural, one {# duplicate traded in} other {# duplicates traded in}}: +{coins} coins",
+            "seriesClaimed": "Series complete! +{coins} coins and a {box}",
+            "filter": {
+                "all": "All",
+                "missing": "Missing",
+                "dupes": "Duplicates",
+                "owned": "Unlocked"
+            },
+            "unknown": "???",
+            "claimSeries": "Claim",
+            "seriesDone": "Series complete",
+            "seriesReward": "Complete the series: {coins} coins and a {box}",
+            "empty": {
+                "missing": "Nothing missing: your collection is complete!",
+                "dupes": "No duplicates yet.",
+                "owned": "Nothing unlocked yet: open your first box!"
+            },
+            "item": {
+                "unknown": "Mystery item",
+                "owned": "{count, plural, one {You have one} other {You have #}}",
+                "missing": "Not found yet",
+                "chances": "Chance per box",
+                "exchangeOne": "Trade in a duplicate",
+                "exchangeDupes": "Trade in all {count}",
+                "exchanged": "{count, plural, one {Duplicate traded in} other {# duplicates traded in}}: +{coins} coins",
+                "keepLast": "Your last copy stays in your collection: only duplicates can be traded in.",
+                "valueLabel": "Exchange value, in coins",
+                "valueBeats": "Worth more than a {box}",
+                "toMarket": "Market",
+                "power": "In a game: {power}"
+            }
+        },
+        "shop": {
+            "title": "Shop",
+            "lead": "Boxes to open, paid with coins you earn by playing. The odds are shown in full: they are exactly the ones used for the draw.",
+            "have": "{count} in your pile",
+            "line": {
+                "wood": "Free: small items to get started.",
+                "toy": "From 1 to 400: a bit of everything, to get started.",
+                "candy": "Up to 1000: rocking horse, kick scooter, gingerbread house.",
+                "gift": "Up to 2000: castle, birthday cake, giant diamond.",
+                "ocean": "Up to 4000: volcano, ice cream truck, unicorn plush.",
+                "space": "Up to 6750: golden microphone, holographic crystal, rainbow lollipop.",
+                "star": "Up to 9750: golden shell, crystal snowflake, rainbow.",
+                "magic": "Up to 14'000: unicorn, golden robot, golden car.",
+                "gold": "Up to 19'000: golden rose, golden dinosaur egg, golden pencil.",
+                "holo": "Up to 30'000: giant pearl, golden apple, golden shooting star."
+            },
+            "seeOdds": "See the odds",
+            "openNow": "Open now",
+            "bought": "{count, plural, one {{box} added to your pile} other {# × {box} added to your pile}}",
+            "earn": {
+                "cascade": "Game levels",
+                "title": "Earning coins",
+                "daily": "The calendar, every day",
+                "missions": "Today's missions",
+                "exchange": "Duplicates traded in",
+                "series": "Completed series",
+                "level": "A free box at every level"
+            },
+            "fine": "Coins are virtual and have no real value: they can't be withdrawn or exchanged for money.",
+            "oddsLead": "A single draw: every item in the box has its own chance, shown here. They are exactly the ones used for the draw.",
+            "unknownItem": "Mystery item",
+            "avgValue": "Average value",
+            "price": "Price",
+            "valueLead": "Every item has a value, which its duplicate pays out. On average, a box returns {rate} of its price; {pct} of openings give an item worth more than the box.",
+            "beatsPrice": "{pct} chance of winning more than the price",
+            "allOdds": "All the odds",
+            "open": "Open",
+            "later": "Buy for later"
+        },
+        "profile": {
+            "level": "Level {n}",
+            "since": "member since {date}",
+            "stats": {
+                "opened": "boxes opened",
+                "found": "items found",
+                "series": "series completed",
+                "games": "games played",
+                "bestXp": "best game (XP)"
+            },
+            "luck": {
+                "title": "Your luck",
+                "best": "Your best find",
+                "none": "Open your first box to see your luck here."
+            },
+            "menu": {
+                "history": "History",
+                "language": "Language",
+                "sound": "Sound and vibration",
+                "edit": "Name and avatar",
+                "odds": "Box odds",
+                "backup": "Backup"
+            },
+            "legal": {
+                "terms": "Terms of use",
+                "privacy": "Privacy",
+                "notice": "Legal notice"
+            },
+            "fine": "Holo Worlds is free: nothing to buy, no real money to win.",
+            "sound": {
+                "title": "Sound and vibration",
+                "sfx": "Sounds",
+                "sfxHint": "Buttons, opening, the reveal.",
+                "music": "Music",
+                "musicHint": "Soft music while you play.",
+                "vibrate": "Vibration",
+                "vibrateHint": "A light touch when you tap, stronger for a rare item.",
+                "noVibrate": "This browser does not support vibration.",
+                "device": "These settings are kept on this device.",
+                "on": "On",
+                "off": "Off",
+                "quit": "Quit the game",
+                "quitHint": "Back to the lobby. Your game is kept, you'll pick it up where you left it."
+            },
+            "player": "Player",
+            "edit": {
+                "title": "Your profile",
+                "device": "Your game is saved on this device.",
+                "username": "Your name",
+                "avatar": "Your avatar",
+                "avatarHint": "Pick a fruit.",
+                "avatarNone": "No avatar",
+                "save": "Save",
+                "saved": "Profile saved"
+            },
+            "backup": {
+                "title": "Backup",
+                "lead": "Your game is kept on this device only. Copy this code and keep it (in your notes, for instance) to get it back on another phone or after reinstalling.",
+                "yours": "Your code",
+                "copy": "Copy my code",
+                "copied": "Code copied",
+                "restoreLabel": "Restore a game",
+                "placeholder": "Paste a code here",
+                "restore": "Restore",
+                "confirm": "Replace my current game",
+                "bad": "This code can't be read. Check that it is complete."
+            }
+        },
+        "history": {
+            "back": "Profile",
+            "title": "History",
+            "lead": "Every box opened, purchase and reward, with your balance afterwards.",
+            "loading": "Loading…",
+            "none": "Nothing yet: open your first box!",
+            "failed": "The history couldn't be loaded.",
+            "more": "Show more",
+            "legacy": "Old game"
+        },
+        "cascade": {
+            "label": "Game board",
+            "level": "Level {n}",
+            "first": "{goal} You have {moves} moves.",
+            "hint": "Hint: swap the two bouncing fruits.",
+            "hintBtn": "{n, plural, =0 {No bulbs left: clear a level to earn one} one {A hint (# bulb)} other {A hint (# bulbs)}}",
+            "nope": "This swap doesn't join 4 fruits. It costs nothing, try elsewhere.",
+            "cage": "Caged",
+            "crate": "Wooden crate",
+            "blocked": "Caged fruits and crates don't move: merge right next to them to free them.",
+            "chain": "Chain reaction ×{n}",
+            "extra": "+1 move!",
+            "nothingLit": "No lit tile: the golden apple had nothing to pay.",
+            "shuffled": "No swap left: the fruits are shuffled.",
+            "endGreat": "Level cleared!",
+            "endAlmost": "So close!",
+            "endWonKicker": "Level {n}",
+            "endLostKicker": "Level {n}: out of moves",
+            "endMissing": "You were {points} XP short. Try again right away.",
+            "play": "Play",
+            "again": "Try again",
+            "next": "Next level",
+            "toHome": "Home",
+            "special": {
+                "basket": "Basket",
+                "dragon": "Dragon fruit",
+                "gold": "Golden apple"
+            },
+            "made": {
+                "basket": "A basket!",
+                "dragon": "A dragon fruit!",
+                "gold": "A golden apple!"
+            },
+            "fired": {
+                "basket": "The basket bursts!",
+                "dragon": "The dragon fruit takes them all!",
+                "gold": "The golden apple starts the bonus!"
+            },
+            "help": {
+                "title": "How to play",
+                "next": "Next",
+                "go": "Let's go!",
+                "swap": {
+                    "title": "Join 4 fruits",
+                    "text": "Swap two neighbouring tiles to join 4 or more matching fruits that touch. They merge, and new fruits fall in."
+                },
+                "goal": {
+                    "title": "Complete the goal",
+                    "text": "Each level has its own goal, to complete in a limited number of moves: earn XP, collect a fruit, break crates or open cages. It is written below the board."
+                },
+                "bonus": {
+                    "title": "Bonuses",
+                    "text": "5 fruits: a basket, which blasts the tiles around it. 6: a dragon fruit, which clears every fruit of the merged kind. 7: a golden apple. Merge right next to a bonus to trigger it."
+                },
+                "gold": {
+                    "title": "The golden apple pays",
+                    "text": "Tiles where fruits merge light up, and shine brighter each time. Merge next to a golden apple: every lit tile pays XP, and a brightly lit tile pays far more."
+                },
+                "stars": {
+                    "title": "Go for three stars",
+                    "text": "Beating the level gives one star. The other two are earned with XP: make big groups, trigger the golden apple, and finish fast, every move left gives XP."
+                }
+            },
+            "movesLeft": "{n, plural, =0 {No moves left} one {# move left} other {# moves left}}",
+            "bonusFlash": "Bonus! +{xp} XP",
+            "goalText": {
+                "xp": "Earn {n} XP.",
+                "fruit": "Collect {n} × {fruit}.",
+                "crates": "Break {n} crates.",
+                "cages": "Open {n} cages."
+            },
+            "leftFlash": "Moves left: +{xp} XP",
+            "starsHint": "First star: beat the level. The other two are earned with XP.",
+            "starsNow": "{n, plural, =0 {No star yet} one {# star} other {# stars}}",
+            "endNextStar": "{xp} more XP for the next star.",
+            "endPerfect": "Three stars: perfect!",
+            "endMissingGoal": "{n, plural, one {You were just # short. Try again right away.} other {You were # short. Try again right away.}}",
+            "replay": "Replay",
+            "praise": {
+                "0": "Sweet!",
+                "1": "Great!",
+                "2": "Amazing!",
+                "3": "Holo-tastic!"
+            },
+            "daily": {
+                "title": "Daily challenge",
+                "goal": "Score as much XP as you can in {moves} moves!",
+                "medal": {
+                    "0": "Nice try!",
+                    "1": "Bronze medal!",
+                    "2": "Silver medal!",
+                    "3": "Gold medal!"
+                },
+                "tomorrow": "A new challenge is waiting tomorrow.",
+                "share": "Holo Worlds · challenge of {day}: {xp} XP {stars}",
+                "shareBtn": "Share my score",
+                "copied": "Score copied, paste it to share!",
+                "toLevels": "Levels"
+            },
+            "shareLevel": "Holo Worlds · level {n} cleared: {xp} XP {stars}",
+            "shareBtn": "Share",
+            "madeItem": "Bonus: {item}!",
+            "firedItem": {
+                "basket": "{item} blasts everything around!",
+                "dragon": "{item} takes a whole kind!",
+                "gold": "{item} starts the bonus!"
+            }
+        },
+        "lobby": {
+            "label": "Game lobby",
+            "play": "Play",
+            "boxes": "My boxes",
+            "missions": "Daily missions",
+            "daily": "Daily gift",
+            "free": "Free box",
+            "series": "Series",
+            "ready": "Ready!",
+            "full": "Full",
+            "count": "{n}/{total}",
+            "level": "Level {n}",
+            "xp": "{into}/{need}",
+            "levelReward": "Next level: {box}",
+            "podium": "Your best items",
+            "world": "World {n}"
+        },
+        "odds": {
+            "title": "Odds",
+            "lead": "For each box, the chance of getting each rarity. These are exactly the odds used for every draw. Tap a box to see the odds of each item.",
+            "notSold": "Not in the shop",
+            "detail": "See each item",
+            "fine": "Each opening is drawn at random, independently of the previous ones."
+        },
+        "season": {
+            "title": "Season album {n}",
+            "daysLeft": "{n, plural, one {Last day} other {# days left}}",
+            "ready": "A box is waiting",
+            "lead": "{n, plural, one {Find these items before tonight: a box at every milestone.} other {Find these items by opening boxes within # days: a box at every milestone.}}",
+            "claim": "Claim",
+            "claimed": "{box} added to your pile",
+            "jokerTitle": "The joker",
+            "jokerText": "{need} duplicates for a missing album item. You have {have}.",
+            "joker": "Use",
+            "jokerDone": "{item} joins your album",
+            "full": "Album complete, well done!"
+        },
+        "notify": {
+            "freeTitle": "Your free box is ready",
+            "freeBody": "Come and open it: a new item is waiting."
+        },
+        "daily": {
+            "title": "Daily challenge",
+            "play": "Play the challenge",
+            "resume": "Resume the challenge",
+            "new": "New",
+            "abandoned": "Not finished",
+            "medals": "{n, plural, =0 {No medal} one {# medal} other {# medals}}"
+        },
+        "map": {
+            "title": "Level map",
+            "world": "World {n}",
+            "locked": "From level {n}",
+            "playLevel": "Play level {n}",
+            "replayLevel": "Replay level {n} ({stars, plural, one {# star} other {# stars}})",
+            "lockedLevel": "Level {n}, not open yet"
+        }
+    }
+}

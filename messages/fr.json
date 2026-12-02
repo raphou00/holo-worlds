@@ -1,0 +1,426 @@
+{
+    "shell": {
+        "loading": "Chargement…",
+        "guestFailed": "Impossible d'ouvrir la partie. Réessaie.",
+        "offline": "Connexion impossible. Réessaie.",
+        "guest": {
+            "title": "Mode invité",
+            "sub": "Ta partie n'est gardée que sur cet appareil.",
+            "saveLabel": "Sauvegarder ma partie : créer un compte",
+            "saveTip": "Sauvegarder ma partie",
+            "save": "Sauvegarder"
+        }
+    },
+    "app": {
+        "retry": "Réessayer",
+        "close": "Fermer",
+        "nav": {
+            "label": "Navigation",
+            "home": "Accueil",
+            "collection": "Collection",
+            "shop": "Boutique",
+            "profile": "Profil",
+            "boxes": "Boîtes"
+        },
+        "top": {
+            "coins": "Pièces",
+            "profile": "Mon profil, niveau {level}",
+            "settings": "Réglages"
+        },
+        "time": {
+            "hm": "{h} h {m} min",
+            "ms": "{m} min {s} s",
+            "s": "{s} s"
+        },
+        "home": {
+            "pile": "Tes boîtes",
+            "prev": "Boîte précédente",
+            "next": "Boîte suivante",
+            "inPile": "{count, plural, =0 {Aucune boîte} one {# boîte à ouvrir} other {# boîtes à ouvrir}}",
+            "open": "Ouvrir",
+            "empty": {
+                "title": "Plus de boîtes",
+                "text": "Une boîte gratuite arrive toutes les 6 heures.",
+                "freeReady": "Ta boîte gratuite t'attend : prends-la juste à côté.",
+                "nextFree": "Prochaine boîte gratuite dans {time}.",
+                "shop": "Acheter une boîte"
+            },
+            "free": {
+                "ready": "{count, plural, one {Une boîte gratuite t'attend} other {# boîtes gratuites t'attendent}}",
+                "next": "La suivante dans {time}",
+                "full": "Réserve pleine ({max} au plus) : prends-en une !",
+                "got": "{box} ajoutée à ta pile",
+                "waiting": "Ta prochaine boîte se prépare.",
+                "open": "Ouvrir maintenant",
+                "keep": "Garder pour plus tard",
+                "rule": "Une boîte gratuite toutes les {hours} h, jusqu'à {max} en réserve."
+            },
+            "daily": {
+                "title": "Cadeau du jour",
+                "gotBox": "{box} ajoutée à ta pile",
+                "gotCoins": "+{coins} pièces",
+                "dayN": "Jour {n}",
+                "take": "Prendre le cadeau",
+                "comeBackIn": "Prochain cadeau dans {time}",
+                "rule": "Un cadeau par jour, sept jours de suite, puis on recommence. Un jour manqué ne remet rien à zéro."
+            },
+            "missions": {
+                "title": "Missions du jour",
+                "resets": "Nouvelles dans {time}",
+                "list": {
+                    "cascade": "{count, plural, one {Joue # partie} other {Joue # parties}}",
+                    "open": "{count, plural, one {Ouvre # boîte} other {Ouvre # boîtes}}",
+                    "free": "Prends une boîte gratuite",
+                    "exchange": "Échange un doublon"
+                },
+                "gotBox": "{box} ajoutée à ta pile",
+                "gotCoins": "+{coins} pièces",
+                "take": "Prendre",
+                "claimed": "Récupéré",
+                "progress": "{n}/{goal}",
+                "bonusTitle": "Bonus : les trois missions",
+                "bonusProgress": "{n}/{total} missions récupérées"
+            },
+            "today": "Aujourd'hui",
+            "fine": "En jouant, tu acceptes les <link>conditions d'utilisation</link> et la <privacy>politique de confidentialité</privacy>."
+        },
+        "open": {
+            "close": "Fermer",
+            "hold": "Maintiens la boîte pour l'ouvrir",
+            "new": "Nouveau !",
+            "duplicate": "Doublon · ×{count}",
+            "series": "Série {series}",
+            "xp": "+{xp} XP",
+            "levelUp": "Niveau {n} ! {box} offerte",
+            "seriesDone": "Série {series} complète ! Récupère ta récompense",
+            "nextSame": "{count, plural, one {Ouvrir la dernière} other {Ouvrir la suivante (#)}}",
+            "nextOther": "Ouvrir : {box}",
+            "toShop": "Plus de boîtes : la boutique",
+            "toCollection": "Ma collection",
+            "done": "Terminer",
+            "tap": "Touche la boîte pour l'ouvrir",
+            "vsBox": "· boîte à {price}",
+            "taps": "Touche la boîte {count} fois pour l'ouvrir",
+            "tapsMore": "{count, plural, one {Encore une fois !} other {Encore # fois !}}"
+        },
+        "collection": {
+            "title": "Ma collection",
+            "progress": "{found} objets trouvés sur {total}",
+            "exchangeAll": "Échanger {count, plural, one {# doublon} other {# doublons}} · +{coins}",
+            "noDuplicates": "Aucun doublon",
+            "exchangedAll": "{count, plural, one {# doublon échangé} other {# doublons échangés}} : +{coins} pièces",
+            "seriesClaimed": "Série complète ! +{coins} pièces et {box}",
+            "filter": {
+                "all": "Tout",
+                "missing": "Manquants",
+                "dupes": "Doublons",
+                "owned": "Débloqués"
+            },
+            "unknown": "???",
+            "claimSeries": "Récupérer",
+            "seriesDone": "Série complète",
+            "seriesReward": "Complète la série : {coins} pièces et {box}",
+            "empty": {
+                "missing": "Rien ne manque : ta collection est complète !",
+                "dupes": "Aucun doublon pour l'instant.",
+                "owned": "Rien de débloqué pour l'instant : ouvre ta première boîte !"
+            },
+            "item": {
+                "unknown": "Objet mystère",
+                "owned": "{count, plural, one {Tu en as un} other {Tu en as #}}",
+                "missing": "Pas encore trouvé",
+                "chances": "Chances par boîte",
+                "exchangeOne": "Échanger un doublon",
+                "exchangeDupes": "Échanger les {count}",
+                "exchanged": "{count, plural, one {Doublon échangé} other {# doublons échangés}} : +{coins} pièces",
+                "keepLast": "Ton dernier exemplaire reste dans ta collection : seuls les doublons s'échangent.",
+                "valueLabel": "Valeur d'échange, en pièces",
+                "valueBeats": "Vaut plus qu'une {box}",
+                "toMarket": "Marché",
+                "power": "En partie : {power}"
+            }
+        },
+        "shop": {
+            "title": "Boutique",
+            "lead": "Des boîtes à ouvrir, payées en pièces gagnées en jouant. Les chances sont affichées en entier : ce sont celles du tirage.",
+            "have": "{count} dans ta pile",
+            "line": {
+                "wood": "Offerte : de petits objets pour commencer.",
+                "toy": "De 1.- à 400.- : de tout, pour commencer.",
+                "candy": "Jusqu'à 1000.- : cheval à bascule, trottinette, maison en pain d'épices.",
+                "gift": "Jusqu'à 2000.- : château, gâteau d'anniversaire, diamant géant.",
+                "ocean": "Jusqu'à 4000.- : volcan, camion de glaces, licorne en peluche.",
+                "space": "Jusqu'à 6750.- : micro d'or, cristal holographique, sucette arc-en-ciel.",
+                "star": "Jusqu'à 9750.- : coquillage d'or, flocon de cristal, arc-en-ciel.",
+                "magic": "Jusqu'à 14'000.- : licorne, robot doré, voiture d'or.",
+                "gold": "Jusqu'à 19'000.- : rose d'or, œuf de dinosaure d'or, crayon d'or.",
+                "holo": "Jusqu'à 30'000.- : perle géante, pomme d'or, étoile filante d'or."
+            },
+            "seeOdds": "Voir les chances",
+            "openNow": "Ouvrir maintenant",
+            "bought": "{count, plural, one {{box} ajoutée à ta pile} other {# × {box} ajoutées à ta pile}}",
+            "earn": {
+                "cascade": "Les niveaux du jeu",
+                "title": "Gagner des pièces",
+                "daily": "Le calendrier, chaque jour",
+                "missions": "Les missions du jour",
+                "exchange": "Les doublons échangés",
+                "series": "Les séries complètes",
+                "level": "Une boîte offerte à chaque niveau"
+            },
+            "fine": "Les pièces sont virtuelles et n'ont aucune valeur réelle : elles ne se retirent pas et ne s'échangent pas contre de l'argent.",
+            "oddsLead": "Un seul tirage : chaque objet de la boîte a sa chance, affichée ici. Ce sont exactement celles du tirage.",
+            "unknownItem": "Objet mystère",
+            "avgValue": "Valeur moyenne",
+            "price": "Prix",
+            "valueLead": "Chaque objet a une valeur, que rapporte son doublon. En moyenne, une boîte rend {rate} de son prix ; {pct} des ouvertures donnent un objet qui vaut plus que la boîte.",
+            "beatsPrice": "{pct} de chances de gagner plus que le prix",
+            "allOdds": "Toutes les chances",
+            "open": "Ouvrir",
+            "later": "Acheter pour plus tard"
+        },
+        "profile": {
+            "level": "Niveau {n}",
+            "since": "membre depuis le {date}",
+            "stats": {
+                "opened": "boîtes ouvertes",
+                "found": "objets trouvés",
+                "series": "séries complètes",
+                "games": "parties jouées",
+                "bestXp": "meilleure partie (XP)"
+            },
+            "luck": {
+                "title": "Ta chance",
+                "best": "Ta plus belle trouvaille",
+                "none": "Ouvre ta première boîte pour voir ta chance ici."
+            },
+            "menu": {
+                "history": "Historique",
+                "language": "Langue",
+                "sound": "Sons et vibrations",
+                "edit": "Pseudo et avatar",
+                "odds": "Chances des boîtes",
+                "backup": "Copie de secours"
+            },
+            "legal": {
+                "terms": "Conditions d'utilisation",
+                "privacy": "Confidentialité",
+                "notice": "Mentions légales"
+            },
+            "fine": "Holo Worlds est gratuit : rien à acheter, rien à gagner en argent.",
+            "sound": {
+                "title": "Sons et vibrations",
+                "sfx": "Sons",
+                "sfxHint": "Les boutons, l'ouverture, la révélation.",
+                "music": "Musique",
+                "musicHint": "Une musique douce pendant que tu joues.",
+                "vibrate": "Vibrations",
+                "vibrateHint": "Un petit retour quand tu touches, plus fort pour un objet rare.",
+                "noVibrate": "Ce navigateur ne permet pas les vibrations.",
+                "device": "Ces réglages sont gardés sur cet appareil.",
+                "on": "Activés",
+                "off": "Coupés",
+                "quit": "Quitter le jeu",
+                "quitHint": "Retour à l'accueil. Ta partie est gardée, tu la reprendras où tu l'as laissée."
+            },
+            "player": "Joueur",
+            "edit": {
+                "title": "Ton profil",
+                "device": "Ta partie est gardée sur cet appareil.",
+                "username": "Ton pseudo",
+                "avatar": "Ton avatar",
+                "avatarHint": "Choisis un fruit.",
+                "avatarNone": "Sans avatar",
+                "save": "Enregistrer",
+                "saved": "Profil enregistré"
+            },
+            "backup": {
+                "title": "Copie de secours",
+                "lead": "Ta partie est gardée sur cet appareil seulement. Copie ce code et garde-le (dans tes notes, par exemple) pour la retrouver sur un autre téléphone ou après une réinstallation.",
+                "yours": "Ton code",
+                "copy": "Copier mon code",
+                "copied": "Code copié",
+                "restoreLabel": "Restaurer une partie",
+                "placeholder": "Colle un code ici",
+                "restore": "Restaurer",
+                "confirm": "Remplacer ma partie actuelle",
+                "bad": "Ce code n'est pas lisible. Vérifie qu'il est complet."
+            }
+        },
+        "history": {
+            "back": "Profil",
+            "title": "Historique",
+            "lead": "Chaque ouverture, achat et récompense, avec ton solde après coup.",
+            "loading": "Chargement…",
+            "none": "Rien pour l'instant : ouvre ta première boîte !",
+            "failed": "L'historique n'a pas pu être chargé.",
+            "more": "Voir plus",
+            "legacy": "Ancienne partie"
+        },
+        "cascade": {
+            "label": "Plateau de jeu",
+            "level": "Niveau {n}",
+            "first": "{goal} Tu as {moves} coups.",
+            "hint": "Indice : échange les deux fruits qui rebondissent.",
+            "hintBtn": "{n, plural, =0 {Plus d'ampoule : réussis un niveau pour en gagner une} one {Un indice (# ampoule)} other {Un indice (# ampoules)}}",
+            "nope": "Cet échange ne réunit pas 4 fruits. Il ne coûte rien, essaie ailleurs.",
+            "cage": "En cage",
+            "crate": "Caisse en bois",
+            "blocked": "Les fruits en cage et les caisses ne bougent pas : fusionne juste à côté pour les libérer.",
+            "chain": "Réaction en chaîne ×{n}",
+            "extra": "+1 coup !",
+            "nothingLit": "Aucune case allumée : la pomme dorée n'a rien eu à payer.",
+            "shuffled": "Plus aucun échange : les fruits sont mélangés.",
+            "endGreat": "Niveau réussi !",
+            "endAlmost": "Presque !",
+            "endWonKicker": "Niveau {n}",
+            "endLostKicker": "Niveau {n} : plus de coups",
+            "endMissing": "Il manquait {points} XP. Retente tout de suite.",
+            "play": "Jouer",
+            "again": "Réessayer",
+            "next": "Niveau suivant",
+            "toHome": "Accueil",
+            "special": {
+                "basket": "Panier",
+                "dragon": "Fruit du dragon",
+                "gold": "Pomme dorée"
+            },
+            "made": {
+                "basket": "Un panier !",
+                "dragon": "Un fruit du dragon !",
+                "gold": "Une pomme dorée !"
+            },
+            "fired": {
+                "basket": "Le panier explose !",
+                "dragon": "Le fruit du dragon rafle tout !",
+                "gold": "La pomme dorée lance le bonus !"
+            },
+            "help": {
+                "title": "Comment jouer",
+                "next": "Suivant",
+                "go": "C'est parti !",
+                "swap": {
+                    "title": "Réunis 4 fruits",
+                    "text": "Échange deux cases voisines pour réunir 4 fruits identiques ou plus qui se touchent. Ils fusionnent, et de nouveaux fruits tombent."
+                },
+                "goal": {
+                    "title": "Remplis l'objectif",
+                    "text": "Chaque niveau a son objectif, à remplir en un nombre limité de coups : gagner de l'XP, récolter un fruit, casser des caisses ou ouvrir des cages. Il est écrit sous le plateau."
+                },
+                "bonus": {
+                    "title": "Les bonus",
+                    "text": "5 fruits : un panier, qui fait exploser les cases autour de lui. 6 : un fruit du dragon, qui rafle tous les fruits de la sorte fusionnée. 7 : une pomme dorée. Fusionne juste à côté d'un bonus pour le déclencher."
+                },
+                "gold": {
+                    "title": "La pomme dorée paie",
+                    "text": "Les cases où des fruits fusionnent s'allument, et brillent plus fort à chaque fois. Fusionne à côté d'une pomme dorée : toutes les cases allumées paient de l'XP, et une case très allumée paie bien plus."
+                },
+                "stars": {
+                    "title": "Vise les trois étoiles",
+                    "text": "Réussir le niveau donne une étoile. Les deux autres se gagnent à l'XP : fais de gros groupes, déclenche la pomme dorée, et finis vite, chaque coup restant rapporte de l'XP."
+                }
+            },
+            "movesLeft": "{n, plural, =0 {Plus de coups} one {# coup restant} other {# coups restants}}",
+            "bonusFlash": "Bonus ! +{xp} XP",
+            "goalText": {
+                "xp": "Gagne {n} XP.",
+                "fruit": "Récolte {n} × {fruit}.",
+                "crates": "Casse {n} caisses.",
+                "cages": "Ouvre {n} cages."
+            },
+            "leftFlash": "Coups restants : +{xp} XP",
+            "starsHint": "La première étoile : réussir le niveau. Les deux autres se gagnent à l'XP.",
+            "starsNow": "{n, plural, =0 {Pas encore d'étoile} one {# étoile} other {# étoiles}}",
+            "endNextStar": "Encore {xp} XP pour l'étoile suivante.",
+            "endPerfect": "Trois étoiles : parfait !",
+            "endMissingGoal": "{n, plural, one {Il en manquait # seul. Retente tout de suite.} other {Il en manquait #. Retente tout de suite.}}",
+            "replay": "Rejouer",
+            "praise": {
+                "0": "Super !",
+                "1": "Génial !",
+                "2": "Incroyable !",
+                "3": "Holo-fantastique !"
+            },
+            "daily": {
+                "title": "Défi du jour",
+                "goal": "Fais le plus d'XP possible en {moves} coups !",
+                "medal": {
+                    "0": "Bien essayé !",
+                    "1": "Médaille de bronze !",
+                    "2": "Médaille d'argent !",
+                    "3": "Médaille d'or !"
+                },
+                "tomorrow": "Un nouveau défi t'attend demain.",
+                "share": "Holo Worlds · défi du {day} : {xp} XP {stars}",
+                "shareBtn": "Partager mon score",
+                "copied": "Score copié, colle-le pour le partager !",
+                "toLevels": "Les niveaux"
+            },
+            "shareLevel": "Holo Worlds · niveau {n} réussi : {xp} XP {stars}",
+            "shareBtn": "Partager",
+            "madeItem": "Bonus : {item} !",
+            "firedItem": {
+                "basket": "{item} explose tout autour !",
+                "dragon": "{item} rafle toute une sorte !",
+                "gold": "{item} lance le bonus !"
+            }
+        },
+        "lobby": {
+            "label": "Accueil du jeu",
+            "play": "Jouer",
+            "boxes": "Mes boîtes",
+            "missions": "Missions du jour",
+            "daily": "Cadeau du jour",
+            "free": "Boîte gratuite",
+            "series": "Séries",
+            "ready": "Prêt !",
+            "full": "Plein",
+            "count": "{n}/{total}",
+            "level": "Niveau {n}",
+            "xp": "{into}/{need}",
+            "levelReward": "Prochain niveau : {box}",
+            "podium": "Tes plus beaux objets",
+            "world": "Monde {n}"
+        },
+        "odds": {
+            "title": "Chances",
+            "lead": "Pour chaque boîte, la chance d'obtenir chaque rareté. Ce sont exactement les chances du tirage. Touche une boîte pour voir la chance de chaque objet.",
+            "notSold": "Pas en boutique",
+            "detail": "Voir chaque objet",
+            "fine": "Chaque ouverture est tirée au hasard, indépendamment des précédentes."
+        },
+        "season": {
+            "title": "Album de saison {n}",
+            "daysLeft": "{n, plural, one {Dernier jour} other {Encore # jours}}",
+            "ready": "Une boîte t'attend",
+            "lead": "{n, plural, one {Trouve ces objets avant ce soir : une boîte à chaque palier.} other {Trouve ces objets en ouvrant des boîtes d'ici # jours : une boîte à chaque palier.}}",
+            "claim": "Prendre",
+            "claimed": "{box} ajoutée à ta pile",
+            "jokerTitle": "Le joker",
+            "jokerText": "{need} doublons contre un objet manquant de l'album. Tu en as {have}.",
+            "joker": "Utiliser",
+            "jokerDone": "{item} rejoint ton album",
+            "full": "Album complet, bravo !"
+        },
+        "notify": {
+            "freeTitle": "Ta boîte gratuite est prête",
+            "freeBody": "Viens l'ouvrir : un nouvel objet t'attend."
+        },
+        "daily": {
+            "title": "Défi du jour",
+            "play": "Jouer le défi",
+            "resume": "Reprendre le défi",
+            "new": "Nouveau",
+            "abandoned": "Pas terminé",
+            "medals": "{n, plural, =0 {Aucune médaille} one {# médaille} other {# médailles}}"
+        },
+        "map": {
+            "title": "Carte des niveaux",
+            "world": "Monde {n}",
+            "locked": "Dès le niveau {n}",
+            "playLevel": "Jouer le niveau {n}",
+            "replayLevel": "Rejouer le niveau {n} ({stars, plural, one {# étoile} other {# étoiles}})",
+            "lockedLevel": "Niveau {n}, pas encore ouvert"
+        }
+    }
+}

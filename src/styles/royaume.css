@@ -1,0 +1,5266 @@
+/* Holo Worlds : le thème « Royaume doré » (branche free-holocrate).
+ *
+ * Un vrai look de jeu mobile, à la place du « Blanc calme » sobre de main :
+ * un ciel bleu lumineux avec des nuages qui passent, des cadres dorés, des
+ * panneaux crème, de gros boutons qui s'enfoncent, des titres ronds et
+ * épais (Lilita One). Maquette de référence : l'artboard A du canevas
+ * https://claude.ai/artifact/27QQD4sCG6CqEgPF8r2Aes ; images à générer :
+ * holocrate-free/art/BIBLE-ART.md dans les fichiers du projet.
+ *
+ * Pourquoi une feuille à part, chargée APRÈS app.css, plutôt que réécrire
+ * app.css : app.css reste identique à main, donc les fusions main →
+ * free-holocrate ne se battent jamais sur le style. Tout ce qui change ici
+ * est une surcharge ; enlever l'import dans (app)/layout.tsx rend
+ * exactement l'ancien look.
+ *
+ * Les couleurs du texte dépendent de ce qu'il y a dessous :
+ *  - sur le ciel (.main, la barre du haut) : texte blanc avec un contour
+ *    bleu nuit pour les titres ;
+ *  - sur les panneaux crème (cartes, fiches, fenêtres) : texte bleu nuit.
+ * D'où les variables --text / --muted redéfinies par zone : les règles
+ * d'app.css, qui lisent var(--text), suivent toutes seules.
+ *
+ * LES IMAGES (générées en local avec ComfyUI, voir la bible) : chaque
+ * emplacement lit une variable --art-… qui n'est PAS définie pour l'instant,
+ * donc c'est le dessin en CSS qui s'affiche (la valeur de secours du var()).
+ * uiArt.ts définit la variable quand le fichier art/ui/<id>.webp existe. */
+
+@font-face {
+    font-family: "Lilita One";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/lilita-one-latin.woff2") format("woff2");
+}
+
+:root {
+    /* Le ciel et l'or. */
+    --sky-1: #6fd0ff;
+    --sky-2: #3a8ff0;
+    --sky-3: #1f55b8;
+    --navy: #173a86;
+    --navy-2: #2b5bc0;
+    --navy-ink: #1b2f6b;
+    --gold-1: #ffe57e;
+    --gold-2: #f2b21f;
+    --gold-3: #a8670c;
+    --cream: #fff9ec;
+    --cream-2: #f6ead0;
+    --green-1: #7ee35a;
+    --green-2: #34b02a;
+    --green-3: #1e7a17;
+    --red-1: #ff6b7f;
+    --red-2: #ff3b5c;
+    --red-3: #9e1430;
+
+    /* Les rôles d'app.css, version panneau crème (c'est le cas par défaut :
+       fenêtres, fiches et menus sont posés directement dans <body>). */
+    --bg: var(--sky-2);
+    --bg-2: var(--cream-2);
+    --text: var(--navy-ink);
+    --muted: #5b6b94;
+    --faint: #9aa6c4;
+    --surface-2: rgb(27 47 107 / 0.07);
+    --surface-3: rgb(27 47 107 / 0.13);
+    --glass: var(--cream);
+    --glass-strong: var(--cream);
+    --hair: rgb(27 47 107 / 0.1);
+    --good: #1f9d3a;
+    --bad: #e0243a;
+    --gold: var(--gold-2);
+    --gold-deep: #c47a00;
+    --sky: #2f8cff;
+    --shadow:
+        0 0 0 3px #f2c14e, 0 5px 0 3px var(--gold-3),
+        0 12px 24px rgb(10 30 80 / 0.28);
+    --shadow-lg:
+        0 0 0 3px #f2c14e, 0 6px 0 3px var(--gold-3),
+        0 20px 40px rgb(10 30 80 / 0.35);
+    --radius: 22px;
+    --radius-s: 14px;
+
+    /* Titres et montants : Lilita One, ronde et épaisse, n'existe qu'en une
+       graisse. font-synthesis: none (sur body) empêche le navigateur de
+       l'épaissir encore (les règles d'app.css demandent 600 à 900). */
+    --display: "Lilita One", "Inter", system-ui, sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --locale-bg: var(--cream);
+
+    /* LES IMAGES GÉNÉRÉES (fond, nuages, cadre, cases, socle du lobby) :
+       src/components/app/uiArt.ts définit les variables --art-… au
+       démarrage, pour chaque fichier de art/ui/ qui existe. Rien à
+       décommenter : on dépose l'image (scripts/art/generate.py --content
+       content/ui-art.json), on recharge, elle est là. Une image absente
+       laisse le dessin CSS de secours. */
+}
+
+body {
+    background: var(--sky-2);
+    color: var(--text);
+    font-weight: 500;
+    font-synthesis: none;
+}
+h1,
+h2,
+h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+h3 {
+    font-family: var(--body);
+    font-weight: 800;
+}
+
+/* ---------- Le ciel ---------- */
+
+/* Le calque fixe des halos d'app.css devient le ciel ; ses trois halos
+   deviennent trois nuages qui traversent l'écran, très lentement. */
+.aurora {
+    background: var(
+        --art-page,
+        var(
+            --art-sky,
+            radial-gradient(
+                circle at 50% -10%,
+                rgb(255 255 255 / 0.45),
+                transparent 45%
+            ),
+            linear-gradient(
+                180deg,
+                var(--sky-1) 0%,
+                var(--sky-2) 48%,
+                var(--sky-3) 100%
+            )
+        )
+    );
+}
+/* L'écran de Cascade a son propre décor (art/ui/bg-play.webp, la clairière)
+   quand il existe. Sans lui, --art-page ne vaut rien et le ciel revient. */
+:root:has(.app.view-play) .aurora {
+    --art-page: var(--art-play-world, var(--art-play));
+}
+.aurora i {
+    width: min(62vw, 420px);
+    height: auto;
+    aspect-ratio: 2.4;
+    border-radius: 0;
+    opacity: 0.55;
+    filter: drop-shadow(0 6px 0 rgb(80 140 220 / 0.25));
+    animation: rk-cloud 140s linear infinite;
+}
+/* Un nuage dessiné en CSS (trois bosses et une base), en attendant les
+   images --art-cloud-1..3. */
+:root {
+    --cloud-css:
+        radial-gradient(circle at 32% 62%, #fff 0 23%, transparent 23.5%),
+        radial-gradient(circle at 54% 42%, #fff 0 28%, transparent 28.5%),
+        radial-gradient(circle at 74% 60%, #fff 0 21%, transparent 21.5%),
+        radial-gradient(
+            ellipse 44% 22% at 52% 74%,
+            #fff 0 99%,
+            transparent 100%
+        );
+}
+.aurora .a1 {
+    inset: 9% auto auto 0;
+    background: var(--art-cloud-1, var(--cloud-css));
+    animation-duration: 150s;
+    animation-delay: -40s;
+}
+.aurora .a2 {
+    inset: 34% auto auto 0;
+    width: min(44vw, 300px);
+    opacity: 0.4;
+    background: var(--art-cloud-2, var(--cloud-css));
+    animation-duration: 190s;
+    animation-delay: -120s;
+}
+.aurora .a3 {
+    inset: 68% auto auto 0;
+    width: min(54vw, 360px);
+    opacity: 0.35;
+    background: var(--art-cloud-3, var(--cloud-css));
+    animation-duration: 170s;
+    animation-delay: -10s;
+}
+@keyframes rk-cloud {
+    from {
+        transform: translateX(-70vw);
+    }
+    to {
+        transform: translateX(130vw);
+    }
+}
+
+/* ---------- Le texte sur le ciel ---------- */
+
+.top,
+.main,
+.splash,
+.opening-hint {
+    --text: #fff;
+    --muted: #f4f8ff;
+    --faint: #e3eeff;
+    --surface-2: rgb(10 30 90 / 0.22);
+    --surface-3: rgb(10 30 90 / 0.32);
+    /* Le contour bleu nuit du texte posé sur le ciel (voir « Lisibilité »
+       en fin de fichier). Les panneaux le remettent à zéro. */
+    --sky-ink: #173e8c;
+    --sky-halo:
+        1px 0 0 var(--sky-ink), -1px 0 0 var(--sky-ink), 0 1px 0 var(--sky-ink),
+        0 -1px 0 var(--sky-ink), 1px 1px 0 var(--sky-ink),
+        -1px 1px 0 var(--sky-ink), 1px -1px 0 var(--sky-ink),
+        -1px -1px 0 var(--sky-ink), 0 2px 0 var(--sky-ink);
+    --sky-title: #fff;
+    --sky-title-stroke: 6px var(--sky-ink);
+    --sky-title-shadow: 0 3px 0 var(--sky-ink), 0 6px 10px rgb(10 30 80 / 0.25);
+}
+/* Une ombre légère sous tout le texte posé sur le ciel : le haut du ciel
+   est clair, le texte blanc s'y perdait. Les panneaux l'annulent. */
+.main {
+    text-shadow: 0 1px 1px rgb(23 62 140 / 0.5);
+}
+.main .muted,
+.main .page-head .muted,
+.main .section-head > span {
+    font-weight: 600;
+}
+.btn:not(.primary),
+.segmented button.is-on,
+.chip,
+.dock-link {
+    text-shadow: none;
+}
+.main h1,
+.main .section-title,
+.main .series-head h2,
+.main .stage-title,
+.main .page-head h2 {
+    text-shadow:
+        0 3px 0 #173e8c,
+        0 0 2px #173e8c;
+}
+
+/* Tout ce qui est un panneau crème repasse au texte bleu nuit. */
+.card,
+.group,
+.tile,
+.shop-card,
+.stat,
+.sheet,
+.reveal-card,
+.reveal-banner,
+.cz-card,
+.cz-bonus,
+.toast,
+.form-card {
+    --text: var(--navy-ink);
+    --muted: #5b6b94;
+    --faint: #9aa6c4;
+    --sky-halo: none;
+    --sky-title: var(--navy-ink);
+    --sky-title-stroke: 0 transparent;
+    --sky-title-shadow: none;
+    --surface-2: rgb(27 47 107 / 0.07);
+    --surface-3: rgb(27 47 107 / 0.13);
+    color: var(--text);
+    text-shadow: none;
+}
+.card h1,
+.card h2,
+.group h2,
+.sheet h1,
+.sheet h2,
+.cz-card h2 {
+    text-shadow: none;
+}
+
+/* ---------- Panneaux ---------- */
+
+/* Crème, un liseré doré et une épaisseur dorée dessous : des plaques
+   posées sur le ciel. Plus de verre flouté (le flou coûtait cher). */
+.card,
+.group,
+.shop-card,
+.stat,
+.reveal-card,
+.reveal-banner,
+.cz-card,
+.cz-bonus {
+    background: var(--cream);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: var(--shadow);
+}
+.tile {
+    background:
+        radial-gradient(
+            circle at 50% 38%,
+            color-mix(in oklab, var(--rc) 26%, transparent),
+            transparent 62%
+        ),
+        var(--cream);
+    box-shadow:
+        0 0 0 2px #f2c14e,
+        0 4px 0 2px var(--gold-3),
+        0 10px 18px rgb(10 30 80 / 0.22);
+}
+/* Pas encore trouvé : une plaque bleu pâle pleine (transparente, on
+   voyait les nuages passer derrière, comme si elle était cassée). */
+.tile.is-missing {
+    background: #b9d6fa;
+    box-shadow:
+        inset 0 0 0 2px rgb(255 255 255 / 0.55),
+        0 4px 0 #7fa6dd;
+}
+.tile.is-missing .tile-name {
+    color: #5b6b94;
+}
+.tile-name {
+    font-weight: 800;
+}
+.sheet {
+    background: var(--cream);
+    box-shadow:
+        0 -3px 0 #f2c14e,
+        0 -10px 30px rgb(10 30 80 / 0.3);
+}
+.modal::backdrop {
+    background: rgb(10 25 70 / 0.45);
+}
+.row-icon {
+    background: linear-gradient(var(--gold-1), var(--gold-2));
+    color: var(--navy-ink);
+    box-shadow: 0 3px 0 var(--gold-3);
+}
+
+/* ---------- Boutons ---------- */
+
+/* De gros boutons qui ont une épaisseur : l'ombre dure dessous est le
+   « flanc » du bouton ; on l'enfonce en le touchant. */
+.btn {
+    min-height: 46px;
+    border-radius: 16px;
+    background: linear-gradient(#ffffff, #dfe9ff);
+    box-shadow: 0 4px 0 #8ea6d8;
+    color: var(--navy-ink);
+    font: 800 15px/1 var(--body);
+    transition:
+        transform 0.08s,
+        box-shadow 0.08s,
+        filter 0.15s,
+        opacity 0.15s;
+}
+.btn:hover:not(:disabled) {
+    background: linear-gradient(#ffffff, #e9f0ff);
+    filter: brightness(1.04);
+}
+.btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #8ea6d8;
+}
+.btn.primary {
+    background: linear-gradient(var(--green-1), var(--green-2));
+    box-shadow: 0 4px 0 var(--green-3);
+    color: #fff;
+    font: 400 18px/1 var(--display);
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 0 var(--green-3);
+}
+.btn.primary:hover:not(:disabled) {
+    background: linear-gradient(#8ff06b, #3cbe31);
+}
+.btn.primary:active:not(:disabled) {
+    box-shadow: 0 1px 0 var(--green-3);
+}
+.btn.danger {
+    background: linear-gradient(var(--red-1), var(--red-2));
+    box-shadow: 0 4px 0 var(--red-3);
+    color: #fff;
+}
+.btn.big {
+    min-height: 56px;
+    border-radius: 18px;
+    font-size: 21px;
+}
+.btn.small {
+    min-height: 36px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+.btn:disabled {
+    opacity: 0.5;
+    filter: saturate(0.3);
+}
+.icon-btn {
+    background: linear-gradient(#ffffff, #dfe9ff);
+    box-shadow: 0 3px 0 #8ea6d8;
+    color: var(--navy);
+}
+.icon-btn:hover:not(:disabled) {
+    background: #fff;
+}
+.icon-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #8ea6d8;
+}
+.link-btn,
+.back-link {
+    font-weight: 700;
+}
+.chip {
+    font-weight: 800;
+}
+.chip.is-good {
+    background: var(--green-2);
+    color: #fff;
+}
+.chip.is-warn {
+    background: var(--gold-2);
+    color: var(--navy-ink);
+}
+
+/* Les choix à onglets : une rainure bleu nuit, l'onglet choisi en or. */
+.segmented {
+    border-radius: 14px;
+    background: rgb(10 30 90 / 0.3);
+}
+.segmented button {
+    color: #fff;
+    font-weight: 700;
+}
+.segmented button.is-on {
+    background: linear-gradient(var(--gold-1), var(--gold-2));
+    box-shadow: 0 2px 0 var(--gold-3);
+    color: var(--navy-ink);
+    font-weight: 800;
+}
+
+/* Barres : un fond creusé, un remplissage rose → or. */
+.bar {
+    height: 10px;
+    background: rgb(10 30 90 / 0.25);
+    box-shadow: inset 0 2px 0 rgb(0 0 0 / 0.15);
+}
+.bar.small {
+    height: 6px;
+}
+.bar i {
+    background: linear-gradient(90deg, #ff5fa2, var(--gold-1));
+}
+.ring::before {
+    background: conic-gradient(
+        var(--gold-2) calc(var(--p) * 1turn),
+        rgb(27 47 107 / 0.15) 0
+    );
+}
+
+.input {
+    background: #fff;
+    box-shadow: inset 0 0 0 2px #e6d6ac;
+    font-weight: 600;
+}
+.input:focus {
+    box-shadow:
+        inset 0 0 0 2px var(--gold-2),
+        0 0 0 4px rgb(242 178 31 / 0.25);
+}
+
+.toast {
+    border-radius: 16px;
+    background: var(--cream);
+    box-shadow: var(--shadow-lg);
+    font-weight: 800;
+}
+
+/* ---------- Barre du haut, menu du bas ---------- */
+
+.top::before {
+    background: linear-gradient(rgb(31 85 184 / 0.92), rgb(31 85 184 / 0.82));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 3px 0 rgb(10 30 90 / 0.25);
+}
+/* Le logo existe en clair et en foncé : sur le ciel, la version claire
+   n'existe pas encore en couleur, on blanchit le foncé. */
+.top .logo {
+    filter: drop-shadow(0 2px 0 rgb(23 62 140 / 0.8));
+}
+.balance {
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 14px 0 6px;
+    border-radius: 999px;
+    background: rgb(10 30 90 / 0.45);
+    box-shadow: inset 0 2px 0 rgb(0 0 0 / 0.2);
+    color: #fff;
+    font: 400 19px/1 var(--display);
+    letter-spacing: 0.02em;
+}
+.balance b {
+    font-weight: 400;
+}
+
+/* Le menu du bas : une barre bleu nuit au bord doré, cinq cases séparées
+   par un filet ; l'onglet ouvert sort de la barre, plus gros, sur une case
+   plus claire, avec son nom dessous. Garde le comportement d'app.css (il
+   s'efface en descendant). */
+.dock {
+    gap: 0;
+    align-items: stretch;
+    height: calc(var(--tab-h) + 6px + var(--safe-b));
+}
+.dock::before {
+    inset: 0;
+    border-radius: 0;
+    background: linear-gradient(#1d4aa0, var(--navy) 40%, #0f2766);
+    box-shadow:
+        0 -3px 0 #f2c14e,
+        0 -6px 0 var(--gold-3),
+        0 -12px 24px rgb(10 30 80 / 0.3);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    mask: none;
+    -webkit-mask: none;
+}
+.dock-link {
+    position: relative;
+    flex: 1;
+    max-width: 110px;
+    width: auto;
+    height: auto;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    border-radius: 0;
+    color: #fff;
+    text-decoration: none;
+}
+.dock-link + .dock-link {
+    box-shadow: inset 2px 0 0 rgb(5 20 60 / 0.45);
+}
+.dock-link .gi {
+    width: 34px;
+    height: 34px;
+    --h: 0.7;
+    filter: saturate(0.75) drop-shadow(0 2px 0 rgb(5 20 60 / 0.5));
+    transition:
+        transform 0.25s var(--spring),
+        filter 0.2s;
+}
+.dock-link.is-home .gi {
+    width: 40px;
+    height: 40px;
+}
+.dock-name {
+    display: none;
+    font: 400 13px/1 var(--display);
+    letter-spacing: 0.03em;
+    text-shadow: 0 2px 0 rgb(5 20 60 / 0.8);
+}
+/* L'onglet ouvert : une case carrée plus claire (pas d'arrondi), l'icône
+   agrandie qui ne dépasse plus que d'un rien au-dessus de la barre, et son
+   nom juste dessous : l'ensemble tient au milieu de la case. */
+.dock-link.is-on {
+    background: linear-gradient(#3f7be0, #2453b0);
+    box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.25),
+        inset 0 0 0 2px #f2c14e;
+    border-radius: 0;
+    color: #fff;
+}
+.dock-link.is-on .gi {
+    --h: 1;
+    filter: drop-shadow(0 3px 0 rgb(5 20 60 / 0.5));
+    transform: translateY(-5px) scale(1.3);
+}
+.dock-link.is-on .dock-name {
+    display: block;
+    margin-top: 0;
+}
+.dock-link:active .gi {
+    transform: scale(0.86);
+}
+.dock-link.is-on:active .gi {
+    transform: translateY(-5px) scale(1.15);
+}
+/* Les icônes dessinées (28.11) : un peu plus grandes que les SVG (le dessin
+   a sa marge et son contour), toutes de la même taille, et en couleurs
+   pleines même éteintes (les couleurs servent à reconnaître l'onglet) ;
+   l'onglet éteint est juste un peu plus terne. */
+.dock-link .dock-art,
+.dock-link.is-home .dock-art {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    filter: saturate(0.85) brightness(0.92)
+        drop-shadow(0 2px 0 rgb(5 20 60 / 0.5));
+}
+.dock-link.is-on .dock-art {
+    filter: drop-shadow(0 3px 0 rgb(5 20 60 / 0.5));
+}
+
+/* Les couleurs des icônes de jeu (GameIcons.tsx) : --a la couleur, --b son
+   ombre, --s le détail, --h la force du vernis. */
+.gi {
+    --a: #ffd23f;
+    --b: #c7781a;
+    --s: #fff;
+    --h: 1;
+    overflow: visible;
+}
+.gi-home {
+    --a: #fff1c4;
+    --b: #b0642a;
+    --s: #ff5a5f;
+    --c: #c9473f;
+    --g: #4cbc48;
+    --o: #7a3f0a;
+    --k: #ffd23f;
+    --w: #ffe46b;
+}
+.gi-crown {
+    --a: #ffd23f;
+    --b: #a8670c;
+    --s: #ff3b5c;
+}
+.gi-album {
+    --a: #8a5cff;
+    --b: #4b2fb8;
+    --s: #ffd23f;
+}
+.gi-crate {
+    --a: #ff9f1c;
+    --b: #a8520a;
+    --s: #ffe27a;
+}
+.gi-bag {
+    --a: #ff4d6d;
+    --b: #a8163a;
+    --s: #ffd23f;
+}
+.gi-quest {
+    --a: #2f8cff;
+    --b: #1d4fb3;
+    --s: #fff;
+}
+.gi-gift {
+    --a: #ff4d8d;
+    --b: #a8164f;
+    --s: #ffd23f;
+}
+.gi-free {
+    --a: #3ed14a;
+    --b: #1e7a17;
+    --s: #2f8cff;
+}
+.gi-trophy {
+    --a: #ffd23f;
+    --b: #b06a12;
+    --s: #fff6b0;
+}
+.gi-gear {
+    --a: #dfe8fb;
+    --b: #5b6b8f;
+    --s: #ffd23f;
+}
+.gi-star {
+    --a: #ffd23f;
+    --b: #a8670c;
+}
+
+/* Les réglages, en haut à droite : un bouton rond cerclé d'or. */
+.top-gear {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    margin-left: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(#2453b0, var(--navy));
+    box-shadow:
+        0 0 0 3px #f2c14e,
+        0 3px 0 3px var(--gold-3);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.top:has(.top-gear) {
+    justify-content: flex-start;
+}
+.top:has(.top-gear) .balance {
+    margin-left: auto;
+}
+.top-gear .gi {
+    width: 28px;
+    height: 28px;
+}
+.top-gear:active {
+    transform: scale(0.9) rotate(30deg);
+}
+
+/* ---------- Écran de chargement ---------- */
+
+.splash {
+    background: linear-gradient(
+        180deg,
+        var(--sky-1),
+        var(--sky-2) 50%,
+        var(--sky-3)
+    );
+}
+/* Des rayons de soleil qui tournent lentement derrière, effacés vers les
+   bords. */
+.splash-rays {
+    position: absolute;
+    inset: -50%;
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgb(255 255 255 / 0.16) 0 9deg,
+        transparent 9deg 18deg
+    );
+    mask: radial-gradient(circle at 50% 50%, #000 0 18%, transparent 46%);
+    -webkit-mask: radial-gradient(
+        circle at 50% 50%,
+        #000 0 18%,
+        transparent 46%
+    );
+    animation: rk-spin 40s linear infinite;
+    pointer-events: none;
+}
+.splash-stage {
+    position: relative;
+    gap: 18px;
+}
+/* L'icône de l'app, une tuile arrondie cerclée d'or qui rebondit. */
+.splash-icon {
+    display: block;
+    width: 128px;
+    height: 128px;
+    overflow: hidden;
+    border-radius: 30px;
+    box-shadow:
+        0 0 0 4px #f2c14e,
+        0 7px 0 4px var(--gold-3),
+        0 18px 30px rgb(10 30 80 / 0.4);
+    animation: rk-splash-hop 1.4s cubic-bezier(0.3, 0, 0.4, 1) infinite;
+}
+.splash-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+@keyframes rk-splash-hop {
+    0%,
+    100% {
+        transform: translateY(0) scale(1.06, 0.94);
+    }
+    15% {
+        transform: translateY(0) scale(1, 1);
+    }
+    45% {
+        transform: translateY(-22px) scale(0.97, 1.04);
+    }
+    75% {
+        transform: translateY(0) scale(1, 1);
+    }
+}
+.splash-logo {
+    width: min(72vw, 300px);
+    height: auto;
+    margin-top: 6px;
+    filter: drop-shadow(0 6px 0 rgb(23 62 140 / 0.35));
+}
+.splash-name {
+    margin-top: 6px;
+    text-align: center;
+}
+/* La barre : un rail bleu nuit cerclé d'or, une jauge verte rayée qui
+   avance jusqu'à 85 % puis file à 100 % quand tout est prêt. */
+.splash-bar {
+    position: relative;
+    width: min(64vw, 240px);
+    height: 22px;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 11px;
+    background: linear-gradient(#081b4a, #142f74);
+    box-shadow:
+        0 0 0 3px #f2c14e,
+        0 4px 0 3px var(--gold-3),
+        inset 0 3px 3px rgb(0 0 0 / 0.45);
+}
+.splash-bar i {
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    width: 85%;
+    border-radius: 8px;
+    background:
+        linear-gradient(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 55%),
+        repeating-linear-gradient(
+            -45deg,
+            rgb(255 255 255 / 0.18) 0 6px,
+            transparent 6px 12px
+        ),
+        linear-gradient(#a6f26a, #4cc43c 55%, #2c9a2a);
+    background-size:
+        100% 100%,
+        17px 17px,
+        100% 100%;
+    animation:
+        rk-splash-fill 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) both,
+        xp-stripes 1.2s linear infinite;
+}
+@keyframes rk-splash-fill {
+    from {
+        width: 6%;
+    }
+}
+.splash.is-out .splash-bar i {
+    width: calc(100% - 6px);
+    animation: xp-stripes 1.2s linear infinite;
+    transition: width 0.25s ease-out;
+}
+.splash-label {
+    color: #fff;
+    font: 400 18px/1 var(--display);
+    letter-spacing: 0.04em;
+    -webkit-text-stroke: 4px var(--sky-ink, #173e8c);
+    paint-order: stroke fill;
+}
+@media (prefers-reduced-motion: reduce) {
+    .splash-rays,
+    .splash-icon,
+    .splash-bar i {
+        animation: none;
+    }
+}
+
+/* ---------- Cascade : le plateau ---------- */
+
+/* Le cadre doré épais, l'intérieur bleu nuit. Le cadre est un dégradé posé
+   sous une bordure transparente (border-box), l'intérieur sur padding-box ;
+   l'image du cadre (has-art-frame, plus bas) remplace les deux. */
+.cz-board {
+    position: relative;
+    gap: 4px;
+    padding: 8px;
+    border: 7px solid transparent;
+    border-radius: 26px;
+    background: var(
+        --art-frame-css,
+        linear-gradient(var(--navy), var(--navy)) padding-box,
+        linear-gradient(
+                160deg,
+                #fff3b0,
+                var(--gold-1) 20%,
+                var(--gold-2) 60%,
+                #d89412
+            )
+            border-box
+    );
+    box-shadow:
+        0 7px 0 var(--gold-3),
+        0 16px 28px rgb(10 30 80 / 0.38);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+/* Un reflet qui passe sur l'or toutes les 7 secondes. */
+.cz-board::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    z-index: 6;
+    border-radius: 26px;
+    background: linear-gradient(
+            115deg,
+            transparent 42%,
+            rgb(255 255 255 / 0.5) 50%,
+            transparent 58%
+        )
+        no-repeat;
+    background-size: 300% 100%;
+    background-position: 150% 0;
+    mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    padding: 7px;
+    pointer-events: none;
+    animation: rk-sheen 7s ease-in-out infinite;
+}
+@keyframes rk-sheen {
+    0%,
+    70% {
+        background-position: 150% 0;
+    }
+    100% {
+        background-position: -50% 0;
+    }
+}
+.cz-board.is-idle {
+    filter: saturate(0.6) brightness(0.9);
+    opacity: 0.75;
+}
+.cz-cell {
+    border-radius: 11px;
+    background: var(--art-cell, var(--navy-2));
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.22);
+}
+/* Les cases allumées : de plus en plus dorées (niveaux 1 à 3). */
+.cz-cell.l1 {
+    background: var(--art-cell-lit, #3d63b8);
+    box-shadow:
+        inset 0 0 0 2px rgb(255 216 74 / 0.6),
+        inset 0 -3px 0 rgb(0 0 0 / 0.2);
+}
+.cz-cell.l2 {
+    background: var(--art-cell-lit, #6b6aa8);
+    box-shadow:
+        inset 0 0 0 3px #ffd84a,
+        0 0 10px rgb(255 216 74 / 0.55);
+}
+.cz-cell.l3 {
+    background: var(--art-cell-lit, #b48a3a);
+    box-shadow:
+        inset 0 0 0 3px #fff0a0,
+        0 0 16px rgb(255 216 74 / 0.9);
+}
+.cz-stars {
+    background: var(--gold-2);
+    color: var(--navy-ink);
+    box-shadow: 0 1px 0 var(--gold-3);
+}
+.cz-cell.l3 .cz-stars {
+    background: #fff0a0;
+}
+/* Les symboles : une pastille bonbon de la couleur de la sorte, brillante
+   en haut, avec une épaisseur dessous. */
+.cz-tile {
+    inset: 2px;
+    border-radius: 11px;
+    background: radial-gradient(
+        circle at 50% 30%,
+        color-mix(in srgb, var(--tint) 35%, #fff),
+        var(--tint) 72%
+    );
+    box-shadow:
+        inset 0 -3px 0 rgb(0 0 0 / 0.18),
+        inset 0 2px 0 rgb(255 255 255 / 0.6),
+        0 2px 0 rgb(0 0 0 / 0.28);
+}
+.cz-tile img {
+    filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.3));
+}
+.cz-cell.is-sel .cz-tile {
+    outline: 3px solid #fff;
+    box-shadow:
+        0 0 0 3px rgb(255 255 255 / 0.4),
+        0 0 14px #fff;
+    transform: scale(1.06);
+}
+.cz-cell.is-hint .cz-tile {
+    outline: 3px dashed #fff;
+}
+.cz-tile.is-link {
+    box-shadow:
+        0 0 0 3px #ffd84a,
+        0 0 14px #ffd84a;
+}
+.cz-key {
+    background: var(--art-key, var(--holo));
+    box-shadow:
+        0 0 0 2px #fff,
+        0 0 14px rgb(255 255 255 / 0.9);
+}
+.cz-key b {
+    font: 400 22px/1 var(--display);
+    text-shadow:
+        0 2px 0 rgb(0 0 0 / 0.45),
+        0 0 2px rgb(0 0 0 / 0.6);
+}
+.cz-board.is-focus .cz-cell:not(.is-lit) .cz-tile {
+    background: color-mix(in srgb, var(--tint) 25%, var(--navy));
+}
+.cz-board.is-focus .cz-cell:not(.is-lit) .cz-tile img {
+    filter: brightness(0.7) saturate(0.4) opacity(0.5);
+}
+.cz-prize {
+    background: var(--art-cell-revealed, var(--navy));
+    box-shadow: inset 0 0 0 2px var(--gold-2);
+    color: #ffe14d;
+    font: 400 15px/1 var(--display);
+}
+.cz-coin {
+    background: var(
+        --art-coin,
+        radial-gradient(circle at 35% 30%, #fff6c9 0 12%, transparent 45%),
+        radial-gradient(
+            circle,
+            #ffd65a 0 58%,
+            #f2b53a 60% 66%,
+            #d1901a 68% 100%
+        )
+    );
+}
+.cz-coin b {
+    font-family: var(--display);
+    font-weight: 400;
+}
+
+/* Les compteurs au-dessus du plateau : des plaques bleu nuit cerclées d'or,
+   le chiffre en gros. */
+.cz-pill {
+    --text: #fff;
+    padding: 8px 12px;
+    border-radius: 16px;
+    background:
+        linear-gradient(var(--navy), #10296a) padding-box,
+        linear-gradient(var(--gold-1), var(--gold-2)) border-box;
+    border: 3px solid transparent;
+    box-shadow:
+        0 4px 0 var(--gold-3),
+        0 8px 14px rgb(10 30 80 / 0.25);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: #fff;
+}
+.cz-pill small {
+    color: #bcd4ff;
+    font-weight: 800;
+}
+.cz-pill b {
+    font: 400 28px/1 var(--display);
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 0 #0b2258;
+}
+.cz-pill.is-low b {
+    color: var(--red-1);
+}
+.cz-pill.has-key b {
+    filter: none;
+    text-shadow: none;
+}
+
+/* « +120 », « Cascade x3 » : un gros texte jaune cerclé, qui pop. */
+.cz-flash {
+    padding: 0;
+    background: none;
+    color: #ffe14d;
+    font: 400 38px/1 var(--display);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-shadow:
+        0 4px 0 #b25a00,
+        0 0 3px #b25a00,
+        0 8px 16px rgb(0 0 0 / 0.35);
+}
+.cz-info {
+    color: var(--muted);
+    font-weight: 600;
+}
+.cz-card h2 {
+    font: 400 30px/1.1 var(--display);
+}
+.cz-win,
+.cz-bonus-total strong {
+    font-family: var(--display);
+    font-weight: 400;
+    color: #e08a00;
+    text-shadow: 0 2px 0 rgb(168 103 12 / 0.25);
+}
+.cz-bonus-title {
+    color: var(--muted);
+    font-weight: 800;
+}
+.cz-bonus-list li {
+    background: rgb(27 47 107 / 0.06);
+    font-weight: 700;
+}
+.cz-boxes {
+    font-weight: 800;
+}
+
+/* ---------- Accueil, boutique, profil ---------- */
+
+.stage-title {
+    font-family: var(--display);
+    font-weight: 400;
+}
+.stage-arrow {
+    background: linear-gradient(#ffffff, #dfe9ff);
+    box-shadow: 0 3px 0 #8ea6d8;
+    color: var(--navy);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.home-fine,
+.home-fine a {
+    color: var(--muted);
+}
+.stat b,
+.stat strong {
+    font-family: var(--display);
+    font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aurora i,
+    .cz-board::after {
+        animation: none;
+    }
+}
+
+/* ---------- Les images du plateau (art/cascade/) ----------
+ *
+ * Les symboles, la clé, la pièce et la boîte sont maintenant des
+ * images dessinées (générées en local, voir content/cascade-art.json) : plus
+ * de pastille de couleur derrière, le symbole se pose directement sur la
+ * case bleue, comme dans la maquette. Une ombre dure dessous lui donne du
+ * volume. La sélection, l'indice et le lien passent sur la case. */
+
+.cz-tile {
+    background: none;
+    box-shadow: none;
+}
+.cz-tile img,
+.cz-key img {
+    width: 88%;
+    height: 88%;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.28));
+}
+/* Les symboles en autocollant : un liseré blanc autour du contour marine,
+   puis l'ombre. Sans lui, le contour marine se fondait dans le bleu de la
+   case et les sortes sombres (la lune violette, la feuille) manquaient de
+   contraste (29 novembre 2026). Un peu plus de couleur aussi. */
+.cz-tile img {
+    filter: saturate(1.15) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)
+        drop-shadow(0 3px 0 rgb(0 0 0 / 0.3));
+}
+.cz-cell.is-sel {
+    box-shadow:
+        inset 0 0 0 3px #fff,
+        0 0 14px rgb(255 255 255 / 0.85);
+}
+.cz-cell.is-sel .cz-tile {
+    outline: none;
+    box-shadow: none;
+    transform: scale(1.12);
+}
+/* L'indice (10 s sans jouer) : les deux objets rebondissent, rien d'autre (le cadre vert en tirets a été retiré le
+   29 novembre 2026). */
+.cz-cell.is-hint,
+.cz-cell.is-hint .cz-tile {
+    outline: none;
+}
+.cz-cell.is-hint .cz-tile {
+    animation: rk-hint 0.45s cubic-bezier(0.3, 0, 0.5, 1) infinite alternate;
+}
+@keyframes rk-hint {
+    from {
+        transform: translateY(2px) scale(1.02, 0.96);
+    }
+    to {
+        transform: translateY(-5px) scale(1.06);
+    }
+}
+.cz-tile.is-link {
+    outline: none;
+    box-shadow: none;
+}
+.cz-tile.is-link img {
+    filter: drop-shadow(0 0 6px #ffd84a) drop-shadow(0 0 2px #fff);
+}
+/* La clé : l'image seule, qui pulse ; le compte à rebours de la
+   clé dans une pastille rouge en haut à droite. */
+.cz-key {
+    background: none;
+    box-shadow: none;
+}
+.cz-key b {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--red-2);
+    box-shadow: 0 2px 0 var(--red-3);
+    color: #fff;
+    font: 400 14px/1 var(--display);
+    text-shadow: none;
+}
+/* Un tout petit effet pour qu'on reconnaisse la clé d'un coup
+   d'œil parmi les fruits : un halo doré derrière et l'image qui se balance à peine.
+   L'animation est sur l'image et le halo, pas sur la case : la chute et le
+   tremblement de la clé (is-shake) gardent leur transform. */
+.cz-key::before {
+    content: "";
+    position: absolute;
+    inset: 8%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgb(255 226 120 / 0.75),
+        rgb(255 200 60 / 0.25) 55%,
+        transparent 72%
+    );
+    animation: rk-halo 1.6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+.cz-key img {
+    position: relative;
+    animation: rk-sway 2.4s ease-in-out infinite;
+}
+@keyframes rk-halo {
+    from {
+        opacity: 0.55;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+@keyframes rk-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+@keyframes rk-sway {
+    0%,
+    100% {
+        transform: rotate(-5deg);
+    }
+    50% {
+        transform: rotate(5deg) scale(1.04);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cz-key::before,
+    .cz-key img {
+        animation: none;
+    }
+}
+.cz-board.is-focus .cz-cell:not(.is-lit) .cz-tile {
+    background: none;
+}
+/* La pièce : l'image (Piece, Cascade.tsx), le montant en texte par-dessus. */
+.cz-coin,
+.cz-bonus-total .cz-coin,
+.cz-coin.is-top {
+    position: relative;
+    background: none;
+    box-shadow: none;
+}
+.cz-coin-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 2px 1px rgb(80 40 0 / 0.3));
+}
+.cz-coin b {
+    position: relative;
+    margin-top: -4%;
+}
+.cz-coin.is-mid {
+    box-shadow: 0 0 10px rgb(242 181 58 / 0.6);
+}
+.cz-coin.is-big,
+.cz-coin.is-top {
+    box-shadow: 0 0 16px rgb(242 181 58 / 0.9);
+}
+/* La plus grosse pièce (25 et plus) : un éclat arc-en-ciel qui tourne
+   autour, comme les gains holographiques. */
+.cz-coin.is-top::before {
+    content: "";
+    position: absolute;
+    inset: -8%;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        rgb(255 79 154 / 0.55),
+        rgb(255 201 60 / 0.55),
+        rgb(75 227 107 / 0.5),
+        rgb(56 200 245 / 0.55),
+        rgb(255 79 154 / 0.55)
+    );
+    filter: blur(4px);
+    animation: rk-spin 3s linear infinite;
+}
+@keyframes rk-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+.cz-coin b {
+    color: #fff;
+    text-shadow:
+        0 2px 0 #8a5a00,
+        0 0 2px #8a5a00;
+}
+/* La boîte gagnée : le cadeau sur la même carte holographique que les
+   objets (fin de fichier, « Les gains holographiques »). */
+.cz-prize.is-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.cz-bonus-gift {
+    background: none;
+}
+.cz-bonus-gift img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ---------- Barre du haut : l'avatar ---------- */
+
+/* Le bouton du profil : le médaillon couronné (art/future/dock-profile.webp).
+   Il a déjà son anneau d'or, le bouton n'ajoute rien. L'image a des marges
+   vides : 56 px, pour un médaillon à la taille du bouton des réglages. */
+.top-avatar {
+    position: relative;
+    flex: none;
+    display: block;
+    margin: -8px -6px -4px;
+    text-decoration: none;
+    transition: transform 0.1s;
+}
+.top-avatar img {
+    display: block;
+    width: 56px;
+    height: 56px;
+    filter: drop-shadow(0 3px 4px rgb(10 30 80 / 0.35));
+}
+.top-avatar:active {
+    transform: scale(0.94);
+}
+.top-level {
+    position: absolute;
+    right: -8px;
+    bottom: -6px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 11px;
+    background: linear-gradient(var(--green-1), var(--green-2));
+    box-shadow: 0 2px 0 var(--green-3);
+    color: #fff;
+    font: 400 13px/22px var(--display);
+    text-align: center;
+    text-shadow: 0 1px 0 var(--green-3);
+}
+
+/* ---------- Le lobby (l'accueil) ---------- */
+
+/* Un seul écran, sans défilement : la barre de niveau en haut, la scène au
+   milieu (les médaillons sur les côtés, le titre et les personnages au
+   centre), les deux gros boutons en bas. */
+.lobby {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 12px;
+    min-height: calc(
+        100svh - var(--top-h) - var(--safe-t) - var(--tab-h) - var(--safe-b) -
+            40px
+    );
+    padding: 2px 0 6px;
+}
+/* L'accueil ne défile pas : c'est un écran de jeu. La page dépassait de
+   6 px (assez pour glisser) ; elle tient maintenant dans l'écran, et le
+   défilement est coupé, rebond compris. App.tsx la remet en haut. */
+html:has(.app.view-home),
+html:has(.app.view-home) body {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+.home.is-free {
+    gap: 0;
+}
+
+/* Le décor du lobby : l'image générée (art/ui/bg-lobby.webp) si elle existe,
+   sinon le ciel et trois collines vertes dessinées en dégradés. */
+:root:has(.app.view-home) .aurora {
+    background: var(
+        --art-lobby,
+        radial-gradient(
+            75% 30% at 12% 100%,
+            #7fe06a 0 70%,
+            #4cbc48 99%,
+            transparent 100%
+        ),
+        radial-gradient(
+            85% 34% at 92% 100%,
+            #6fd25e 0 70%,
+            #3fa83e 99%,
+            transparent 100%
+        ),
+        radial-gradient(
+            130% 40% at 50% 112%,
+            #58c450 0 75%,
+            #2f9133 99%,
+            transparent 100%
+        ),
+        radial-gradient(
+            circle at 50% -10%,
+            rgb(255 255 255 / 0.45),
+            transparent 45%
+        ),
+        linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 55%, #6fc8ff 100%)
+    );
+}
+
+/* La barre de niveau : une plaque bleu nuit cerclée d'or, l'étoile du
+   niveau qui déborde à gauche, la boîte du niveau suivant à droite. Entre
+   les deux, la jauge d'XP (XpBar, ui.tsx), partagée avec le profil. */
+.level-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 42px;
+    margin: 10px 8px 0 24px;
+    padding: 0 42px 0 40px;
+    border-radius: 21px;
+    background:
+        linear-gradient(rgb(255 255 255 / 0.12), transparent 50%),
+        linear-gradient(#2253b4, var(--navy) 60%, #102a6e);
+    box-shadow:
+        0 0 0 3px #f2c14e,
+        0 0 0 5px #b97a12,
+        0 6px 14px rgb(10 30 80 / 0.35);
+}
+.level-bar .level-star {
+    position: absolute;
+    left: -26px;
+    top: 50%;
+    transform: translateY(-54%);
+}
+
+/* L'étoile du niveau (LevelStar, ui.tsx) : le dessin SVG, le nombre
+   par-dessus, blanc au contour ambré épais pour se lire sur le jaune. */
+.level-star {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    filter: drop-shadow(0 3px 2px rgb(10 30 80 / 0.35));
+}
+.level-star svg {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.level-star b {
+    position: relative;
+    grid-area: 1 / 1;
+    padding-top: 0.2em;
+    color: #fff;
+    font: 400 1em/1 var(--display);
+    letter-spacing: -0.02em;
+    -webkit-text-stroke: 0.22em #9a4d00;
+    paint-order: stroke fill;
+    text-shadow: 0 0.08em 0 #7a3a00;
+}
+
+/* La jauge d'XP (XpBar, ui.tsx) : un rail creusé bleu nuit, une jauge
+   verte bombée (vernis en haut, rayures qui défilent doucement) et le
+   compte au milieu, en blanc cerclé de bleu nuit. */
+.xp-bar {
+    position: relative;
+    display: block;
+    flex: 1;
+    height: 24px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(#081b4a, #142f74);
+    box-shadow:
+        inset 0 3px 3px rgb(0 0 0 / 0.45),
+        0 1px 0 rgb(255 255 255 / 0.18);
+}
+.xp-bar i {
+    position: absolute;
+    inset: 2px auto 2px 2px;
+    min-width: 20px;
+    max-width: calc(100% - 4px);
+    border-radius: 10px;
+    background:
+        linear-gradient(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 55%),
+        repeating-linear-gradient(
+            -45deg,
+            rgb(255 255 255 / 0.16) 0 6px,
+            transparent 6px 12px
+        ),
+        linear-gradient(#a6f26a, #4cc43c 55%, #2c9a2a);
+    background-size:
+        100% 100%,
+        17px 17px,
+        100% 100%;
+    box-shadow:
+        inset 0 -2px 0 rgb(20 90 20 / 0.45),
+        0 0 8px rgb(140 240 90 / 0.5);
+    animation: xp-stripes 1.2s linear infinite;
+    transition: width 0.6s var(--ease);
+}
+@keyframes xp-stripes {
+    to {
+        background-position:
+            0 0,
+            17px 0,
+            0 0;
+    }
+}
+.xp-text {
+    position: relative;
+    display: block;
+    color: #fff;
+    font: 400 14px/24px var(--display);
+    letter-spacing: 0.05em;
+    text-align: center;
+    -webkit-text-stroke: 3px #0d2463;
+    paint-order: stroke fill;
+    text-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .xp-bar i {
+        animation: none;
+    }
+}
+.level-gift {
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    transform: translateY(-50%) rotate(8deg);
+    filter: drop-shadow(0 3px 0 rgb(10 30 80 / 0.35));
+    animation: rk-wiggle 3.2s ease-in-out infinite;
+}
+@keyframes rk-wiggle {
+    0%,
+    82%,
+    100% {
+        transform: translateY(-50%) rotate(8deg);
+    }
+    86% {
+        transform: translateY(-50%) rotate(-6deg) scale(1.08);
+    }
+    90% {
+        transform: translateY(-50%) rotate(12deg) scale(1.08);
+    }
+    94% {
+        transform: translateY(-50%) rotate(2deg);
+    }
+}
+
+/* La scène : les médaillons collés aux bords, le centre libre. */
+.lobby-stage {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) 76px;
+    align-items: stretch;
+    margin-inline: -8px;
+}
+.lobby-side {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+    align-content: start;
+    padding-top: 10px;
+}
+.lobby-center {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* Un médaillon : un disque bleu clair cerclé d'or, l'icône dedans, la
+   plaque du compte à rebours dessous, à cheval sur le cercle. */
+.side-btn {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    width: 76px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.side-btn:active {
+    transform: scale(0.92);
+}
+.side-medal {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 28%, #fff 0 8%, transparent 30%),
+        radial-gradient(circle at 50% 40%, #8fd8ff, #3a8ff0 75%);
+    box-shadow:
+        0 0 0 4px #ffd75a,
+        0 0 0 6px var(--gold-3),
+        0 6px 0 5px rgb(10 30 80 / 0.28);
+}
+.side-medal .side-ic {
+    width: 48px;
+    height: 48px;
+    filter: drop-shadow(0 2px 0 rgb(10 30 80 / 0.35));
+    pointer-events: none;
+}
+.side-btn.is-ready .side-medal .side-ic {
+    animation: rk-hop 1.6s ease-in-out infinite;
+}
+@keyframes rk-hop {
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+    }
+    70% {
+        transform: translateY(-5px) rotate(-6deg);
+    }
+    80% {
+        transform: translateY(0) rotate(4deg);
+    }
+}
+.side-plate {
+    z-index: 1;
+    min-width: 64px;
+    max-width: 82px;
+    margin-top: -10px;
+    padding: 3px 7px 4px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: linear-gradient(#2453b0, var(--navy));
+    box-shadow:
+        0 0 0 2px #f2c14e,
+        0 3px 0 2px var(--gold-3);
+    font: 400 12px/1.1 var(--display);
+    letter-spacing: 0.03em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.side-btn.is-ready .side-plate {
+    background: linear-gradient(var(--green-1), var(--green-2));
+    box-shadow:
+        0 0 0 2px #fff6c8,
+        0 3px 0 2px var(--green-3);
+    text-shadow: 0 1px 0 var(--green-3);
+}
+.side-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(var(--red-1), var(--red-2));
+    box-shadow:
+        0 0 0 2px #fff,
+        0 2px 0 2px var(--red-3);
+    font: 400 16px/1 var(--display);
+    /* Centré à la hauteur des capitales, comme .lobby-badge. */
+    text-box: trim-both cap alphabetic;
+}
+
+/* Plus précis que « .main h1 » : une ombre de texte se verrait à travers
+   les lettres en dégradé (leur couleur est transparente). */
+.main .lobby-title,
+.main .lobby-title span {
+    text-shadow: none;
+}
+.lobby-title {
+    display: grid;
+    justify-items: center;
+    margin: 4px 0 0;
+    line-height: 0.9;
+    text-shadow: none;
+}
+.lobby-logo {
+    width: min(60vw, 320px);
+    height: auto;
+    filter: drop-shadow(0 6px 0 rgb(23 62 140 / 0.35));
+}
+/* Le nom, tant que le logo généré n'existe pas : des lettres dorées
+   épaisses, cerclées de brun, un peu penchées. */
+.lobby-name {
+    font: 400 clamp(36px, 11vw, 64px) / 0.95 var(--display);
+    letter-spacing: 0.02em;
+    background: linear-gradient(#fff6b0 10%, #ffd23f 45%, #f39a12 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 2px #8a4a00;
+    filter: drop-shadow(0 4px 0 #8a4a00)
+        drop-shadow(0 10px 14px rgb(10 30 80 / 0.35));
+    transform: rotate(-3deg);
+}
+.lobby-free {
+    margin-top: -2px;
+    padding: 2px 14px 4px;
+    border-radius: 12px;
+    background: linear-gradient(var(--green-1), var(--green-2));
+    box-shadow: 0 4px 0 var(--green-3);
+    color: #fff;
+    font: 400 clamp(18px, 5vw, 26px) / 1.1 var(--display);
+    letter-spacing: 0.04em;
+    text-shadow: 0 2px 0 var(--green-3);
+    transform: rotate(2deg);
+}
+/* Le podium (Home.tsx) : les trois plus beaux objets du joueur sur trois
+   marches, or au milieu (la plus haute), argent à gauche, bronze à
+   droite, le numéro gravé sur le devant. Chaque objet flotte au-dessus de
+   sa marche dans une lueur de la couleur de sa rareté. Sur téléphone, le
+   podium déborde sur les colonnes des médaillons pour que les objets
+   restent grands. Agrandi le 29 novembre 2026 (il laissait un grand vide
+   sous les médaillons) : il va jusqu'au bord des médaillons, les objets
+   sont grossis (transform, qui ne change pas la mise en page : une largeur
+   au-delà de 100 % élargissait la colonne et décentrait le podium) et les
+   marches sont plus hautes. Sur un écran bas, tout redescend pour ne pas
+   toucher les boutons. */
+.lobby-podium {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    max-width: 540px;
+    align-self: end;
+    margin: 0 auto;
+    padding-bottom: 5%;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.podium-spot {
+    --i: 0;
+    display: grid;
+    justify-items: center;
+    width: 30%;
+}
+.podium-spot.is-1 {
+    z-index: 1;
+    width: 40%;
+}
+.podium-item {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(100%, 15svh);
+    aspect-ratio: 1;
+    margin-bottom: -4px;
+    animation: rk-bob 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.6s);
+}
+.is-1 .podium-item {
+    width: min(100%, 19svh);
+}
+.podium-item > * {
+    transform: scale(1.18);
+    transform-origin: 50% 80%;
+}
+.podium-item::before {
+    content: "";
+    position: absolute;
+    inset: 6%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--rc, #b18cff) 60%, transparent),
+        transparent 68%
+    );
+}
+.podium-item.r-l::before {
+    animation: rk-aura 1.6s ease-in-out infinite alternate;
+}
+@keyframes rk-aura {
+    to {
+        transform: scale(1.18);
+        opacity: 0.75;
+    }
+}
+.podium-item .item-art img {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 6px 0 rgb(10 30 80 / 0.28));
+}
+.podium-empty {
+    display: grid;
+    place-items: center;
+    width: 62%;
+    aspect-ratio: 1;
+    border: 3px dashed rgb(255 255 255 / 0.75);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.22);
+    color: #fff;
+    font: 400 40px/1 var(--display);
+    text-shadow: var(--sky-halo);
+}
+.podium-step {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 44px;
+    border-radius: 12px 12px 6px 6px;
+    background: linear-gradient(#ffe6cc, #e8a46a);
+    box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.7),
+        0 5px 0 #a8612c,
+        0 12px 16px rgb(10 30 80 / 0.25);
+    color: #8a4a1c;
+    font: 400 26px/1 var(--display);
+    text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+}
+.is-1 .podium-step {
+    height: 70px;
+    background: linear-gradient(#fff3a8, #ffc63a);
+    box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.75),
+        0 5px 0 #c27c0e,
+        0 12px 16px rgb(10 30 80 / 0.25);
+    color: #a35b00;
+    font-size: 34px;
+}
+.is-2 .podium-step {
+    height: 56px;
+    background: linear-gradient(#ffffff, #cdd7e6);
+    box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.8),
+        0 5px 0 #8794aa,
+        0 12px 16px rgb(10 30 80 / 0.25);
+    color: #56637a;
+}
+@media (max-width: 520px) {
+    .lobby-podium {
+        width: calc(100% + 152px);
+        max-width: none;
+        margin-inline: -76px;
+    }
+}
+@media (max-height: 720px) {
+    .podium-item > * {
+        transform: none;
+    }
+    .podium-step {
+        height: 32px;
+        font-size: 22px;
+    }
+    .is-1 .podium-step {
+        height: 50px;
+        font-size: 28px;
+    }
+    .is-2 .podium-step {
+        height: 40px;
+    }
+}
+
+/* « Mes boîtes » quand il y a des boîtes à ouvrir : toutes les 3 s, le
+   bouton bat deux fois et un anneau doré s'en échappe. Décalé du souffle
+   de « Jouer » pour que les deux ne bougent pas ensemble. */
+.lobby-btn.is-boxes.has-boxes {
+    animation: rk-nudge 3s ease-in-out 1s infinite;
+}
+.lobby-btn.is-boxes.has-boxes::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border: 3px solid #ffd75a;
+    border-radius: 25px;
+    opacity: 0;
+    pointer-events: none;
+    animation: rk-ring 3s ease-out 1s infinite;
+}
+.lobby-btn.is-boxes.has-boxes:active {
+    animation: none;
+}
+@keyframes rk-nudge {
+    0%,
+    20%,
+    100% {
+        transform: scale(1);
+    }
+    6% {
+        transform: scale(1.08);
+    }
+    12% {
+        transform: scale(0.98);
+    }
+    16% {
+        transform: scale(1.04);
+    }
+}
+@keyframes rk-ring {
+    0% {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+    30%,
+    100% {
+        opacity: 0;
+        transform: scale(1.12, 1.35);
+    }
+}
+@keyframes rk-bob {
+    0%,
+    100% {
+        transform: translateY(0) scale(1, 1);
+    }
+    45% {
+        transform: translateY(-8px) scale(0.98, 1.03);
+    }
+    55% {
+        transform: translateY(-8px) scale(0.98, 1.03);
+    }
+    90% {
+        transform: translateY(0) scale(1.04, 0.96);
+    }
+}
+
+/* En bas : « Jouer » en vert, large, et les boîtes en rouge-orangé. */
+.lobby-cta {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 12px;
+    width: min(100%, 520px);
+    margin: 0 auto;
+}
+.lobby-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 74px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 22px;
+    background: linear-gradient(#ff9a5a, #f0532d 60%, #d93a1d);
+    box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.45),
+        inset 0 0 0 3px rgb(255 220 180 / 0.55),
+        0 0 0 3px #ffd75a,
+        0 6px 0 3px #8f2410,
+        0 12px 18px rgb(10 30 80 / 0.3);
+    color: #fff;
+    font: 400 24px/1 var(--display);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    text-shadow: 0 3px 0 #8f2410;
+    cursor: pointer;
+    transition:
+        transform 0.08s,
+        box-shadow 0.08s;
+}
+.lobby-btn:active {
+    transform: translateY(4px);
+    box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.45),
+        inset 0 0 0 3px rgb(255 220 180 / 0.55),
+        0 0 0 3px #ffd75a,
+        0 2px 0 3px #8f2410;
+}
+.lobby-btn .gi {
+    flex: none;
+    filter: drop-shadow(0 2px 0 #8f2410);
+}
+.lobby-btn.is-boxes span:not(.lobby-badge) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.lobby-btn.is-play {
+    background: linear-gradient(#9ff36b, var(--green-2) 65%, #2a9a22);
+    box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.5),
+        inset 0 0 0 3px rgb(220 255 200 / 0.55),
+        0 0 0 3px #ffd75a,
+        0 6px 0 3px var(--green-3),
+        0 12px 18px rgb(10 30 80 / 0.3);
+    font-size: 36px;
+    text-shadow: 0 3px 0 var(--green-3);
+    animation: rk-breathe 1.8s ease-in-out infinite;
+}
+.lobby-btn.is-play:active {
+    animation: none;
+    box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.5),
+        0 0 0 3px #ffd75a,
+        0 2px 0 3px var(--green-3);
+}
+@keyframes rk-breathe {
+    50% {
+        transform: scale(1.04);
+    }
+}
+.lobby-badge {
+    position: absolute;
+    top: -10px;
+    right: -6px;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    border-radius: 14px;
+    background: linear-gradient(var(--red-1), var(--red-2));
+    box-shadow:
+        0 0 0 2px #fff,
+        0 2px 0 2px var(--red-3);
+    /* Le chiffre au centre du rond : centré dans les deux sens, et rogné à
+       la hauteur des capitales (text-box) parce que la police place ses
+       chiffres bas dans sa ligne ; il était décalé en bas et à gauche. */
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font: 400 16px/1 var(--display);
+    text-align: center;
+    text-box: trim-both cap alphabetic;
+    text-shadow: none;
+}
+@media (max-width: 380px) {
+    .lobby-btn {
+        font-size: 20px;
+    }
+    .lobby-btn.is-play {
+        font-size: 30px;
+    }
+}
+
+/* Le détail d'un médaillon, dans une fenêtre crème. */
+.lobby-sheet {
+    display: grid;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+/* La page des boîtes (/boxes) : la pile, puis la journée. */
+/* La pile occupe tout le premier écran (la journée, « Aujourd'hui »,
+   commence dessous et ne se voit qu'en descendant), et les caisses sont
+   plus grandes : autant que la largeur et la hauteur le permettent. */
+.boxes-view .stage {
+    min-height: calc(100svh - var(--top-h) - var(--safe-t) - 8px);
+}
+.boxes-view .carousel {
+    --box: min(62vw, calc((100svh - 350px) / 2), 270px);
+}
+
+/* La partie (/play) : le plateau seul, centré dans l'écran. */
+.play-view {
+    display: grid;
+    align-content: center;
+    min-height: calc(
+        100svh - var(--top-h) - var(--safe-t) - var(--tab-h) - var(--safe-b) -
+            24px
+    );
+}
+@media (max-width: 520px) {
+    .play-view .cascade {
+        width: calc(100% + 24px);
+        max-width: none;
+        margin-inline: -12px;
+    }
+}
+@media (min-width: 1100px) {
+    /* L'accueil reste sur une colonne : le lobby est un écran de jeu. */
+    .home.is-free {
+        grid-template-columns: none;
+        max-width: 720px;
+        margin: 0 auto;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .podium-item,
+    .podium-item::before,
+    .lobby-btn.is-play,
+    .lobby-btn.is-boxes.has-boxes,
+    .lobby-btn.is-boxes.has-boxes::after,
+    .level-gift,
+    .side-btn.is-ready .side-medal .side-ic {
+        animation: none;
+    }
+}
+
+/* ---------- Les coffres dessinés (art/future/crate-*.webp) ----------
+
+   BoxModel.tsx pose deux fois la même image : le corps, et le haut découpé
+   par-dessus (le couvercle), qui saute seul. Les deux découpes se
+   recouvrent d'un cheveu : pas de fente visible au repos. */
+.box3d.crate {
+    position: relative;
+    display: block;
+    width: var(--s);
+    height: var(--s);
+    perspective: none;
+}
+.crate img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.crate-body {
+    clip-path: inset(37% 0 0 0);
+}
+.crate-lid {
+    clip-path: inset(0 0 62% 0);
+    transform-origin: 50% 40%;
+}
+.crate-shadow {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: 2%;
+    height: 10%;
+    border-radius: 50%;
+    background: rgb(10 30 80 / 0.25);
+    filter: blur(4px);
+}
+.crate-glow {
+    position: absolute;
+    inset: -20%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        color-mix(in oklab, var(--hue) 60%, white) 0 20%,
+        transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+/* Au repos (pile, boutique, lobby) : le coffre se balance doucement, et le
+   couvercle se soulève d'un rien, comme s'il respirait. */
+.crate.is-spin .crate-body,
+.crate.is-spin .crate-lid {
+    animation: crate-bob 2.6s ease-in-out infinite;
+}
+.crate.is-spin .crate-lid {
+    animation-name: crate-bob-lid;
+}
+@keyframes crate-bob {
+    50% {
+        transform: translateY(-4%) rotate(-1.5deg);
+    }
+}
+@keyframes crate-bob-lid {
+    50% {
+        transform: translateY(-6%) rotate(-3deg);
+    }
+}
+
+/* L'ouverture : chaque toucher fait sauter le couvercle un peu plus haut
+   (--hold, de 0 à 1, posé par Opening.tsx) et écrase le corps. Deux
+   animations identiques en alternance (tap-odd, tap-even) : changer de nom
+   relance l'animation à chaque toucher. */
+.crate.is-charge .crate-glow {
+    opacity: calc(var(--hold, 0) * 0.9);
+}
+.crate.is-charge {
+    animation: crate-tremble 0.12s linear infinite;
+    animation-play-state: running;
+}
+@keyframes crate-tremble {
+    25% {
+        translate: calc(var(--hold, 0) * 2px) 0;
+    }
+    75% {
+        translate: calc(var(--hold, 0) * -2px) 0;
+    }
+}
+.tap-odd .crate-lid {
+    animation: lid-hop-a 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.tap-even .crate-lid {
+    animation: lid-hop-b 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.tap-odd .crate-body {
+    animation: body-squash-a 0.42s ease-out both;
+}
+.tap-even .crate-body {
+    animation: body-squash-b 0.42s ease-out both;
+}
+@keyframes lid-hop-a {
+    0% {
+        transform: none;
+    }
+    35% {
+        transform: translateY(calc(-6% - var(--hold) * 26%))
+            rotate(calc(var(--hold) * -14deg));
+    }
+    70% {
+        transform: translateY(1%) rotate(calc(var(--hold) * 4deg));
+    }
+    100% {
+        transform: translateY(calc(var(--hold) * -2%));
+    }
+}
+@keyframes lid-hop-b {
+    0% {
+        transform: none;
+    }
+    35% {
+        transform: translateY(calc(-6% - var(--hold) * 26%))
+            rotate(calc(var(--hold) * 14deg));
+    }
+    70% {
+        transform: translateY(1%) rotate(calc(var(--hold) * -4deg));
+    }
+    100% {
+        transform: translateY(calc(var(--hold) * -2%));
+    }
+}
+@keyframes body-squash-a {
+    20% {
+        transform: scale(1.08, 0.9);
+    }
+    55% {
+        transform: scale(0.96, 1.05);
+    }
+}
+@keyframes body-squash-b {
+    20% {
+        transform: scale(1.08, 0.9);
+    }
+    55% {
+        transform: scale(0.96, 1.05);
+    }
+}
+/* Le dernier toucher : le couvercle s'envole, la lumière jaillit. */
+.crate.is-open .crate-lid {
+    animation: lid-fly 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+.crate.is-open .crate-glow {
+    opacity: 1;
+    transform: scale(1.4);
+    transition:
+        opacity 0.2s,
+        transform 0.5s;
+}
+@keyframes lid-fly {
+    to {
+        transform: translateY(-140%) rotate(-28deg) scale(0.9);
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .crate.is-spin .crate-body,
+    .crate.is-spin .crate-lid,
+    .crate.is-charge,
+    .tap-odd .crate-lid,
+    .tap-even .crate-lid,
+    .tap-odd .crate-body,
+    .tap-even .crate-body {
+        animation: none;
+    }
+}
+
+/* Le badge de chaque série, devant son nom, dans la collection. */
+.series-head {
+    align-items: center;
+}
+.series-badge {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    margin-right: -4px;
+    filter: drop-shadow(0 2px 0 rgb(10 30 80 / 0.3));
+}
+.series-head h2 {
+    flex: 1;
+}
+/* L'icône d'avatar par défaut (AvatarIcon, ui.tsx) remplit tout le rond. */
+.avatar-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ---------- La carte du joueur, en haut du profil ---------- */
+
+/* La même plaque que la barre de niveau de l'accueil : bleu nuit, cerclée
+   d'or. L'avatar dans son anneau doré, le nom en grand, la date d'arrivée
+   en bleu pâle ; dessous, l'étoile du niveau et la jauge d'XP. */
+.profile-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px 14px;
+    margin: 4px 4px 6px;
+    padding: 16px 16px 14px;
+    border-radius: 22px;
+    background:
+        radial-gradient(
+            120% 80% at 20% 0%,
+            rgb(255 255 255 / 0.14),
+            transparent 60%
+        ),
+        linear-gradient(#2253b4, var(--navy) 55%, #102a6e);
+    box-shadow:
+        0 0 0 3px #f2c14e,
+        0 0 0 5px #b97a12,
+        0 10px 20px rgb(10 30 80 / 0.35);
+    color: #fff;
+    text-shadow: none;
+}
+.profile-card .avatar {
+    box-shadow:
+        0 0 0 3px #f2c14e,
+        0 0 0 5px #b97a12,
+        0 4px 8px rgb(0 0 0 / 0.3);
+}
+/* Sans compte, l'avatar de la carte s'ouvre sur « Pseudo et avatar ». */
+.profile-avatar {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.profile-avatar:active {
+    transform: scale(0.95);
+}
+.profile-sheet {
+    display: grid;
+    gap: 12px;
+}
+.profile-sheet h2 {
+    margin: 0;
+    color: var(--navy-ink);
+    font: 400 26px/1.1 var(--display);
+    text-align: center;
+}
+.profile-id {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+.main .profile-card h1 {
+    margin: 0;
+    overflow: hidden;
+    color: #fff;
+    font: 400 30px/1.05 var(--display);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 3px 0 #0b1f57;
+}
+.profile-id p {
+    margin: 0;
+    color: #a9c8ff;
+    font-weight: 700;
+    font-size: 14px;
+}
+.profile-id p::first-letter {
+    text-transform: uppercase;
+}
+.profile-level {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px 10px 8px;
+    border-radius: 18px;
+    background: rgb(5 20 60 / 0.35);
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25);
+}
+.profile-level > div {
+    display: grid;
+    flex: 1;
+    gap: 5px;
+    min-width: 0;
+}
+.profile-level > div > b {
+    color: #ffd84a;
+    font: 400 16px/1 var(--display);
+    letter-spacing: 0.04em;
+    -webkit-text-stroke: 3px #0d2463;
+    paint-order: stroke fill;
+}
+
+/* ---------- Le solde ---------- */
+
+/* Les pièces se gagnent en jouant (plus d'achat de pièces depuis le 30
+   novembre 2026) : le solde est un lien vers la boutique des boîtes. */
+a.balance {
+    font-family: var(--display);
+    text-decoration: none;
+}
+
+/* ---------- Lisibilité du texte posé sur le ciel ----------
+
+   Raphaël (27.11) : des textes ne se lisaient pas, dans le profil surtout.
+   Le ciel est clair en haut et les nuages sont blancs : le bleu pâle des
+   sous-titres s'y perdait, et les titres bleu nuit sur leur ombre bleu
+   nuit bavaient. On fait comme les jeux mobiles : tout ce qui est posé
+   directement sur le ciel est blanc, cerclé de bleu nuit. Ça se lit sur le
+   ciel comme sur un nuage.
+
+   Les titres ont un vrai contour (« paint-order » le dessine sous la
+   lettre, elle garde son épaisseur) ; les petits textes ont un contour en
+   ombres de 1 px, qui marche partout. Tout passe par des variables que les
+   panneaux crème remettent à zéro : un « .muted » dans une carte reste
+   gris-bleu, sans contour. */
+.main h1:not(.lobby-title),
+.main .section-title,
+.main .series-head h2,
+.main .stage-title,
+.main .page-head h2,
+.opening-hint h2 {
+    color: var(--sky-title);
+    -webkit-text-stroke: var(--sky-title-stroke);
+    paint-order: stroke fill;
+    text-shadow: var(--sky-title-shadow);
+}
+.main .muted,
+.main .back-link,
+.main .series-count,
+.main .series-reward,
+.main .stage-sub,
+.main .section-head > span,
+.home-fine,
+.home-fine a,
+.cz-info,
+.opening-hint p:not(.rise-label) {
+    font-weight: 700;
+    text-shadow: var(--sky-halo);
+}
+
+/* Les objets pas encore trouvés, dans la collection : le nom, la rareté
+   et la valeur étaient gris pâle à 60 % sur la plaque bleu pâle. Ils
+   passent en bleu-gris franc, sans transparence. */
+.tile.is-missing .tile-name,
+.tile.is-missing .tile-meta,
+.tile.is-missing .tile-rarity,
+.tile.is-missing .tile-value {
+    opacity: 1;
+    color: #3f5288;
+}
+
+/* ---------- La page « Chances » (views/Odds.tsx) ---------- */
+
+/* Une carte crème par boîte : la caisse, son nom et son prix, puis une
+   ligne par rareté avec sa chance. Toute la carte se touche pour voir la
+   chance de chaque objet. */
+.odds-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.odds-card {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 16px 12px;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.odds-card:active {
+    transform: scale(0.98);
+}
+.odds-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.odds-card-name {
+    display: grid;
+    gap: 2px;
+}
+.odds-card-name b {
+    color: var(--navy-ink);
+    font: 400 20px/1.1 var(--display);
+}
+.odds-card-name small {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--muted);
+    font-weight: 700;
+}
+.odds-rows {
+    display: grid;
+    gap: 4px;
+}
+.odds-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--navy-ink);
+    font-weight: 600;
+}
+.odds-row span {
+    flex: 1;
+}
+.odds-row b {
+    font: 400 15px/1.3 var(--display);
+}
+.odds-card-more {
+    color: #2f6fd6;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+}
+.odds-fine {
+    margin-top: 16px;
+    text-align: center;
+}
+
+/* ---------- Ce qui revient chaque jour (Today.tsx) ----------
+
+   Les fenêtres des médaillons du lobby et les cartes de la page des
+   boîtes : un en-tête centré (le dessin du médaillon, le titre, une ligne
+   dessous) qui laisse la place à la croix en haut à droite, puis le bloc. */
+.today-head {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    margin: -6px 0 4px;
+    padding: 0 52px;
+    text-align: center;
+}
+.today-head img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 2px rgb(10 30 80 / 0.25));
+}
+.today-head h2 {
+    margin: 0;
+    color: var(--navy-ink);
+    font: 400 26px/1.1 var(--display);
+}
+.today-head p,
+.today-sub {
+    margin: 0;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 14px;
+}
+.today-card {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+}
+.today-card h3 {
+    margin: 0;
+    color: var(--navy-ink);
+    font: 400 22px/1.1 var(--display);
+}
+.today-card .today-sub {
+    margin-top: -8px;
+}
+.today-panel {
+    display: grid;
+    gap: 12px;
+}
+.today-state {
+    margin: 0;
+    color: var(--navy-ink);
+    font: 400 19px/1.2 var(--display);
+    text-align: center;
+}
+.today-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+.today-actions {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+}
+.today-actions .btn.big {
+    width: min(100%, 320px);
+}
+.today-actions .link-btn {
+    color: #2f6fd6;
+    font-weight: 700;
+}
+
+/* Une récompense : des pièces, ou une caisse dessinée avec son nom. */
+.prize {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+    color: var(--navy-ink);
+    font: 400 16px/1 var(--display);
+    white-space: nowrap;
+}
+.prize.is-box {
+    gap: 6px;
+    font-size: 14px;
+}
+
+/* La jauge : un rail creusé, une jauge dorée, le texte au milieu. */
+.today-gauge {
+    position: relative;
+    display: block;
+    height: 26px;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #e6dcc4;
+    box-shadow: inset 0 2px 3px rgb(80 50 0 / 0.2);
+}
+.today-gauge i {
+    position: absolute;
+    inset: 2px auto 2px 2px;
+    min-width: 22px;
+    max-width: calc(100% - 4px);
+    border-radius: 11px;
+    background:
+        linear-gradient(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 55%),
+        linear-gradient(#ffe066, #f6a516);
+    box-shadow: inset 0 -2px 0 rgb(160 90 0 / 0.35);
+    transition: width 0.6s var(--ease);
+}
+.today-gauge span {
+    position: relative;
+    display: block;
+    color: var(--navy-ink);
+    font: 400 14px/26px var(--display);
+    text-align: center;
+    letter-spacing: 0.03em;
+}
+
+/* La boîte gratuite : la caisse en grand, sur un halo qui s'allume quand
+   elle est prête. */
+.free-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 128px;
+}
+.free-stage::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgb(120 190 255 / 0.35),
+        transparent 65%
+    );
+}
+.free-panel.is-ready .free-stage::before {
+    background: radial-gradient(
+        circle,
+        rgb(255 214 90 / 0.65),
+        transparent 65%
+    );
+}
+.free-stage > * {
+    position: relative;
+}
+.free-count {
+    position: absolute;
+    right: calc(50% - 72px);
+    bottom: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: linear-gradient(var(--red-1), var(--red-2));
+    box-shadow: 0 2px 0 var(--red-3);
+    color: #fff;
+    font: 400 16px/1.2 var(--display);
+}
+
+/* Le cadeau du jour : sept cases, quatre par ligne, la septième sur deux
+   places. Prise : grisée avec une coche ; aujourd'hui : dorée et qui
+   brille. */
+.daily-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.day {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 4px;
+    min-height: 88px;
+    padding: 6px 4px 8px;
+    border-radius: 14px;
+    background: linear-gradient(#ffffff, #eef4ff);
+    box-shadow:
+        0 0 0 2px #cfdcf5,
+        0 3px 0 2px #b8c8e8;
+    text-align: center;
+}
+.day:last-child {
+    grid-column: span 2;
+}
+.day small {
+    color: var(--muted);
+    font: 400 12px/1 var(--display);
+    letter-spacing: 0.03em;
+}
+.day .prize {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+}
+.day .prize.is-box span {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 11px;
+    text-overflow: ellipsis;
+}
+.day.is-today {
+    background: linear-gradient(#fff6d0, #ffe28a);
+    box-shadow:
+        0 0 0 3px #f2c14e,
+        0 3px 0 3px var(--gold-3),
+        0 0 16px rgb(255 200 60 / 0.6);
+}
+.day.is-today small {
+    color: #9a5a00;
+}
+.day.is-done {
+    opacity: 0.55;
+}
+.day-check {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(var(--green-1), var(--green-2));
+    box-shadow: 0 2px 0 var(--green-3);
+    color: #fff;
+}
+
+/* Les missions : une carte par mission, ce qu'il faut faire et ce que ça
+   rapporte sur la première ligne, la jauge ou le bouton dessous. */
+.mission-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.mission-card {
+    display: grid;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: linear-gradient(#ffffff, #eef4ff);
+    box-shadow:
+        0 0 0 2px #cfdcf5,
+        0 3px 0 2px #b8c8e8;
+}
+.mission-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.mission-top b {
+    color: var(--navy-ink);
+    font-size: 16px;
+    line-height: 1.25;
+}
+.mission-card .btn {
+    min-height: 40px;
+}
+.mission-card.is-done {
+    background: linear-gradient(#f2ffe8, #dcf7c9);
+    box-shadow:
+        0 0 0 2px #8fd96a,
+        0 3px 0 2px var(--green-2);
+}
+.mission-card.is-claimed {
+    opacity: 0.6;
+}
+.mission-card.is-bonus:not(.is-done, .is-claimed) {
+    background: linear-gradient(#fffaf0, #fff0cc);
+    box-shadow:
+        0 0 0 2px #f2c14e,
+        0 3px 0 2px var(--gold-3);
+}
+.mission-claimed {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--green-3);
+    font: 400 15px/1 var(--display);
+}
+/* Pas encore prête : la caisse est pâlie, on voit d'un coup d'œil qu'il
+   faut attendre. */
+.free-panel:not(.is-ready) .free-stage > :not(.free-count) {
+    filter: saturate(0.35) brightness(1.05);
+    opacity: 0.6;
+}
+
+/* ---------- Cascade : entrée du plateau, gains ---------- */
+
+/* L'entrée du plateau (Cascade.tsx, intro) : toutes les cases tombent d'un
+   coup depuis le haut, la ligne du bas d'abord (--delay par case). Le
+   plateau coupe ce qui dépasse en haut pendant la chute, pour que les cases
+   sortent de sous le cadre au lieu de passer sur les compteurs. */
+.cz-board.is-intro {
+    clip-path: inset(0 -40px -40px -40px round 26px);
+}
+.cz-board.is-intro .cz-tile.is-fall {
+    animation-duration: 0.56s;
+    animation-delay: var(--delay, 0ms);
+}
+
+/* Après « Continuer », les gains s'envolent et s'effacent au lieu de
+   disparaître d'un coup. */
+.cz-board.is-collect .cz-prize {
+    animation: rk-collect 0.28s ease-in forwards;
+}
+@keyframes rk-collect {
+    to {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.6);
+    }
+}
+
+/* Les gains holographiques (objets et coffres) : la carte holo de la
+   boutique de Pounwin (branche pounwin-save-3, src/game/game.css, « .holo »).
+   Une carte claire teintée de la couleur du gain, un reflet blanc en haut,
+   et par-dessus un arc-en-ciel rose, or, vert, bleu en « color-dodge » qui
+   glisse en diagonale et revient, sur l'image comme sur le fond. L'image
+   remplit la carte (avant : 40 px dans une case de 52).
+
+   Le reflet blanc d'avant se répétait (pas de no-repeat) : à la fin de
+   chaque passage une copie restait au milieu de la case et s'effaçait d'un
+   coup. L'arc-en-ciel va et vient (alternate), sans saut. */
+.cz-prize.is-holo .cz-face {
+    overflow: hidden;
+    padding: 2px;
+    background:
+        radial-gradient(
+            ellipse 80% 55% at 50% 12%,
+            rgb(255 255 255 / 0.6),
+            transparent 70%
+        ),
+        linear-gradient(
+            160deg,
+            color-mix(in srgb, var(--aura) 30%, #fff),
+            color-mix(in srgb, var(--aura) 70%, #2a2a7a)
+        );
+    animation: rk-face-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes rk-face-pulse {
+    from {
+        box-shadow:
+            inset 0 0 0 2px rgb(255 255 255 / 0.8),
+            0 0 10px var(--aura);
+    }
+    to {
+        box-shadow:
+            inset 0 0 0 2px rgb(255 255 255 / 0.8),
+            0 0 22px var(--aura);
+    }
+}
+.cz-prize.is-holo .cz-face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    mix-blend-mode: color-dodge;
+    opacity: 0.6;
+    background: linear-gradient(
+            115deg,
+            transparent 22%,
+            rgb(255 79 154 / 0.6) 36%,
+            rgb(255 201 60 / 0.6) 44%,
+            rgb(75 227 107 / 0.55) 52%,
+            rgb(56 200 245 / 0.6) 60%,
+            transparent 76%
+        )
+        0 0 / 260% 260% no-repeat;
+    animation: rk-holo 3.5s ease-in-out infinite alternate;
+}
+@keyframes rk-holo {
+    to {
+        background-position: 100% 100%;
+    }
+}
+.cz-prize.is-holo .item-art {
+    width: 100%;
+    filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.3));
+}
+.cz-prize.is-holo .item-art img {
+    width: 100%;
+    height: 100%;
+    filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .cz-cell.is-hint .cz-tile,
+    .cz-prize.is-holo .cz-face::after {
+        animation: none;
+    }
+}
+
+/* La boutique : « Ouvrir » et son prix sur un seul gros bouton, l'achat
+   pour plus tard en lien dessous (Shop.tsx). */
+.shop-buy {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+}
+.shop-open {
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 0 16px;
+}
+.shop-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: rgb(0 60 0 / 0.22);
+    box-shadow: inset 0 2px 0 rgb(0 0 0 / 0.12);
+    font: 400 17px/1 var(--display);
+}
+.shop-later {
+    align-self: center;
+    color: #2f6fd6;
+    font-weight: 700;
+}
+.shop-later:disabled {
+    opacity: 0.45;
+}
+
+/* ---------- Boutique : deux boîtes par ligne ----------
+
+   Sur téléphone, deux cartes côte à côte comme les boutiques des jeux
+   mobiles : on voit plus de boîtes à la fois et la caisse remplit sa carte
+   (avant, une petite caisse au milieu d'une grande carte). Le détail des
+   chances reste à un toucher (« Voir les chances »). Dès 720 px, la grille
+   à trois colonnes d'app.css reprend. */
+@media (max-width: 719px) {
+    .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 10px;
+    }
+    .shop-card {
+        gap: 4px;
+        padding: 0 10px 14px;
+        border-radius: 22px;
+    }
+    .shop-art {
+        height: 150px;
+    }
+    .shop-art .box3d {
+        --s: 120px;
+        margin-top: 0;
+    }
+    .shop-body {
+        gap: 6px;
+    }
+    .shop-body h2 {
+        font-size: 19px;
+        line-height: 1.1;
+    }
+    .shop-line {
+        display: -webkit-box;
+        overflow: hidden;
+        font-size: 12px;
+        line-height: 1.3;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+    .shop-open {
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        min-height: 64px;
+        padding: 6px 8px;
+        font-size: 16px;
+    }
+    .shop-price {
+        padding: 3px 10px;
+        font-size: 17px;
+    }
+    .shop-later,
+    .shop-have {
+        font-size: 13px;
+    }
+}
+
+/* ---------- La fenêtre des chances : étroite ----------
+
+   Plus de grande fenêtre sur ordinateur (760 px, deux colonnes d'objets) :
+   la même largeur que les autres fenêtres, une seule colonne, plus facile à
+   lire de haut en bas. */
+.odds-sheet .odds-items {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---------- Les badges de rareté ----------
+
+   Partout où une rareté s'affiche (collection, fiche d'un objet, chances,
+   ouverture, profil) : un badge bombé aux couleurs de la rareté, d'autant
+   plus travaillé qu'elle est haute.
+     - commun : gris, tout simple ;
+     - peu commun : vert, un vernis en haut ;
+     - rare : bleu, vernis et liseré blanc ;
+     - épique : violet, une lueur et un éclat ✦ ;
+     - légendaire : or, une lueur qui respire, une étoile, et un reflet
+       holographique (le même arc-en-ciel que les gains de Cascade) qui
+       glisse dessus. */
+.rarity-tag {
+    --b1: #c3c9d4;
+    --b2: #959dad;
+    --b3: #6f7787;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px 4px;
+    border-radius: 99px;
+    background: linear-gradient(var(--b1), var(--b2));
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.45),
+        0 2px 0 var(--b3);
+    color: #fff;
+    font: 400 13px/1.1 var(--display);
+    letter-spacing: 0.03em;
+    text-shadow: 0 1px 0 rgb(0 0 0 / 0.3);
+    white-space: nowrap;
+}
+.rarity-tag::before {
+    content: none;
+}
+.rarity-tag.r-u {
+    --b1: #8ee89d;
+    --b2: #34b257;
+    --b3: #22863f;
+}
+.rarity-tag.r-r {
+    --b1: #7cc0ff;
+    --b2: #2a78e4;
+    --b3: #1a55a8;
+}
+.rarity-tag.r-e {
+    --b1: #dcaaff;
+    --b2: #8e44ee;
+    --b3: #6527b5;
+}
+.rarity-tag.r-l {
+    --b1: #fff1a0;
+    --b2: #f7a51a;
+    --b3: #b9650a;
+    text-shadow: 0 1px 0 #9a4d00;
+}
+/* Le vernis, du peu commun au légendaire. */
+.rarity-tag.r-u,
+.rarity-tag.r-r,
+.rarity-tag.r-e,
+.rarity-tag.r-l {
+    background:
+        linear-gradient(rgb(255 255 255 / 0.38), rgb(255 255 255 / 0) 55%),
+        linear-gradient(var(--b1), var(--b2));
+}
+.rarity-tag.r-r {
+    box-shadow:
+        inset 0 0 0 1.5px rgb(255 255 255 / 0.55),
+        0 2px 0 var(--b3);
+}
+.rarity-tag.r-e {
+    box-shadow:
+        inset 0 0 0 1.5px rgb(255 255 255 / 0.6),
+        0 2px 0 var(--b3),
+        0 0 10px rgb(170 90 255 / 0.55);
+}
+.rarity-tag.r-e::before,
+.rarity-tag.r-l::before {
+    content: "✦";
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+    font-size: 0.85em;
+}
+.rarity-tag.r-l::before {
+    content: "★";
+}
+.rarity-tag.r-l {
+    animation: rk-legend-glow 1.6s ease-in-out infinite alternate;
+}
+@keyframes rk-legend-glow {
+    from {
+        box-shadow:
+            inset 0 0 0 1.5px rgb(255 255 255 / 0.7),
+            0 2px 0 var(--b3),
+            0 0 6px rgb(255 196 50 / 0.5);
+    }
+    to {
+        box-shadow:
+            inset 0 0 0 1.5px rgb(255 255 255 / 0.7),
+            0 2px 0 var(--b3),
+            0 0 16px rgb(255 196 50 / 0.95);
+    }
+}
+.rarity-tag.r-l::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    mix-blend-mode: color-dodge;
+    opacity: 0.75;
+    background: linear-gradient(
+            115deg,
+            transparent 22%,
+            rgb(255 79 154 / 0.7) 36%,
+            rgb(255 201 60 / 0.6) 44%,
+            rgb(75 227 107 / 0.6) 52%,
+            rgb(56 200 245 / 0.7) 60%,
+            transparent 76%
+        )
+        0 0 / 260% 260% no-repeat;
+    animation: rk-holo 2.6s ease-in-out infinite alternate;
+}
+/* Dans les cases de la collection : plus petit. Pas encore trouvé : le
+   badge pâlit, la rareté reste lisible. */
+.tile .rarity-tag {
+    padding: 2px 7px 3px;
+    font-size: 11px;
+}
+.tile.is-missing .rarity-tag {
+    filter: saturate(0.35);
+    opacity: 0.85;
+}
+@media (prefers-reduced-motion: reduce) {
+    .rarity-tag.r-l,
+    .rarity-tag.r-l::after {
+        animation: none;
+    }
+}
+
+/* ---------- Cascade : le bilan d'une partie ----------
+
+   Une fête, pas un « Game over » : des rayons de soleil qui tournent derrière
+   le titre, des confettis qui tombent, le total qui monte en grand, les
+   objets gagnés qui sautent un à un dans des médaillons à la couleur de leur
+   rareté. Le texte reste au-dessus du décor (z-index). */
+/* Le bilan peut dépasser le plateau vers le bas (la place libre sous lui) :
+   avec des objets et des boîtes, il ne tient pas dans le cadre. */
+.cz-card.is-end {
+    inset: 3% 3% auto;
+    min-height: 94%;
+    /* Une seule colonne, jamais plus large que la carte : sans ça, la rangée
+       des prix prenait sa largeur maximale et poussait tout à droite. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 16px 14px 12px;
+    overflow: visible;
+    animation: cz-end-in 0.45s var(--spring) both;
+}
+.cz-end-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin-top: 6px;
+}
+.cz-end-actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 10px;
+    white-space: nowrap;
+    gap: 6px;
+}
+/* « Rejouer » prend toute la largeur ; Accueil et Mes boîtes se partagent
+   la rangée du dessous. */
+.cz-end-actions .btn.primary {
+    flex-basis: 100%;
+}
+/* Le meilleur score : une pastille dorée avec un trophée, l'objectif à
+   battre, plutôt qu'une ligne grise de statistiques. */
+.cz-best {
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 4px 0 0;
+    padding: 4px 14px 4px 8px;
+    border-radius: 999px;
+    background: linear-gradient(#fff6d6, #ffe7a3);
+    border: 2px solid var(--gold-2);
+    box-shadow: 0 2px 0 rgb(176 106 18 / 0.45);
+    color: var(--navy-ink);
+    font-size: 13px;
+    font-weight: 700;
+}
+.cz-best b {
+    font: 400 17px / 1 var(--display);
+    color: var(--navy-ink);
+}
+.cz-card.is-end > :not(.cz-end-fx) {
+    position: relative;
+    z-index: 1;
+}
+.cz-end-fx {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+.cz-end-rays {
+    position: absolute;
+    left: 50%;
+    /* Le milieu du titre, mesuré par EndCard (26 % avant la mesure). */
+    top: var(--ray-y, 26%);
+    width: 170%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgb(255 196 61 / 0.22) 0 10deg,
+        transparent 10deg 20deg
+    );
+    mask: radial-gradient(circle, #000 0 12%, transparent 52%);
+    -webkit-mask: radial-gradient(circle, #000 0 12%, transparent 52%);
+    animation: rk-spin 30s linear infinite;
+}
+/* Les confettis : de petits rectangles qui tombent en tournant, une fois. */
+.cz-end-fx i {
+    position: absolute;
+    top: -14px;
+    left: var(--x);
+    width: 7px;
+    height: 11px;
+    border-radius: 2px;
+    background: var(--c);
+    opacity: 0;
+    animation: cz-confetti 2.4s cubic-bezier(0.3, 0.6, 0.5, 1) var(--delay)
+        forwards;
+}
+.cz-end-kicker {
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+}
+.cz-card .cz-end-title {
+    font: 400 clamp(26px, 8.4vw, 34px) / 1.05 var(--display);
+    color: var(--gold-2);
+    -webkit-text-stroke: 5px var(--navy-ink);
+    paint-order: stroke fill;
+    text-shadow: 0 4px 0 var(--navy-ink);
+    letter-spacing: 0.01em;
+    animation: cz-end-title 0.6s var(--spring) 0.1s both;
+}
+.cz-end-label {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.cz-end-total {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.cz-end-total .cz-coin {
+    animation: rk-bob 2.4s ease-in-out infinite;
+}
+.cz-end-total .cz-coin b {
+    font-size: 0;
+}
+.cz-end-total strong {
+    font: 400 40px/1 var(--display);
+    color: #e08a00;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 3px 0 rgb(168 103 12 / 0.25);
+}
+.cz-end-loot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 4px 0 2px;
+    padding: 0;
+    list-style: none;
+}
+/* Chaque prix dans un médaillon crème cerclé de sa rareté, qui saute à son
+   tour (--i). */
+.cz-end-loot li {
+    --rc: var(--r-c, #a9b1c0);
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            color-mix(in oklab, var(--rc) 34%, transparent),
+            transparent 70%
+        ),
+        #fff;
+    box-shadow:
+        0 0 0 2.5px var(--rc),
+        0 4px 0 2px color-mix(in oklab, var(--rc) 60%, #1b2f6b);
+    animation: cz-end-loot 0.5s var(--spring) both;
+    animation-delay: calc(0.55s + var(--i) * 0.12s);
+}
+.cz-end-loot li.r-u {
+    --rc: #45d68e;
+}
+.cz-end-loot li.r-r {
+    --rc: #4f9dff;
+}
+.cz-end-loot li.r-e {
+    --rc: #b56dff;
+}
+.cz-end-loot li.r-l {
+    --rc: #ffbe3b;
+    box-shadow:
+        0 0 0 2.5px var(--rc),
+        0 4px 0 2px #a8670c,
+        0 0 18px 2px rgb(255 190 59 / 0.7);
+}
+.cz-end-loot li.is-box {
+    --rc: #ff7aa8;
+}
+.cz-end-loot li.is-box img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+.cz-end-loot li.is-box b {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--navy-ink);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+}
+@keyframes cz-end-in {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+}
+@keyframes cz-end-title {
+    from {
+        transform: scale(0.4) rotate(-6deg);
+        opacity: 0;
+    }
+}
+@keyframes cz-end-loot {
+    from {
+        transform: translateY(14px) scale(0.3);
+        opacity: 0;
+    }
+}
+@keyframes cz-confetti {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(var(--fall, 420px)) rotate(var(--turn));
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cz-card.is-end,
+    .cz-end-rays,
+    .cz-card .cz-end-title,
+    .cz-end-total .cz-coin,
+    .cz-end-loot li {
+        animation: none;
+    }
+    .cz-end-fx i {
+        display: none;
+    }
+}
+
+/* ---------- Cascade : plateau 7 × 6, glace et cadenas (28 novembre 2026) ----------
+
+   Le nombre de colonnes vient des règles (--cz-w, posé par Cascade.tsx) : app.css garde ses 6 colonnes, identique à
+   main. */
+.cz-board {
+    grid-template-columns: repeat(var(--cz-w, 6), minmax(0, 1fr));
+}
+/* Le repli d'une sorte sans image : une bille à sa teinte, contour marine.
+   Assombrie vers le brun : à sa teinte pâle, elle se perdait sur la case. */
+.cz-blank {
+    width: 66%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #fff 0 10%,
+        color-mix(in srgb, var(--tint) 25%, #9a5a24) 62%
+    );
+    border: 3px solid var(--navy-ink);
+    box-shadow: 0 3px 0 rgb(0 0 0 / 0.28);
+}
+
+/* ---------- Cascade : le plateau en bois (29 novembre 2026) ----------
+
+   Le cadre (art/ui/board-frame.webp) est découpé en neuf : les coins gardent leur forme, seules les planches entre
+   eux s'étirent. Les nombres sont en pixels de l'image (1223 × 950) ; --s la ramène à une planche de 17 px. L'intérieur
+   en noyer fait partie de l'image (fill). Le feuillage est une seconde image, posée au-dessus des cases
+   (::after). */
+:root.has-art-frame .cz-board {
+    --s: 0.17px;
+    gap: 3px;
+    padding: 4px;
+    border: 17px solid transparent;
+    border-image-source: var(--art-frame);
+    border-image-slice: 250 fill;
+    border-image-width: calc(250 * var(--s));
+    border-image-outset: calc(70 * var(--s));
+    background: none;
+    box-shadow: none;
+    filter: drop-shadow(0 8px 10px rgb(20 40 10 / 0.35));
+}
+:root.has-art-frame .cz-board.is-idle {
+    filter: saturate(0.6) brightness(0.9);
+}
+/* Les ornements, par-dessus les cases, à la place du reflet de l'or. Ils ne prennent pas les touchers. */
+:root.has-art-frame .cz-board::after {
+    content: none;
+}
+:root.has-art-deco .cz-board::after {
+    content: "";
+    /* Le plateau, sa bordure (17 px), puis le débord du cadre. Le feuillage court tout le long des planches : découpé en
+       neuf, il s'étirerait entre les coins. Il est donc dessiné aux proportions du plateau et posé d'un bloc. */
+    inset: calc(-17px - 70 * var(--s));
+    z-index: 6;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--art-deco) center / 100% 100% no-repeat;
+    mask: none;
+    -webkit-mask: none;
+    animation: none;
+    pointer-events: none;
+}
+/* Les cases ont leur relief dans l'image. */
+:root.has-art-cell .cz-cell:not(.is-sel, .l1, .l2, .l3) {
+    box-shadow: none;
+}
+:root.has-art-cell-lit .cz-cell.l1:not(.is-sel) {
+    box-shadow: none;
+}
+:root.has-art-cell-revealed .cz-prize {
+    box-shadow: none;
+}
+/* Les symboles ont un contour brun : sur le bois, ils n'ont plus besoin du liseré blanc. */
+:root.has-art-cell .cz-tile img {
+    width: 92%;
+    height: 92%;
+    filter: drop-shadow(0 2px 1px rgb(60 30 5 / 0.45));
+}
+/* La clairière a ses propres nuages et des arbres : ceux qui passent flottaient devant les troncs et sur l'herbe. */
+:root.has-art-play:has(.app.view-play) .aurora i {
+    display: none;
+}
+/* Les pièces révélées : un fond doré qui rayonne, cerclé de brun pour que la pièce s'en détache. */
+:root.has-art-cell-revealed .cz-prize.is-coin {
+    background: radial-gradient(
+        circle at 50% 45%,
+        #fff6c8 0 22%,
+        #ffdf6b 55%,
+        #f0ae22 100%
+    );
+    box-shadow:
+        inset 0 0 0 2px #fff3b0,
+        inset 0 0 0 3.5px #b9740f,
+        0 0 8px rgb(255 214 90 / 0.65);
+}
+/* La clé est dorée : sur une case allumée, dorée aussi, on ne la voyait plus. Elle a sa case en noyer, sans les
+   étoiles ; la pastille dépasse du coin. */
+:root.has-art-cell-revealed .cz-cell:has(.cz-key) {
+    background: var(--art-cell-revealed);
+}
+.cz-cell:has(.cz-key) .cz-stars {
+    display: none;
+}
+.cz-key img {
+    scale: 1.12;
+}
+.cz-key b {
+    top: -7px;
+    right: -7px;
+    width: 19px;
+    height: 19px;
+    font-size: 12px;
+}
+/* Les niveaux (29 novembre 2026) : la même case dorée aux trois niveaux ; ce sont les étoiles qui disent le niveau,
+   cuivre pour deux, tout en or pour trois. */
+:root.has-art-cell-lit .cz-cell:is(.l1, .l2, .l3):not(.is-sel) {
+    box-shadow: none;
+}
+.cz-stars,
+.cz-cell.l3 .cz-stars {
+    right: auto;
+    bottom: -3px;
+    left: 50%;
+    z-index: 4;
+    gap: 0;
+    padding: 1px 3px;
+    border: 1.5px solid #6b2f10;
+    border-radius: 9px;
+    background: linear-gradient(#e0905a, #a8552a);
+    box-shadow: 0 1px 2px rgb(40 15 0 / 0.6);
+    color: #ffe0c2;
+    transform: translateX(-50%);
+}
+.cz-cell.l3 .cz-stars {
+    border-color: #8a5200;
+    background: linear-gradient(#ffe887, #f0ab12);
+    color: #7a4300;
+}
+.cz-stars svg {
+    width: 11px;
+    height: 11px;
+    fill: currentColor;
+    stroke: none;
+}
+/* La pastille des tours de la clé passe au-dessus des cases voisines : c'est sa case qui monte. */
+.cz-cell:has(.cz-key) {
+    z-index: 5;
+}
+
+/* ---------- Mode d'emploi de Cascade ---------- */
+
+/* Le « ? » sous le plateau rouvre le mode d'emploi. */
+.cz-help-btn {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(13 36 99 / 0.75);
+    color: #fff;
+    cursor: pointer;
+}
+.cz-help {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    text-align: center;
+}
+.cz-help h2 {
+    margin: 0;
+    font: 400 26px/1.1 var(--display);
+}
+.cz-help p {
+    margin: 0;
+    min-height: 5.5em;
+    font-weight: 600;
+}
+.cz-help-art {
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    border-radius: 28px;
+    background: linear-gradient(#fff3c4, #ffd75a);
+    box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.7),
+        0 5px 0 #c98a00;
+    color: #0d2463;
+}
+.cz-help-art img {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+}
+.cz-help-dots {
+    display: flex;
+    gap: 6px;
+}
+.cz-help-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgb(13 36 99 / 0.2);
+}
+.cz-help-dots i.is-on {
+    width: 22px;
+    border-radius: 999px;
+    background: var(--navy, #0d2463);
+}
+
+/* ---------- Bonus du plateau ---------- */
+
+.cz-special {
+    display: grid;
+    place-items: center;
+}
+.cz-special svg {
+    width: 86%;
+    height: 86%;
+    filter: drop-shadow(0 2px 0 rgb(13 36 99 / 0.35));
+    animation: cz-special-idle 1.6s ease-in-out infinite;
+}
+.cz-special.is-bolt svg {
+    filter: drop-shadow(0 0 6px #ffe14d);
+}
+@keyframes cz-special-idle {
+    50% {
+        transform: scale(1.08) rotate(-4deg);
+    }
+}
+/* Le bonus qui naît saute en place ; celui qui se déclenche éclate en grand. */
+.cz-tile.is-made {
+    animation: cz-special-in 0.45s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+@keyframes cz-special-in {
+    from {
+        transform: scale(0.2) rotate(-90deg);
+    }
+}
+.cz-tile.is-blast {
+    z-index: 3;
+    animation: cz-special-out 0.45s ease-out forwards;
+}
+@keyframes cz-special-out {
+    40% {
+        transform: scale(1.9);
+        filter: brightness(2.2);
+    }
+    to {
+        transform: scale(2.8);
+        opacity: 0;
+    }
+}
+.cz-help-art svg {
+    width: 78px;
+    height: 78px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .cz-special svg,
+    .cz-tile.is-made,
+    .cz-tile.is-blast {
+        animation: none;
+    }
+}
+
+/* ---------- L'album de saison (SeasonAlbum.tsx) ---------- */
+
+.season-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    border: 3px solid transparent;
+    border-radius: 20px;
+    background:
+        linear-gradient(#7a4dd8, #4a2aa8) padding-box,
+        linear-gradient(var(--gold-1), var(--gold-2)) border-box;
+    box-shadow:
+        0 4px 0 var(--gold-3),
+        0 8px 14px rgb(10 30 80 / 0.25);
+    color: #fff;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.season-card-text {
+    display: grid;
+    gap: 3px;
+    flex: none;
+}
+.season-card-text b {
+    font: 400 19px/1 var(--display);
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 0 #2a1470;
+}
+.season-card-text small {
+    color: #e2d6ff;
+    font-weight: 700;
+}
+.season-bar {
+    position: relative;
+    flex: 1;
+    min-width: 60px;
+    height: 22px;
+    border-radius: 999px;
+    background: rgb(20 8 70 / 0.55);
+    overflow: hidden;
+}
+.season-bar i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--p);
+    border-radius: 999px;
+    background: linear-gradient(#ffe36b, #ffb21f);
+}
+.season-bar b {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: 800 13px/1 var(--body, inherit);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+.season-dot {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--red-1, #e5484d);
+    box-shadow: 0 0 0 2px #fff;
+    font-weight: 900;
+    animation: rk-breathe 1.4s ease-in-out infinite;
+}
+.season-sheet {
+    display: grid;
+    gap: 14px;
+}
+.season-sheet header {
+    text-align: center;
+}
+.season-sheet h2 {
+    margin: 0 0 4px;
+    font: 400 26px/1.1 var(--display);
+}
+.season-sheet header p {
+    margin: 0;
+}
+.season-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.season-grid li {
+    position: relative;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgb(13 36 99 / 0.07);
+    box-shadow: inset 0 0 0 2px rgb(13 36 99 / 0.1);
+}
+.season-grid li.is-found {
+    background: #fff;
+    box-shadow: inset 0 0 0 2px var(--green-2, #3fbf3a);
+}
+.season-grid li .item-art {
+    width: 100%;
+    height: 100%;
+}
+.season-grid li > svg {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    padding: 2px;
+    border-radius: 50%;
+    background: var(--green-2, #3fbf3a);
+    color: #fff;
+}
+.season-tiers {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.season-tiers li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 6px 10px 6px 12px;
+    border-radius: 14px;
+    background: rgb(13 36 99 / 0.07);
+    font-weight: 700;
+}
+.season-tiers li b {
+    min-width: 3.2em;
+    font-variant-numeric: tabular-nums;
+}
+.season-tiers li span {
+    flex: 1;
+    min-width: 0;
+}
+.season-tiers li.is-ready {
+    background: rgb(255 194 31 / 0.3);
+}
+.season-tiers li.is-claimed {
+    opacity: 0.6;
+}
+.season-tiers li > svg {
+    color: var(--green-3, #1f8a1c);
+}
+.season-joker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgb(122 77 216 / 0.12);
+}
+.season-joker p {
+    display: grid;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 14px;
+}
+.season-full {
+    margin: 0;
+    text-align: center;
+    font-weight: 800;
+}
+@media (prefers-reduced-motion: reduce) {
+    .season-dot {
+        animation: none;
+    }
+}
+
+/* Les bonus se repèrent d'un coup d'œil : un halo doré derrière, le dessin
+   en grand. */
+.cz-special {
+    border-radius: 22%;
+    background: radial-gradient(circle, #fff3b0 0%, #ffcf3f 55%, #f09a12 100%);
+    box-shadow:
+        inset 0 0 0 2px #fff7cf,
+        0 0 10px 2px rgb(255 214 64 / 0.8);
+}
+.cz-special svg {
+    width: 96%;
+    height: 96%;
+}
+
+/* ---------- Copie de secours (profil) ---------- */
+
+.backup-sheet {
+    display: grid;
+    gap: 8px;
+}
+.backup-sheet label {
+    margin-top: 6px;
+    font-weight: 800;
+}
+.backup-sheet textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid rgb(13 36 99 / 0.2);
+    border-radius: 12px;
+    background: #fff;
+    color: #0d2463;
+    font:
+        12px/1.35 ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        monospace;
+    word-break: break-all;
+    resize: none;
+}
+.backup-bad {
+    margin: 0;
+    color: var(--red-1, #e5484d);
+    font-weight: 700;
+}
+
+/* ---------- Le pouvoir des objets ---------- */
+
+/* L'objet qui déclenche son pouvoir : en grand, au milieu du plateau. */
+.cz-power {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    z-index: 6;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    min-width: 190px;
+    padding: 14px 18px 12px;
+    border: 3px solid transparent;
+    border-radius: 22px;
+    background:
+        linear-gradient(#fffaf0, #ffeccb) padding-box,
+        linear-gradient(var(--gold-1), var(--gold-2)) border-box;
+    box-shadow:
+        0 6px 0 var(--gold-3),
+        0 16px 30px rgb(10 30 80 / 0.45);
+    color: #0d2463;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    animation: cz-power-in 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.cz-power-art {
+    display: grid;
+    place-items: center;
+    width: 92px;
+    height: 92px;
+}
+.cz-power b {
+    font: 400 20px/1.1 var(--display);
+}
+.cz-power > span:not(.cz-power-art) {
+    font-weight: 800;
+    color: #b25a00;
+}
+.cz-power small {
+    color: #ffb21f;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+@keyframes cz-power-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4) rotate(-8deg);
+    }
+}
+.cz-bonus-power {
+    display: block;
+    color: #b25a00;
+    font-size: 12px;
+    font-weight: 800;
+}
+/* Le pouvoir d'un objet, dans sa fiche de la collection. */
+.item-power {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: rgb(255 194 31 / 0.22);
+    font-weight: 700;
+    text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+    .cz-power {
+        animation: none;
+    }
+}
+
+/* ---------- Le jeu des fruits (3 décembre 2026) ----------
+
+   Les cases sont les fruits de la collection, en grand ; les bonus sont le
+   panier, le fruit du dragon et la pomme dorée ; les fruits en cage et les
+   caisses en bois remplacent la glace et les cadenas. Au-dessus du cadre, la
+   barre de points ; en dessous, le mode d'emploi, le conseil et l'indice. */
+
+/* Pendant une partie : pas de menu en bas, pas de défilement. Tout l'écran
+   est au jeu, et un geste trop long ne fait plus glisser la page. */
+html:has(.app.view-play),
+html:has(.app.view-play) body {
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+}
+.app.view-play .main {
+    padding-bottom: calc(10px + var(--safe-b));
+}
+.app.view-play .play-view {
+    min-height: calc(
+        100svh - var(--top-h) - var(--safe-t) - var(--safe-b) - 26px
+    );
+}
+
+/* La barre de points, au-dessus du cadre. */
+.cz-goal {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding-inline: 4px;
+}
+.cz-level {
+    flex: none;
+    color: var(--sky-text, #fff);
+    font: 400 20px/1 var(--display);
+    letter-spacing: 0.03em;
+    -webkit-text-stroke: 4px var(--sky-stroke, #0d2463);
+    paint-order: stroke fill;
+}
+.cz-bar {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 30px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background:
+        linear-gradient(#0b2258, #10296a) padding-box,
+        linear-gradient(var(--gold-1), var(--gold-2)) border-box;
+    box-shadow:
+        0 3px 0 var(--gold-3),
+        0 6px 12px rgb(10 30 80 / 0.25);
+    overflow: hidden;
+}
+.cz-bar i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    min-width: 0;
+    border-radius: 999px;
+    background: linear-gradient(#b9f76a, #4fc62f 60%, #2a9a22);
+    box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.45);
+    /* La jauge monte quand les éclats arrivent, pas avant. */
+    transition: width 0.45s cubic-bezier(0.3, 1.2, 0.5, 1) 0.4s;
+}
+.cz-goal.is-gold .cz-bar i {
+    background: linear-gradient(#fff3a3, #ffc21f 60%, #f09a12);
+}
+.cz-bar span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font: 400 15px/1 var(--display);
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    text-shadow:
+        0 2px 0 #0b2258,
+        0 0 4px #0b2258;
+}
+.cz-x2 {
+    flex: none;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: linear-gradient(#fff3a3, #ffb21f);
+    box-shadow: 0 3px 0 #b86a00;
+    color: #7a3d00;
+    font: 400 17px/1 var(--display);
+    animation: cz-goal-pop 0.3s ease-out;
+}
+@keyframes cz-goal-pop {
+    from {
+        transform: scale(1.6);
+    }
+}
+/* Un éclat qui vole d'une case vers la barre. */
+.cz-fly {
+    position: fixed;
+    z-index: 60;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    box-shadow:
+        inset 0 -3px 0 rgb(0 0 0 / 0.18),
+        inset 0 2px 0 rgb(255 255 255 / 0.6),
+        0 0 10px 2px rgb(255 255 255 / 0.55);
+    pointer-events: none;
+}
+
+/* Les fruits : plus grands que leur case, ils débordent un peu. La case les
+   laisse dépasser, et celui qu'on touche passe devant ses voisins. */
+.cascade .cz-cell {
+    overflow: visible;
+    border-radius: 18%;
+}
+.cascade .cz-tile {
+    overflow: visible;
+}
+.cascade .cz-tile > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.16);
+    filter: drop-shadow(0 3px 2px rgb(40 20 0 / 0.35));
+}
+.cascade .cz-cell.is-sel,
+.cascade .cz-cell.is-hint {
+    z-index: 2;
+}
+/* Les cases allumées et révélées gardent les mêmes coins que les autres. */
+.cascade .cz-cell::before,
+.cascade .cz-cell::after {
+    border-radius: 18%;
+}
+
+/* Les bonus : le même objet que dans la collection, sur un halo, qui respire. */
+.cascade .cz-special {
+    border-radius: 18%;
+    background: radial-gradient(
+        circle,
+        rgb(255 255 255 / 0.85) 0%,
+        rgb(255 214 64 / 0.55) 55%,
+        transparent 72%
+    );
+    box-shadow: none;
+}
+.cascade .cz-special > img {
+    transform: scale(1.22);
+    animation: cz-special-idle 1.6s ease-in-out infinite;
+}
+.cascade .cz-special.is-dragon {
+    background: radial-gradient(
+        circle,
+        rgb(255 255 255 / 0.85) 0%,
+        rgb(255 110 190 / 0.5) 55%,
+        transparent 72%
+    );
+}
+.cascade .cz-special.is-gold {
+    background: radial-gradient(
+        circle,
+        rgb(255 255 255 / 0.95) 0%,
+        rgb(255 190 30 / 0.75) 55%,
+        transparent 74%
+    );
+}
+@keyframes cz-special-idle {
+    50% {
+        transform: scale(1.3) rotate(-4deg);
+    }
+}
+
+/* La cage (art/cascade/cage.webp) prend toute la case ; ses barreaux passent devant le fruit, qu'on voit toujours.
+   L'image est recadrée au ras de son dessin. :root.has-art-cell réduit les symboles à 92 % : d'où « :root » ici. */
+:root .cascade .cz-tile > img.cz-cage {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    max-width: none;
+    height: calc(100% + 4px);
+    object-fit: fill;
+    transform: none;
+    filter: none;
+    pointer-events: none;
+}
+.cascade .cz-tile > img.cz-cage.is-break {
+    animation: cz-cage-open 0.4s ease-out forwards;
+}
+.cascade .cz-tile.is-caged > img:not(.cz-cage) {
+    transform: scale(0.94);
+}
+@keyframes cz-cage-open {
+    to {
+        transform: scale(1.5) rotate(8deg);
+        opacity: 0;
+    }
+}
+
+/* La caisse en bois (art/cascade/crate.webp) : toute la case, au ras de ses bords, sans déborder. */
+:root .cascade .cz-tile.cz-crate > img {
+    position: absolute;
+    inset: -2px;
+    width: calc(100% + 4px);
+    max-width: none;
+    height: calc(100% + 4px);
+    object-fit: fill;
+    transform: none;
+    filter: none;
+}
+.cz-crate.is-crack {
+    animation: cz-cage-open 0.4s ease-out forwards;
+}
+
+/* Sous le plateau, une seule ligne bien alignée : aide, conseil, indice. */
+.cz-foot {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding-inline: 4px;
+}
+.cz-foot .cz-info {
+    display: block;
+    min-height: 2.6em;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: left;
+}
+.cz-foot .cz-help-btn {
+    width: 42px;
+    height: 42px;
+}
+.cz-hint-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+    height: 42px;
+    padding: 0 12px 0 9px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background:
+        linear-gradient(#fff6c9, #ffd95a) padding-box,
+        linear-gradient(var(--gold-1), var(--gold-2)) border-box;
+    box-shadow: 0 3px 0 var(--gold-3);
+    color: #0d2463;
+    font: 400 18px/1 var(--display);
+    cursor: pointer;
+}
+.cz-hint-btn:disabled {
+    filter: grayscale(0.85);
+    opacity: 0.6;
+    cursor: default;
+}
+.cz-hint-btn:not(:disabled):active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--gold-3);
+}
+
+/* Le bouton « Quitter le jeu » des réglages, pendant une partie. */
+.settings-quit {
+    display: grid;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 2px solid rgb(13 36 99 / 0.12);
+    text-align: center;
+}
+
+/* Sur téléphone : les feuillages du cadre ne passent plus sur les compteurs,
+   et le plateau prend toute la largeur. */
+@media (max-width: 520px) {
+    .cascade .cz-board::after {
+        inset: -3% -2%;
+    }
+    .cz-level {
+        font-size: 18px;
+    }
+    .cascade .cz-stats {
+        gap: 6px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cascade .cz-special > img,
+    .cascade .cz-tile > img.cz-cage.is-break,
+    .cz-crate.is-crack,
+    .cz-x2 {
+        animation: none;
+    }
+    .cz-bar i {
+        transition: none;
+    }
+}
+
+/* ---------- Holo Worlds : l'XP seule (4 décembre 2026) ----------
+
+   Plus de pièces, de clé ni d'onglets. Au-dessus du cadre : le niveau,
+   centré, la barre d'XP sur toute la largeur du cadre, et les coups restants
+   en petit. Les trois bonus brillent d'un reflet holographique. */
+
+/* Sans menu en bas, la page n'a plus à lui laisser de place. */
+.app {
+    --tab-h: 0px;
+}
+/* Le solde n'est plus affiché : la roue des réglages part à droite. */
+.top:has(.top-gear) .top-gear {
+    margin-left: auto;
+}
+/* Le retour à l'accueil, à côté de l'avatar (profil). */
+.top-home {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: 10px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 50% 35%,
+        #8fd3ff,
+        #3a8ff0 60%,
+        #1f55b8
+    );
+    box-shadow:
+        inset 0 2px 0 rgb(255 255 255 / 0.55),
+        0 0 0 3px #f2c14e,
+        0 4px 0 3px var(--gold-3),
+        0 6px 10px rgb(10 30 80 / 0.3);
+    transition: transform 0.1s;
+}
+/* Le château dépasse un peu du médaillon, par le haut, comme un jouet posé
+   dessus. */
+.top-home img {
+    width: 46px;
+    height: 46px;
+    margin-top: -10px;
+    filter: drop-shadow(0 2px 2px rgb(10 30 80 / 0.4));
+}
+.top-home:active {
+    transform: translateY(2px) scale(0.95);
+}
+
+/* L'accueil : le logo, le niveau, « Jouer ». */
+.lobby.is-solo {
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    gap: 18px;
+    padding-bottom: calc(18px + var(--safe-b));
+}
+.lobby.is-solo .lobby-title {
+    margin-top: 6vh;
+}
+.lobby.is-solo .lobby-logo {
+    width: min(86vw, 420px);
+}
+.lobby-level {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 8px;
+}
+.lobby-level b {
+    color: var(--sky-text, #fff);
+    font: 400 30px/1 var(--display);
+    letter-spacing: 0.03em;
+    -webkit-text-stroke: 5px var(--sky-stroke, #0d2463);
+    paint-order: stroke fill;
+}
+.lobby.is-solo .lobby-cta {
+    grid-template-columns: 1fr;
+    width: min(100%, 340px);
+}
+.lobby.is-solo .lobby-btn.is-play {
+    min-height: 86px;
+    font-size: 34px;
+}
+.stats.is-two {
+    grid-template-columns: 1fr 1fr;
+}
+
+/* Le niveau centré, la barre sur toute la largeur du cadre. */
+.cascade .cz-goal {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding-inline: 0;
+}
+.cascade .cz-level {
+    font-size: 24px;
+}
+.cascade .cz-bar {
+    flex: none;
+    width: 100%;
+    height: 34px;
+}
+.cascade .cz-bar span {
+    font-size: 16px;
+}
+/* Les coups restants : une petite plaque sous la barre, à cheval sur le haut
+   du cadre. Elle rougit et bat quand il n'en reste presque plus. */
+.cz-moves {
+    position: relative;
+    z-index: 7;
+    margin-bottom: -16px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #0b2258;
+    box-shadow: 0 0 0 2px var(--gold-2);
+    color: #fff;
+    font: 600 13px/1.2 var(--body, inherit);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.cz-moves.is-low {
+    background: var(--red-2, #e23b2e);
+    animation: cz-moves-low 0.8s ease-in-out infinite;
+}
+@keyframes cz-moves-low {
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+/* Les bonus, en holographique : un halo arc-en-ciel qui tourne derrière, et
+   sur l'image un reflet multicolore qui glisse, découpé à sa forme (--img). */
+.cascade .cz-special,
+.cascade .cz-special.is-dragon,
+.cascade .cz-special.is-gold {
+    background: none;
+    isolation: isolate;
+}
+.cascade .cz-special::before {
+    content: "";
+    position: absolute;
+    inset: -8%;
+    z-index: -1;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        #ff5d8f,
+        #ffb23e,
+        #fff36b,
+        #5fe08a,
+        #4fc3ff,
+        #8f7bff,
+        #ff6bd6,
+        #ff5d8f
+    );
+    -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%);
+    mask: radial-gradient(circle, #000 30%, transparent 70%);
+    opacity: 0.85;
+    animation: cz-holo-spin 5s linear infinite;
+}
+.cz-holo {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    transform: scale(1.22);
+    background: linear-gradient(
+        115deg,
+        #ff5d8f 0%,
+        #ffb23e 14%,
+        #fff36b 28%,
+        #5fe08a 42%,
+        #4fc3ff 56%,
+        #8f7bff 70%,
+        #ff6bd6 84%,
+        #ff5d8f 100%
+    );
+    background-size: 300% 300%;
+    -webkit-mask: var(--img) center / contain no-repeat;
+    mask: var(--img) center / contain no-repeat;
+    /* L'image est déjà irisée : le reflet, léger, ne fait que l'animer. */
+    mix-blend-mode: overlay;
+    opacity: 0.35;
+    animation:
+        cz-holo-slide 2.6s linear infinite,
+        cz-special-idle 1.6s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes cz-holo-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+@keyframes cz-holo-slide {
+    from {
+        background-position: 0% 50%;
+    }
+    to {
+        background-position: 300% 50%;
+    }
+}
+/* La pomme dorée est la pièce maîtresse : nettement plus grande que les
+   autres, devant ses voisines, avec un halo plus large. */
+.cascade .cz-cell:has(.cz-special.is-gold) {
+    z-index: 4;
+}
+.cascade .cz-special.is-gold > img,
+.cascade .cz-special.is-gold .cz-holo {
+    transform: scale(1.4);
+    animation-name: cz-holo-slide, cz-gold-idle;
+}
+.cascade .cz-special.is-gold > img {
+    animation: cz-gold-idle 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgb(255 214 64 / 0.9))
+        drop-shadow(0 3px 2px rgb(40 20 0 / 0.35));
+}
+/* Son reflet n'est pas celui des deux autres : derrière elle, des rayons
+   dorés et nacrés qui tournent comme un soleil ; sur elle, une seule bande
+   de lumière irisée qui la traverse en diagonale, comme sur une carte
+   brillante qu'on incline. */
+.cascade .cz-special.is-gold::before {
+    inset: -24%;
+    opacity: 0.95;
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgb(255 236 150 / 0.95) 0deg 9deg,
+        rgb(255 160 220 / 0.5) 9deg 15deg,
+        rgb(140 230 255 / 0.55) 15deg 21deg,
+        transparent 21deg 30deg
+    );
+    -webkit-mask: radial-gradient(circle, #000 22%, transparent 68%);
+    mask: radial-gradient(circle, #000 22%, transparent 68%);
+    animation:
+        cz-holo-spin 9s linear infinite,
+        cz-gold-pulse 1.4s ease-in-out infinite;
+}
+.cascade .cz-special.is-gold .cz-holo {
+    background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgb(120 240 255 / 0.9) 40%,
+        #fff 47%,
+        rgb(255 150 230 / 0.9) 54%,
+        rgb(255 240 140 / 0.8) 60%,
+        transparent 70%
+    );
+    background-size: 280% 280%;
+    mix-blend-mode: screen;
+    opacity: 0.85;
+    animation:
+        cz-gold-sheen 2.2s ease-in-out infinite,
+        cz-gold-idle 1.4s ease-in-out infinite;
+}
+@keyframes cz-gold-sheen {
+    0%,
+    15% {
+        background-position: 120% 50%;
+    }
+    70%,
+    100% {
+        background-position: -40% 50%;
+    }
+}
+@keyframes cz-gold-pulse {
+    50% {
+        opacity: 0.6;
+    }
+}
+@keyframes cz-gold-idle {
+    50% {
+        transform: scale(1.5) rotate(-5deg);
+    }
+}
+
+/* Le bonus : l'XP que paie une case allumée, posée sur son fruit. */
+.cz-xp {
+    position: absolute;
+    inset: auto 0 6%;
+    z-index: 5;
+    text-align: center;
+    color: #fff36b;
+    font: 400 17px/1 var(--display);
+    -webkit-text-stroke: 4px #0b2258;
+    paint-order: stroke fill;
+    animation: cz-xp-pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+    pointer-events: none;
+}
+.cz-xp.is-l2 {
+    font-size: 20px;
+}
+.cz-xp.is-l3 {
+    font-size: 24px;
+    color: #fff;
+}
+@keyframes cz-xp-pop {
+    0% {
+        transform: translateY(8px) scale(0.2);
+        opacity: 0;
+    }
+    55% {
+        transform: translateY(-4px) scale(1.25);
+        opacity: 1;
+    }
+}
+/* Le bilan : l'XP du niveau en grand. */
+.cz-end-total strong {
+    font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+    .cascade .cz-special::before,
+    .cz-holo,
+    .cascade .cz-special.is-gold > img,
+    .cz-moves.is-low,
+    .cz-xp {
+        animation: none;
+    }
+}
+
+/* ---------- Bonus : rayons, XP plus posée, retour au jeu (5 décembre 2026) ---------- */
+
+/* L'aide et le conseil du moment : le texte est centré en hauteur dans sa
+   place, sur la même ligne que le « ? » et l'ampoule. */
+.cz-foot .cz-info {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+}
+.cz-foot .cz-help-btn {
+    align-self: center;
+}
+
+/* Le fruit du dragon se charge avant de tirer. */
+.cascade .cz-tile.is-charge > img {
+    animation: cz-charge 0.32s ease-in forwards;
+}
+@keyframes cz-charge {
+    to {
+        transform: scale(1.55) rotate(8deg);
+        filter: brightness(1.6) drop-shadow(0 0 10px #ff6bd6);
+    }
+}
+/* Un rayon : un trait de lumière rose et blanc, du dragon vers un fruit. */
+.cz-beam {
+    position: fixed;
+    z-index: 61;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff6bd6, #fff 45%, #8ff0ff);
+    box-shadow:
+        0 0 8px 2px rgb(255 107 214 / 0.85),
+        0 0 18px 5px rgb(143 240 255 / 0.5);
+    transform-origin: 0 50%;
+    pointer-events: none;
+}
+.cz-beam-hit {
+    position: fixed;
+    z-index: 62;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #fff 0 25%,
+        rgb(255 107 214 / 0.9) 45%,
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+/* Le mode bonus s'installe et se retire en douceur : les cases éteintes
+   s'assombrissent et reviennent en fondu, plus d'un coup. */
+.cascade .cz-tile > img {
+    transition: filter 0.45s ease;
+}
+/* Une case allumée qui paie se soulève un peu. */
+.cascade .cz-cell:has(.cz-xp) .cz-tile > img {
+    animation: cz-pay 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes cz-pay {
+    40% {
+        transform: scale(1.36);
+    }
+}
+/* Fin du bonus, premier temps : l'XP quitte les cases en montant. */
+.cz-board.is-collect .cz-xp {
+    animation: cz-xp-out 0.5s cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+}
+@keyframes cz-xp-out {
+    30% {
+        transform: translateY(4px) scale(1.2);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-46px) scale(0.5);
+        opacity: 0;
+    }
+}
+/* Second temps : la lumière de la case s'éteint en un anneau doré qui
+   s'élargit, et le fruit retombe à sa place avec un rebond. Les cases
+   partent l'une après l'autre, en vague, depuis le haut à gauche. */
+.cascade .cz-cell.is-spent::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: 18%;
+    background: none;
+    box-shadow:
+        inset 0 0 0 3px #ffd84a,
+        0 0 14px 4px rgb(255 216 74 / 0.9);
+    animation: cz-spent-ring 0.6s ease-out forwards;
+    pointer-events: none;
+}
+.cascade .cz-cell.is-spent .cz-tile > img {
+    animation: cz-spent-drop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes cz-spent-ring {
+    to {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+@keyframes cz-spent-drop {
+    0% {
+        transform: scale(1.32) translateY(-5px);
+        filter: brightness(1.5);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cascade .cz-tile.is-charge > img,
+    .cascade .cz-cell:has(.cz-xp) .cz-tile > img,
+    .cz-board.is-collect .cz-xp,
+    .cascade .cz-cell.is-spent::after,
+    .cascade .cz-cell.is-spent .cz-tile > img,
+    .cascade .cz-special.is-gold .cz-holo {
+        animation: none;
+    }
+    .cascade .cz-tile > img {
+        transition: none;
+    }
+}
+
+/* ---------- Objectifs variés et étoiles (6 décembre 2026) ---------- */
+
+/* La barre dit ce que le niveau demande : son icône devant le compte, et
+   une couleur par objectif (vert pour l'XP, rouge fruit, bois, or). */
+.cascade .cz-bar span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.cz-goal-ic {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 0 #0b2258) drop-shadow(0 0 2px #0b2258);
+}
+.cz-bar.is-fruit i {
+    background: linear-gradient(#ffb0b8, #ff5d6c 60%, #d6344a);
+}
+.cz-bar.is-crates i {
+    background: linear-gradient(#f3cf94, #d9a55a 60%, #a8742c);
+}
+.cz-bar.is-cages i {
+    background: linear-gradient(#fff3a3, #ffc21f 60%, #f09a12);
+}
+/* Sous la barre, sur une ligne : les coups restants et les étoiles. */
+.cz-under {
+    position: relative;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: -16px;
+}
+.cz-under .cz-moves {
+    margin-bottom: 0;
+}
+.cz-starbar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px 3px 7px;
+    border-radius: 999px;
+    background: #0b2258;
+    box-shadow: 0 0 0 2px var(--gold-2);
+    color: #fff;
+    font: 600 12px/1.2 var(--body, inherit);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.cz-stars3 {
+    display: inline-flex;
+    gap: 1px;
+}
+.cz-stars3 i {
+    display: grid;
+    transition: transform 0.3s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+.cz-stars3 img {
+    object-fit: contain;
+}
+/* Vides, elles sont bleu nuit comme la plaque : on les éclaircit. */
+.cz-starbar .cz-stars3 i:not(.is-on) img {
+    filter: brightness(2.2);
+}
+.cz-stars3 i.is-on {
+    filter: drop-shadow(0 0 3px rgb(255 210 63 / 0.7));
+    transform: scale(1.12);
+}
+/* Le bilan : trois grandes étoiles qui arrivent l'une après l'autre, celle
+   du milieu plus haute. */
+.cz-stars3.is-pop {
+    gap: 6px;
+    margin: 2px 0 4px;
+}
+.cz-stars3.is-pop i:nth-child(2) {
+    translate: 0 -8px;
+}
+.cz-stars3.is-pop i.is-on {
+    filter: drop-shadow(0 0 8px rgb(255 210 63 / 0.8));
+    animation: cz-star-in 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) both;
+    animation-delay: calc(0.35s + var(--i) * 0.28s);
+}
+@keyframes cz-star-in {
+    from {
+        transform: scale(0) rotate(-140deg);
+        opacity: 0;
+    }
+}
+/* L'accueil : le total des étoiles, sous le niveau. */
+.lobby-stars {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #0b2258;
+    box-shadow: 0 0 0 2px var(--gold-2);
+    color: #ffd23f;
+    font: 400 18px/1 var(--display);
+    letter-spacing: 0.03em;
+}
+@media (prefers-reduced-motion: reduce) {
+    .cz-stars3.is-pop i.is-on {
+        animation: none;
+    }
+}
+
+/* ---------- Les beaux coups (1er décembre 2026) ----------
+   Un mot au milieu du plateau quand un coup est beau (une chaîne, un gros
+   groupe), plus gros et plus doré à chaque rang ; l'XP gagnée saute au
+   milieu du groupe ; à la fin d'un niveau réussi, chaque coup restant fait
+   éclater une case. */
+.cz-praise {
+    position: absolute;
+    left: 50%;
+    top: 34%;
+    z-index: 5;
+    font: 400 40px/1 var(--display);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: #fff;
+    -webkit-text-stroke: 2px var(--navy);
+    paint-order: stroke fill;
+    text-shadow:
+        0 5px 0 var(--navy),
+        0 10px 22px rgb(0 0 0 / 0.35);
+    pointer-events: none;
+    animation: cz-praise 1.1s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+}
+.cz-praise.is-r1 {
+    font-size: 46px;
+    color: #ffe14d;
+    -webkit-text-stroke-color: #b25a00;
+    text-shadow:
+        0 5px 0 #b25a00,
+        0 10px 22px rgb(0 0 0 / 0.35);
+}
+.cz-praise.is-r2 {
+    font-size: 52px;
+    color: #ff7ab8;
+    -webkit-text-stroke-color: #8a1452;
+    text-shadow:
+        0 5px 0 #8a1452,
+        0 0 26px rgb(255 160 220 / 0.8);
+}
+.cz-praise.is-r3 {
+    font-size: 56px;
+    background: linear-gradient(
+        100deg,
+        #ffe57e,
+        #ff9ad5,
+        #9fd8ff,
+        #b8ffb0,
+        #ffe57e
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 2px #3b1d7a;
+    text-shadow: none;
+    filter: drop-shadow(0 5px 0 #3b1d7a) drop-shadow(0 0 18px #fff);
+    animation:
+        cz-praise 1.3s cubic-bezier(0.2, 1.6, 0.4, 1) forwards,
+        cz-praise-holo 1.3s linear;
+}
+@keyframes cz-praise {
+    0% {
+        transform: translate(-50%, -50%) scale(0.2) rotate(-8deg);
+        opacity: 0;
+    }
+    22% {
+        transform: translate(-50%, -50%) scale(1.15) rotate(3deg);
+        opacity: 1;
+    }
+    35% {
+        transform: translate(-50%, -50%) scale(1) rotate(0);
+    }
+    75% {
+        transform: translate(-50%, -58%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -80%) scale(0.9);
+        opacity: 0;
+    }
+}
+@keyframes cz-praise-holo {
+    to {
+        background-position: -200% 0;
+    }
+}
+.cz-pop-xp {
+    position: fixed;
+    z-index: 61;
+    font: 400 22px/1 var(--display);
+    color: #fff;
+    -webkit-text-stroke: 1.5px var(--navy);
+    paint-order: stroke fill;
+    text-shadow: 0 3px 0 var(--navy);
+    white-space: nowrap;
+    pointer-events: none;
+}
+.cz-pop-xp.is-big {
+    font-size: 30px;
+    color: #ffe14d;
+    -webkit-text-stroke-color: #b25a00;
+    text-shadow: 0 3px 0 #b25a00;
+}
+.cz-tile.is-pop {
+    z-index: 3;
+    animation: cz-left-pop 0.32s ease-out;
+}
+@keyframes cz-left-pop {
+    40% {
+        transform: scale(1.45);
+        filter: brightness(1.8) drop-shadow(0 0 10px #fff);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cz-praise,
+    .cz-praise.is-r3 {
+        animation: cz-praise-still 1s linear forwards;
+    }
+    .cz-tile.is-pop {
+        animation: none;
+    }
+}
+@keyframes cz-praise-still {
+    0%,
+    80% {
+        transform: translate(-50%, -50%);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%);
+        opacity: 0;
+    }
+}
+
+/* ---------- L'accueil : le monde et le défi du jour (1er décembre 2026) ---------- */
+.lobby.is-solo {
+    gap: 12px;
+}
+.lobby-world {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    padding: 6px 16px 6px 6px;
+    border-radius: 999px;
+    background: linear-gradient(#fff9ec, #f6ead0);
+    box-shadow:
+        0 0 0 3px var(--gold-2),
+        0 4px 0 3px var(--gold-3),
+        0 10px 16px rgb(10 30 80 / 0.25);
+    color: var(--navy-ink);
+    font: 400 20px/1 var(--display);
+    text-decoration: none;
+}
+.lobby-world:active {
+    transform: translateY(3px);
+}
+.lobby-world > span {
+    display: grid;
+    gap: 2px;
+    text-align: left;
+}
+.lobby-world small,
+.lobby-daily small {
+    font: 700 11px/1 var(--body);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+.lobby-world-ic {
+    width: 44px;
+    height: 44px;
+}
+.lobby-world > i {
+    font: 400 28px/1 var(--display);
+    font-style: normal;
+    color: var(--gold-3);
+}
+.lobby.is-solo .lobby-cta {
+    gap: 14px;
+}
+.lobby-daily {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 62px;
+    padding: 6px 16px 6px 8px;
+    border: 0;
+    border-radius: 20px;
+    background: linear-gradient(#6fb8ff, var(--navy-2) 70%, var(--navy));
+    box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.4),
+        0 0 0 3px #ffd75a,
+        0 5px 0 3px #0d2463,
+        0 10px 16px rgb(10 30 80 / 0.3);
+    color: #fff;
+    font: 400 22px/1 var(--display);
+    text-shadow: 0 2px 0 #0d2463;
+    cursor: pointer;
+}
+.lobby-daily:active:not(.is-done) {
+    transform: translateY(3px);
+}
+.lobby-daily > span {
+    display: grid;
+    flex: 1;
+    gap: 3px;
+    text-align: left;
+}
+.lobby-daily-ic {
+    width: 46px;
+    height: 46px;
+    filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.2));
+}
+.lobby-daily-new {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--red-2);
+    box-shadow: 0 0 0 2px #fff;
+    font: 400 14px/1 var(--display);
+    letter-spacing: 0.04em;
+    text-shadow: none;
+    animation: rk-breathe 1.4s ease-in-out infinite;
+}
+.lobby-daily.is-done {
+    cursor: default;
+    background: linear-gradient(#8fa7d6, #5b74ad);
+}
+.lobby-daily.is-done b {
+    color: #ffd23f;
+    font: 400 22px/1 var(--display);
+    letter-spacing: 0.06em;
+}
+.lobby-daily.is-done b em {
+    font-style: normal;
+    color: rgb(255 255 255 / 0.35);
+}
+@media (max-height: 720px) {
+    .lobby.is-solo .lobby-title {
+        margin-top: 1vh;
+    }
+    .lobby.is-solo .lobby-logo {
+        width: min(70vw, 320px);
+    }
+    .lobby.is-solo .lobby-btn.is-play {
+        min-height: 70px;
+    }
+}
+
+/* ---------- La carte des niveaux ---------- */
+.map-view {
+    display: grid;
+    gap: 22px;
+    padding: 4px 0 calc(28px + var(--safe-b));
+}
+.map-title {
+    margin: 0;
+    text-align: center;
+    color: #fff;
+    font: 400 32px/1 var(--display);
+    letter-spacing: 0.03em;
+    -webkit-text-stroke: 5px #0d2463;
+    paint-order: stroke fill;
+}
+.map-world {
+    display: grid;
+    gap: 10px;
+    padding: 14px 12px 18px;
+    border-radius: 26px;
+    /* Le fond dessiné du monde (art/worlds/map-<monde>.webp) quand il existe,
+       posé par Map.tsx dans --map-bg, sous un voile clair en haut qui garde
+       le titre lisible ; sans image, « none » et le fond crème seul. */
+    background:
+        linear-gradient(rgb(255 249 236 / 0.9), rgb(255 249 236 / 0) 150px),
+        var(--map-bg, none),
+        linear-gradient(rgb(255 249 236 / 0.92), rgb(246 234 208 / 0.92));
+    box-shadow:
+        0 0 0 3px var(--gold-2),
+        0 6px 0 3px var(--gold-3),
+        0 14px 24px rgb(10 30 80 / 0.25);
+}
+.map-world.is-locked {
+    filter: grayscale(0.85) brightness(0.92);
+    opacity: 0.85;
+}
+.map-world-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.map-world-ic {
+    width: 54px;
+    height: 54px;
+    flex: none;
+}
+.map-world-head b {
+    display: grid;
+    flex: 1;
+    gap: 3px;
+    color: var(--navy-ink);
+    font: 400 24px/1 var(--display);
+}
+.map-world-head small {
+    font: 700 11px/1 var(--body);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+.map-world-stars {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #0b2258;
+    color: #ffd23f;
+    font: 400 15px/1 var(--display);
+    white-space: nowrap;
+}
+.map-world-syms {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+.map-world-syms img {
+    width: 38px;
+    height: 38px;
+}
+.map-path {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.map-path li {
+    display: flex;
+    justify-content: center;
+    transform: translateX(var(--x));
+}
+.map-node {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #d7deea, #8e9bb5);
+    box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.5),
+        0 4px 0 #5b6884;
+    color: #fff;
+    font: 400 22px/1 var(--display);
+    text-shadow: 0 2px 0 rgb(0 0 0 / 0.3);
+    cursor: pointer;
+}
+.map-node:disabled {
+    cursor: default;
+}
+.map-node.is-done {
+    background: radial-gradient(circle at 35% 30%, #fff2a8, var(--gold-2));
+    box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.6),
+        0 4px 0 var(--gold-3);
+    color: #fff;
+    text-shadow: 0 2px 0 var(--gold-3);
+}
+.map-node.is-hard:not(.is-done):not(.is-now) {
+    background: radial-gradient(circle at 35% 30%, #e2c9f0, #9a7bb5);
+}
+.map-node.is-now {
+    width: 72px;
+    height: 72px;
+    background: radial-gradient(circle at 35% 30%, #c6ff9c, var(--green-2));
+    box-shadow:
+        inset 0 3px 0 rgb(255 255 255 / 0.6),
+        0 0 0 4px #fff,
+        0 5px 0 4px var(--green-3),
+        0 0 24px 6px rgb(255 255 255 / 0.7);
+    font-size: 28px;
+    text-shadow: 0 2px 0 var(--green-3);
+    animation: rk-breathe 1.5s ease-in-out infinite;
+}
+.map-node:active:not(:disabled) {
+    transform: translateY(3px);
+}
+.map-stars {
+    position: absolute;
+    bottom: -9px;
+    display: flex;
+    gap: 0;
+    font: 400 15px/1 var(--display);
+    text-shadow: 0 1px 0 #0d2463;
+}
+.map-stars i {
+    font-style: normal;
+    color: rgb(13 36 99 / 0.35);
+}
+.map-stars i.is-on {
+    color: #ffd23f;
+    -webkit-text-stroke: 1px #a8670c;
+}
+@media (prefers-reduced-motion: reduce) {
+    .map-node.is-now,
+    .lobby-daily-new {
+        animation: none;
+    }
+}

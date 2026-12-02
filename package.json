@@ -1,0 +1,45 @@
+{
+    "name": "holoworlds",
+    "private": true,
+    "description": "Holo Worlds : un jeu de casse-tête et de collection, sans serveur ni compte. Des fruits à fusionner, des coffres à ouvrir, 248 objets.",
+    "scripts": {
+        "dev": "next dev",
+        "type-check": "tsc --noEmit",
+        "lint": "eslint",
+        "fmt:write": "prettier --write \"**/*.{ts,tsx,css,json,md}\" --cache",
+        "fmt:check": "prettier --check \"**/*.{ts,tsx,css,json,md}\" --cache",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "items:doc": "tsx scripts/items/doc.ts",
+        "app:build": "node scripts/app/build.mjs",
+        "app:shots": "node scripts/app/screenshots.mjs",
+        "app:android": "cap open android",
+        "app:ios": "cap open ios"
+    },
+    "dependencies": {
+        "@capacitor/android": "^8.6.3",
+        "@capacitor/app": "^8.1.2",
+        "@capacitor/core": "^8.6.3",
+        "@capacitor/ios": "^8.6.3",
+        "@capacitor/local-notifications": "^8.3.1",
+        "next": "^16.4.6",
+        "next-intl": "^4.14.9",
+        "react": "^19.2.5",
+        "react-dom": "^19.2.5",
+        "use-intl": "^4.14.9"
+    },
+    "devDependencies": {
+        "@capacitor/cli": "^8.6.3",
+        "@playwright/test": "^1.65.1",
+        "@types/node": "^20.19.33",
+        "@types/react": "^19.2.14",
+        "@types/react-dom": "^19.2.3",
+        "eslint": "^9",
+        "eslint-config-next": "^16.4.6",
+        "prettier": "3.9.6",
+        "tsx": "^4.23.15",
+        "typescript": "^5.9.3",
+        "vitest": "^4.1.5"
+    },
+    "version": "1.0.3"
+}

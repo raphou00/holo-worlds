@@ -1,0 +1,426 @@
+{
+    "shell": {
+        "loading": "Wird geladen…",
+        "guestFailed": "Das Spiel konnte nicht gestartet werden. Versuch es noch einmal.",
+        "offline": "Keine Verbindung. Versuch es noch einmal.",
+        "guest": {
+            "title": "Gastmodus",
+            "sub": "Dein Spiel ist nur auf diesem Gerät gespeichert.",
+            "saveLabel": "Mein Spiel sichern: ein Konto erstellen",
+            "saveTip": "Mein Spiel sichern",
+            "save": "Sichern"
+        }
+    },
+    "app": {
+        "retry": "Erneut versuchen",
+        "close": "Schließen",
+        "nav": {
+            "label": "Navigation",
+            "home": "Start",
+            "collection": "Sammlung",
+            "shop": "Shop",
+            "profile": "Profil",
+            "boxes": "Boxen"
+        },
+        "top": {
+            "coins": "Münzen",
+            "profile": "Mein Profil, Level {level}",
+            "settings": "Einstellungen"
+        },
+        "time": {
+            "hm": "{h} Std. {m} Min.",
+            "ms": "{m} Min. {s} Sek.",
+            "s": "{s} Sek."
+        },
+        "home": {
+            "pile": "Deine Boxen",
+            "prev": "Vorherige Box",
+            "next": "Nächste Box",
+            "inPile": "{count, plural, =0 {Keine Box} one {# Box zum Öffnen} other {# Boxen zum Öffnen}}",
+            "open": "Öffnen",
+            "empty": {
+                "title": "Keine Boxen mehr",
+                "text": "Alle 6 Stunden kommt eine Gratis-Box.",
+                "freeReady": "Deine Gratis-Box wartet: Hol sie dir gleich daneben.",
+                "nextFree": "Nächste Gratis-Box in {time}.",
+                "shop": "Box kaufen"
+            },
+            "free": {
+                "ready": "{count, plural, one {Eine Gratis-Box wartet} other {# Gratis-Boxen warten}}",
+                "next": "Die nächste in {time}",
+                "full": "Vorrat voll (höchstens {max}): Hol dir eine!",
+                "got": "{box} liegt jetzt in deinem Stapel",
+                "waiting": "Deine nächste Box ist unterwegs.",
+                "open": "Jetzt öffnen",
+                "keep": "Für später aufheben",
+                "rule": "Alle {hours} Std. eine Gratis-Box, bis zu {max} auf Vorrat."
+            },
+            "daily": {
+                "title": "Tagesgeschenk",
+                "gotBox": "{box} liegt jetzt in deinem Stapel",
+                "gotCoins": "+{coins} Münzen",
+                "dayN": "Tag {n}",
+                "take": "Geschenk abholen",
+                "comeBackIn": "Nächstes Geschenk in {time}",
+                "rule": "Ein Geschenk pro Tag, sieben Tage hintereinander, dann geht es von vorn los. Ein verpasster Tag setzt nichts zurück."
+            },
+            "missions": {
+                "title": "Missionen des Tages",
+                "resets": "Neue in {time}",
+                "list": {
+                    "cascade": "{count, plural, one {Spiele # Partie} other {Spiele # Partien}}",
+                    "open": "{count, plural, one {Öffne # Box} other {Öffne # Boxen}}",
+                    "free": "Hol dir eine Gratis-Box",
+                    "exchange": "Tausche ein Duplikat"
+                },
+                "gotBox": "{box} liegt jetzt in deinem Stapel",
+                "gotCoins": "+{coins} Münzen",
+                "take": "Abholen",
+                "claimed": "Abgeholt",
+                "progress": "{n}/{goal}",
+                "bonusTitle": "Bonus: alle drei Missionen",
+                "bonusProgress": "{n}/{total} Missionen abgeholt"
+            },
+            "today": "Heute",
+            "fine": "Mit dem Spielen akzeptierst du die <link>Nutzungsbedingungen</link> und die <privacy>Datenschutzerklärung</privacy>."
+        },
+        "open": {
+            "close": "Schließen",
+            "hold": "Halte die Box gedrückt, um sie zu öffnen",
+            "new": "Neu!",
+            "duplicate": "Duplikat · ×{count}",
+            "series": "Serie {series}",
+            "xp": "+{xp} XP",
+            "levelUp": "Level {n}! {box} geschenkt",
+            "seriesDone": "Serie {series} komplett! Hol dir deine Belohnung",
+            "nextSame": "{count, plural, one {Die letzte öffnen} other {Die nächste öffnen (#)}}",
+            "nextOther": "Öffnen: {box}",
+            "toShop": "Keine Boxen mehr: zum Shop",
+            "toCollection": "Meine Sammlung",
+            "done": "Fertig",
+            "tap": "Tippe auf die Box, um sie zu öffnen",
+            "vsBox": "· Box {price}",
+            "taps": "Tippe {count} Mal auf die Box, um sie zu öffnen",
+            "tapsMore": "{count, plural, one {Noch einmal!} other {Noch # Mal!}}"
+        },
+        "collection": {
+            "title": "Meine Sammlung",
+            "progress": "{found} von {total} Gegenständen gefunden",
+            "exchangeAll": "{count, plural, one {# Duplikat} other {# Duplikate}} tauschen · +{coins}",
+            "noDuplicates": "Keine Duplikate",
+            "exchangedAll": "{count, plural, one {# Duplikat getauscht} other {# Duplikate getauscht}}: +{coins} Münzen",
+            "seriesClaimed": "Serie komplett! +{coins} Münzen und {box}",
+            "filter": {
+                "all": "Alle",
+                "missing": "Fehlend",
+                "dupes": "Duplikate",
+                "owned": "Freigeschaltet"
+            },
+            "unknown": "???",
+            "claimSeries": "Abholen",
+            "seriesDone": "Serie komplett",
+            "seriesReward": "Vervollständige die Serie: {coins} Münzen und {box}",
+            "empty": {
+                "missing": "Nichts fehlt: Deine Sammlung ist komplett!",
+                "dupes": "Noch keine Duplikate.",
+                "owned": "Noch nichts freigeschaltet: Öffne deine erste Box!"
+            },
+            "item": {
+                "unknown": "Geheimnisvoller Gegenstand",
+                "owned": "{count, plural, one {Du hast einen} other {Du hast #}}",
+                "missing": "Noch nicht gefunden",
+                "chances": "Chance pro Box",
+                "exchangeOne": "Ein Duplikat tauschen",
+                "exchangeDupes": "Alle {count} tauschen",
+                "exchanged": "{count, plural, one {Duplikat getauscht} other {# Duplikate getauscht}}: +{coins} Münzen",
+                "keepLast": "Dein letztes Exemplar bleibt in deiner Sammlung: Nur Duplikate lassen sich tauschen.",
+                "valueLabel": "Tauschwert, in Münzen",
+                "valueBeats": "Mehr wert als eine {box}",
+                "toMarket": "Markt",
+                "power": "Im Spiel: {power}"
+            }
+        },
+        "shop": {
+            "title": "Shop",
+            "lead": "Boxen zum Öffnen, bezahlt mit Münzen, die du beim Spielen verdienst. Die Chancen stehen vollständig da: Es sind genau die der Ziehung.",
+            "have": "{count} in deinem Stapel",
+            "line": {
+                "wood": "Geschenkt: kleine Gegenstände für den Anfang.",
+                "toy": "Von 1 bis 400: von allem etwas, für den Anfang.",
+                "candy": "Bis 1000: Schaukelpferd, Tretroller, Lebkuchenhaus.",
+                "gift": "Bis 2000: Schloss, Geburtstagstorte, Riesendiamant.",
+                "ocean": "Bis 4000: Vulkan, Eiswagen, Plüscheinhorn.",
+                "space": "Bis 6750: goldenes Mikrofon, Holo-Kristall, Regenbogenlutscher.",
+                "star": "Bis 9750: goldene Muschel, Kristallflocke, Regenbogen.",
+                "magic": "Bis 14'000: Einhorn, goldener Roboter, goldenes Auto.",
+                "gold": "Bis 19'000: goldene Rose, goldenes Dinosaurierei, goldener Stift.",
+                "holo": "Bis 30'000: Riesenperle, goldener Apfel, goldene Sternschnuppe."
+            },
+            "seeOdds": "Chancen ansehen",
+            "openNow": "Jetzt öffnen",
+            "bought": "{count, plural, one {{box} liegt jetzt in deinem Stapel} other {# × {box} liegen jetzt in deinem Stapel}}",
+            "earn": {
+                "cascade": "Die Level",
+                "title": "Münzen verdienen",
+                "daily": "Der Kalender, jeden Tag",
+                "missions": "Die Missionen des Tages",
+                "exchange": "Getauschte Duplikate",
+                "series": "Komplette Serien",
+                "level": "Eine Box geschenkt bei jedem Level"
+            },
+            "fine": "Münzen sind virtuell und haben keinen echten Wert: Sie lassen sich weder auszahlen noch gegen Geld tauschen.",
+            "oddsLead": "Eine einzige Ziehung: Jeder Gegenstand der Box hat seine eigene Chance, hier angezeigt. Es sind genau die der Ziehung.",
+            "unknownItem": "Geheimnisvoller Gegenstand",
+            "avgValue": "Durchschnittswert",
+            "price": "Preis",
+            "valueLead": "Jeder Gegenstand hat einen Wert, den sein Duplikat einbringt. Im Schnitt bringt eine Box {rate} ihres Preises zurück; {pct} der Öffnungen ergeben einen Gegenstand, der mehr wert ist als die Box.",
+            "beatsPrice": "{pct} Chance, mehr als den Preis zu gewinnen",
+            "allOdds": "Alle Chancen",
+            "open": "Öffnen",
+            "later": "Für später kaufen"
+        },
+        "profile": {
+            "level": "Level {n}",
+            "since": "dabei seit {date}",
+            "stats": {
+                "opened": "geöffnete Boxen",
+                "found": "gefundene Gegenstände",
+                "series": "komplette Serien",
+                "games": "gespielte Runden",
+                "bestXp": "bestes Spiel (XP)"
+            },
+            "luck": {
+                "title": "Dein Glück",
+                "best": "Dein schönster Fund",
+                "none": "Öffne deine erste Box, um hier dein Glück zu sehen."
+            },
+            "menu": {
+                "history": "Verlauf",
+                "language": "Sprache",
+                "sound": "Töne und Vibration",
+                "edit": "Name und Avatar",
+                "odds": "Box-Chancen",
+                "backup": "Sicherungskopie"
+            },
+            "legal": {
+                "terms": "Nutzungsbedingungen",
+                "privacy": "Datenschutz",
+                "notice": "Impressum"
+            },
+            "fine": "Holo Worlds ist kostenlos: nichts zu kaufen, kein echtes Geld zu gewinnen.",
+            "sound": {
+                "title": "Ton und Vibration",
+                "sfx": "Töne",
+                "sfxHint": "Tasten, Öffnen, Enthüllung.",
+                "music": "Musik",
+                "musicHint": "Sanfte Musik, während du spielst.",
+                "vibrate": "Vibration",
+                "vibrateHint": "Ein leichtes Feedback beim Tippen, stärker bei einem seltenen Gegenstand.",
+                "noVibrate": "Dieser Browser unterstützt keine Vibration.",
+                "device": "Diese Einstellungen werden auf diesem Gerät gespeichert.",
+                "on": "An",
+                "off": "Aus",
+                "quit": "Spiel verlassen",
+                "quitHint": "Zurück zum Start. Deine Partie bleibt erhalten, du machst dort weiter, wo du aufgehört hast."
+            },
+            "player": "Spieler",
+            "edit": {
+                "title": "Dein Profil",
+                "device": "Dein Spiel wird auf diesem Gerät gespeichert.",
+                "username": "Dein Name",
+                "avatar": "Dein Avatar",
+                "avatarHint": "Wähle eine Frucht.",
+                "avatarNone": "Ohne Avatar",
+                "save": "Speichern",
+                "saved": "Profil gespeichert"
+            },
+            "backup": {
+                "title": "Sicherungskopie",
+                "lead": "Dein Spielstand liegt nur auf diesem Gerät. Kopiere diesen Code und bewahre ihn auf (zum Beispiel in deinen Notizen), um ihn auf einem anderen Handy oder nach einer Neuinstallation wiederzubekommen.",
+                "yours": "Dein Code",
+                "copy": "Meinen Code kopieren",
+                "copied": "Code kopiert",
+                "restoreLabel": "Spielstand wiederherstellen",
+                "placeholder": "Code hier einfügen",
+                "restore": "Wiederherstellen",
+                "confirm": "Meinen aktuellen Spielstand ersetzen",
+                "bad": "Dieser Code ist nicht lesbar. Prüfe, ob er vollständig ist."
+            }
+        },
+        "history": {
+            "back": "Profil",
+            "title": "Verlauf",
+            "lead": "Jede geöffnete Box, jeder Kauf und jede Belohnung, mit deinem Kontostand danach.",
+            "loading": "Wird geladen …",
+            "none": "Noch nichts: Öffne deine erste Box!",
+            "failed": "Der Verlauf konnte nicht geladen werden.",
+            "more": "Mehr anzeigen",
+            "legacy": "Altes Spiel"
+        },
+        "cascade": {
+            "label": "Spielfeld",
+            "level": "Level {n}",
+            "first": "{goal} Du hast {moves} Züge.",
+            "hint": "Tipp: Tausche die beiden hüpfenden Früchte.",
+            "hintBtn": "{n, plural, =0 {Keine Glühbirne mehr: Schaffe ein Level, um eine zu bekommen} one {Ein Tipp (# Glühbirne)} other {Ein Tipp (# Glühbirnen)}}",
+            "nope": "Dieser Tausch verbindet keine 4 Früchte. Er kostet nichts, versuch es woanders.",
+            "cage": "Im Käfig",
+            "crate": "Holzkiste",
+            "blocked": "Früchte im Käfig und Kisten bewegen sich nicht: Verschmelze direkt daneben, um sie zu befreien.",
+            "chain": "Kettenreaktion ×{n}",
+            "extra": "+1 Zug!",
+            "nothingLit": "Kein Feld leuchtet: Der goldene Apfel hatte nichts auszuzahlen.",
+            "shuffled": "Kein Tausch mehr: Die Früchte werden gemischt.",
+            "endGreat": "Level geschafft!",
+            "endAlmost": "Fast geschafft!",
+            "endWonKicker": "Level {n}",
+            "endLostKicker": "Level {n}: keine Züge mehr",
+            "endMissing": "Es fehlten {points} XP. Versuch es gleich noch einmal.",
+            "play": "Spielen",
+            "again": "Nochmal versuchen",
+            "next": "Nächstes Level",
+            "toHome": "Start",
+            "special": {
+                "basket": "Korb",
+                "dragon": "Drachenfrucht",
+                "gold": "Goldener Apfel"
+            },
+            "made": {
+                "basket": "Ein Korb!",
+                "dragon": "Eine Drachenfrucht!",
+                "gold": "Ein goldener Apfel!"
+            },
+            "fired": {
+                "basket": "Der Korb explodiert!",
+                "dragon": "Die Drachenfrucht räumt alles ab!",
+                "gold": "Der goldene Apfel startet den Bonus!"
+            },
+            "help": {
+                "title": "So wird gespielt",
+                "next": "Weiter",
+                "go": "Los geht's!",
+                "swap": {
+                    "title": "Verbinde 4 Früchte",
+                    "text": "Tausche zwei benachbarte Felder, um 4 oder mehr gleiche Früchte zu verbinden, die sich berühren. Sie verschmelzen, und neue Früchte fallen nach."
+                },
+                "goal": {
+                    "title": "Erfülle das Ziel",
+                    "text": "Jedes Level hat sein eigenes Ziel, das du in einer begrenzten Zahl von Zügen erfüllst: XP holen, eine Frucht sammeln, Kisten zerbrechen oder Käfige öffnen. Es steht unter dem Spielfeld."
+                },
+                "bonus": {
+                    "title": "Die Boni",
+                    "text": "5 Früchte: ein Korb, der die Felder um sich herum sprengt. 6: eine Drachenfrucht, die alle Früchte der verbundenen Sorte abräumt. 7: ein goldener Apfel. Verbinde direkt neben einem Bonus, um ihn auszulösen."
+                },
+                "gold": {
+                    "title": "Der goldene Apfel zahlt",
+                    "text": "Felder, auf denen Früchte verbunden werden, leuchten, jedes Mal heller. Verbinde neben einem goldenen Apfel: Alle leuchtenden Felder zahlen XP, und ein hell leuchtendes Feld zahlt viel mehr."
+                },
+                "stars": {
+                    "title": "Hol dir drei Sterne",
+                    "text": "Das Level zu schaffen gibt einen Stern. Die beiden anderen gibt es für XP: Bilde große Gruppen, löse den goldenen Apfel aus und werde schnell fertig, jeder übrige Zug bringt XP."
+                }
+            },
+            "movesLeft": "{n, plural, =0 {Keine Züge mehr} one {Noch # Zug} other {Noch # Züge}}",
+            "bonusFlash": "Bonus! +{xp} XP",
+            "goalText": {
+                "xp": "Hole {n} XP.",
+                "fruit": "Sammle {n} × {fruit}.",
+                "crates": "Zerbrich {n} Kisten.",
+                "cages": "Öffne {n} Käfige."
+            },
+            "leftFlash": "Übrige Züge: +{xp} XP",
+            "starsHint": "Erster Stern: das Level schaffen. Die beiden anderen gibt es für XP.",
+            "starsNow": "{n, plural, =0 {Noch kein Stern} one {# Stern} other {# Sterne}}",
+            "endNextStar": "Noch {xp} XP bis zum nächsten Stern.",
+            "endPerfect": "Drei Sterne: perfekt!",
+            "endMissingGoal": "{n, plural, one {Es fehlte nur #. Versuch es gleich noch einmal.} other {Es fehlten #. Versuch es gleich noch einmal.}}",
+            "replay": "Nochmal",
+            "praise": {
+                "0": "Super!",
+                "1": "Klasse!",
+                "2": "Unglaublich!",
+                "3": "Holo-fantastisch!"
+            },
+            "daily": {
+                "title": "Tagesaufgabe",
+                "goal": "Hol so viele XP wie möglich in {moves} Zügen!",
+                "medal": {
+                    "0": "Gut versucht!",
+                    "1": "Bronzemedaille!",
+                    "2": "Silbermedaille!",
+                    "3": "Goldmedaille!"
+                },
+                "tomorrow": "Morgen wartet eine neue Aufgabe.",
+                "share": "Holo Worlds · Aufgabe vom {day}: {xp} XP {stars}",
+                "shareBtn": "Punkte teilen",
+                "copied": "Punkte kopiert, zum Teilen einfügen!",
+                "toLevels": "Levels"
+            },
+            "shareLevel": "Holo Worlds · Level {n} geschafft: {xp} XP {stars}",
+            "shareBtn": "Teilen",
+            "madeItem": "Bonus: {item}!",
+            "firedItem": {
+                "basket": "{item} sprengt alles ringsum!",
+                "dragon": "{item} holt eine ganze Sorte!",
+                "gold": "{item} startet den Bonus!"
+            }
+        },
+        "lobby": {
+            "label": "Spielmenü",
+            "play": "Spielen",
+            "boxes": "Meine Boxen",
+            "missions": "Tagesmissionen",
+            "daily": "Tagesgeschenk",
+            "free": "Gratis-Box",
+            "series": "Serien",
+            "ready": "Bereit!",
+            "full": "Voll",
+            "count": "{n}/{total}",
+            "level": "Level {n}",
+            "xp": "{into}/{need}",
+            "levelReward": "Nächstes Level: {box}",
+            "podium": "Deine schönsten Objekte",
+            "world": "Welt {n}"
+        },
+        "odds": {
+            "title": "Chancen",
+            "lead": "Für jede Box die Chance auf jede Seltenheit. Genau diese Chancen gelten bei jeder Ziehung. Tippe auf eine Box, um die Chance jedes Objekts zu sehen.",
+            "notSold": "Nicht im Shop",
+            "detail": "Jedes Objekt ansehen",
+            "fine": "Jede Öffnung wird zufällig gezogen, unabhängig von den vorherigen."
+        },
+        "season": {
+            "title": "Saison-Album {n}",
+            "daysLeft": "{n, plural, one {Letzter Tag} other {Noch # Tage}}",
+            "ready": "Eine Kiste wartet",
+            "lead": "{n, plural, one {Finde diese Gegenstände bis heute Abend: eine Kiste bei jedem Meilenstein.} other {Finde diese Gegenstände in den nächsten # Tagen beim Öffnen von Kisten: eine Kiste bei jedem Meilenstein.}}",
+            "claim": "Nehmen",
+            "claimed": "{box} liegt jetzt auf deinem Stapel",
+            "jokerTitle": "Der Joker",
+            "jokerText": "{need} Duplikate gegen einen fehlenden Gegenstand des Albums. Du hast {have}.",
+            "joker": "Benutzen",
+            "jokerDone": "{item} ist jetzt in deinem Album",
+            "full": "Album komplett, bravo!"
+        },
+        "notify": {
+            "freeTitle": "Deine Gratis-Kiste ist bereit",
+            "freeBody": "Komm und öffne sie: Ein neuer Gegenstand wartet."
+        },
+        "daily": {
+            "title": "Tagesaufgabe",
+            "play": "Aufgabe spielen",
+            "resume": "Aufgabe fortsetzen",
+            "new": "Neu",
+            "abandoned": "Nicht beendet",
+            "medals": "{n, plural, =0 {Keine Medaille} one {# Medaille} other {# Medaillen}}"
+        },
+        "map": {
+            "title": "Levelkarte",
+            "world": "Welt {n}",
+            "locked": "Ab Level {n}",
+            "playLevel": "Level {n} spielen",
+            "replayLevel": "Level {n} nochmal spielen ({stars, plural, one {# Stern} other {# Sterne}})",
+            "lockedLevel": "Level {n}, noch nicht offen"
+        }
+    }
+}

@@ -1,0 +1,290 @@
+{
+    "_comment": "Images du plateau de Cascade (art/cascade/). Style (29 novembre 2026, docs/CASCADE-ART.md) : celui des objets de collection (content/kids-items.json, 3D peinte), avec un contour marine plus fin et sans reflet ; thème des trésors du royaume (œuf de dragon, diamant, flamme, botte ailée, chapeau, fiole, papillon, coquillage), sur le cadre en bois (content/ui-art.json). tile-* : les 8 sortes, dans l'ordre de SYMBOLS (src/lib/game/content/cascade.js) ; chaque sorte a sa couleur ET sa silhouette, aucune n'est jaune ni dorée (c'est la couleur des pièces et de la clé). Puis la clé, le joker et la boîte. gem-* et kid-* : anciens jeux, plus affichés. Générer : python scripts/art/generate.py --content content/cascade-art.json --workflow scripts/art/workflow_qwen_hq.json --variants 1 (les entrées marquées redo), puis --pick <id>=N (art/cascade/<id>.webp). Fond vert (kind sym), ou magenta (sym-m) pour un objet qui a du vert ; un objet violet ou rose ne va pas sur magenta (le détourage le troue), un objet vert pas sur vert. Le cadenas, la glace, la pièce et les nuages affichés sont ici aussi. « tight » : recadrage au ras du sujet, sans carré autour.",
+    "template": "A stylized 3D game icon of a game piece, readable at a very small size, for a children's mobile puzzle game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes with slightly exaggerated proportions, cute and friendly, made for young children, hand-painted textures with soft color gradients, matte painted surfaces (not glossy plastic, not clay), soft even light from the top left, no white light spot, no shiny reflection, bold saturated cheerful colors, very low detail: simple shapes, broad smooth areas of color, only the few details that make the object recognizable, not realistic, not a product photo. A thin, even, dark navy blue (#1b2f6b) outline all around the silhouette, about half as thick as a sticker outline, with very thin navy lines on the main inner shapes. A single object, three-quarter view, centered, the whole object inside the frame filling about 80% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the object. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.",
+    "templates": {
+        "sym-m": "A stylized 3D game icon of a game piece, readable at a very small size, for a children's mobile puzzle game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes with slightly exaggerated proportions, cute and friendly, made for young children, hand-painted textures with soft color gradients, matte painted surfaces (not glossy plastic, not clay), soft even light from the top left, no white light spot, no shiny reflection, bold saturated cheerful colors, very low detail: simple shapes, broad smooth areas of color, only the few details that make the object recognizable, not realistic, not a product photo. A thin, even, dark navy blue (#1b2f6b) outline all around the silhouette, about half as thick as a sticker outline, with very thin navy lines on the main inner shapes. A single object, three-quarter view, centered, the whole object inside the frame filling about 80% of it, opaque (nothing see-through), on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the object. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.",
+        "ice-m": "A square overlay frame for a match-3 puzzle board: {scene} Polished casual mobile game asset with a soft matte finish: one bold, simple shape that reads instantly at a very small size, chunky rounded proportions, seen straight from the front, matte painted surfaces, broad flat areas of one clear saturated color with a gentle soft shading toward the bottom, completely matte, no shine, no gloss, no white highlights, no reflections, no sparkle, no light rays, a clean thick outline of even width all around the silhouette in very dark brown (#2a160a), thinner dark lines only on the main inner shapes, perfectly crisp clean edges, no texture noise, no face. A single object, centered, the whole object inside the frame filling about 82% of it, opaque, on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no cast shadow, no glow, no magenta on the object. Generic design, no brand. No text, no letters, no numbers, no logos, no watermark.",
+        "cloud-m": "A decoration for a match-3 game background: {scene} Premium polished casual mobile game asset, the finish of a top-grossing match-3 game: one bold, simple shape that reads instantly at a very small size, chunky rounded proportions, seen straight from the front, glossy candy-like 3D rendering with smooth soft gradients, one bright specular highlight at the top left, soft ambient occlusion, rich saturated colors with one clear main color, no outline, perfectly crisp clean edges, vector-clean finish, no sketch lines, no stray marks, no scribbles, no texture noise, no grain, no face. A single object, centered, the whole object inside the frame filling about 82% of it, opaque, on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the object. Generic design, no brand. No text, no letters, no numbers, no logos, no watermark."
+    },
+    "negative": "text, letters, numbers, logo, brand, watermark, signature, frame, border, background scenery, ground, shadow, glow, halo, multiple objects, intricate details, fine textures, many small parts, cropped, blurry, deformed, scary, creepy, violent, weapon, realistic, photorealistic, product photo, glossy plastic, shiny reflections, clay render, gradient background, vignette, spotlight, transparent glass, thick outline, thick black border, white highlight, light spot, sparkle, lens flare, face, eyes",
+    "kinds": {
+        "sym": {
+            "size": [1024, 1024],
+            "out": [256, 256],
+            "dir": "art/cascade",
+            "max": 30000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "sym-m": {
+            "size": [1024, 1024],
+            "out": [256, 256],
+            "dir": "art/cascade",
+            "max": 30000,
+            "alpha": true,
+            "key": [255, 0, 255]
+        },
+        "ice-m": {
+            "size": [1328, 1328],
+            "out": [256, 256],
+            "dir": "art/cascade",
+            "max": 30000,
+            "alpha": true,
+            "key": [255, 0, 255],
+            "tight": true
+        },
+        "cloud-m": {
+            "size": [1328, 1328],
+            "out": [512, 512],
+            "dir": "art/cascade",
+            "max": 40000,
+            "alpha": true,
+            "key": [255, 0, 255]
+        }
+    },
+    "items": [
+        {
+            "id": "tile-egg",
+            "kind": "sym-m",
+            "group": "tiles",
+            "name": "tile-egg",
+            "scene": "a plump dragon egg in bright lime green, a tall oval standing upright, with a few big round darker green spots."
+        },
+        {
+            "id": "tile-diamond",
+            "kind": "sym-m",
+            "group": "tiles",
+            "name": "tile-diamond",
+            "scene": "one big chunky cyan-blue cut gem with a flat top and a pointed bottom, a few large simple matte facets in different plain shades of blue, soft bevelled edges, no drawn lines inside."
+        },
+        {
+            "id": "tile-flame",
+            "kind": "sym",
+            "group": "tiles",
+            "name": "tile-flame",
+            "scene": "a plump vivid bright orange cartoon flame, a teardrop with one main tip pointing up and one smaller tip on each side, with a smaller light yellow-orange flame inside."
+        },
+        {
+            "id": "tile-boot",
+            "kind": "sym",
+            "group": "tiles",
+            "name": "tile-boot",
+            "scene": "a chunky bright cherry-red magic boot seen from the side, rounded toe, a folded top, a brown sole and one big white feathered wing on the ankle, floating."
+        },
+        {
+            "id": "tile-hat",
+            "kind": "sym",
+            "group": "tiles",
+            "name": "tile-hat",
+            "scene": "a bright royal-blue felt wizard hat, a chunky cone with a bent tip and a wide round brim, one light blue band, no stars."
+        },
+        {
+            "id": "tile-potion",
+            "kind": "sym",
+            "group": "tiles",
+            "name": "tile-potion",
+            "scene": "a plump round potion bottle made of solid opaque violet ceramic, one uniform bright violet color everywhere, short neck, small cream-colored cork."
+        },
+        {
+            "id": "tile-butterfly",
+            "kind": "sym",
+            "group": "tiles",
+            "name": "tile-butterfly",
+            "scene": "a bright bubblegum pink butterfly with two big rounded wings wide open, two round white spots on the wings, seen from the front, a small dark plum body."
+        },
+        {
+            "id": "tile-shell",
+            "kind": "sym-m",
+            "group": "tiles",
+            "name": "tile-shell",
+            "scene": "a plump white fan-shaped scallop seashell with a few wide ribs and soft pale blue shading, seen from the front."
+        },
+        {
+            "id": "key",
+            "kind": "sym-m",
+            "group": "special",
+            "name": "key",
+            "scene": "a chunky golden key with a big plain round ring handle with a round hole, and two short square teeth, pointing down diagonally, no ribbon."
+        },
+        {
+            "id": "joker",
+            "kind": "sym-m",
+            "group": "special",
+            "name": "joker",
+            "scene": "a plump puffy five-pointed star, its five points colored red, orange, green, blue and purple, seen from the front.",
+            "solid": true
+        },
+        {
+            "id": "prizebox",
+            "kind": "sym",
+            "group": "special",
+            "name": "prizebox",
+            "scene": "a small royal-purple gift box with a wide yellow ribbon and a big yellow bow on top."
+        },
+        {
+            "id": "coin",
+            "kind": "sym",
+            "group": "special",
+            "name": "coin",
+            "scene": "a thick round golden coin seen straight from the front, a raised rim and a wide empty smooth plain center, no engraving."
+        },
+        {
+            "id": "lock",
+            "kind": "sym",
+            "group": "special",
+            "name": "lock",
+            "scene": "a closed chunky padlock in light silver-blue metal, big rounded body, thick shackle, one dark keyhole in the middle, seen from the front."
+        },
+        {
+            "id": "ice",
+            "kind": "ice-m",
+            "group": "special",
+            "name": "ice",
+            "scene": "a square frame made of thick pale blue frosted ice with rounded corners and a few chunky ice crystals on its corners, the inside of the frame is completely empty and filled with the same flat magenta as the background."
+        },
+        {
+            "id": "cloud-1",
+            "kind": "cloud-m",
+            "group": "decor",
+            "name": "cloud-1",
+            "scene": "a big fluffy round white cartoon cloud with three soft puffs and pale blue shading underneath."
+        },
+        {
+            "id": "cloud-3",
+            "kind": "cloud-m",
+            "group": "decor",
+            "name": "cloud-3",
+            "scene": "a small round white cartoon cloud with two soft puffs and pale blue shading underneath."
+        },
+        {
+            "id": "cloud-5",
+            "kind": "cloud-m",
+            "group": "decor",
+            "name": "cloud-5",
+            "scene": "a wide fluffy white cartoon cloud with four puffs and a light blue tint underneath."
+        },
+        {
+            "id": "gem-clover",
+            "kind": "sym-m",
+            "group": "gems",
+            "name": "gem-clover",
+            "scene": "a green four-leaf clover shaped gem."
+        },
+        {
+            "id": "gem-drop",
+            "kind": "sym",
+            "group": "gems",
+            "name": "gem-drop",
+            "scene": "a light blue water drop shaped gem."
+        },
+        {
+            "id": "gem-star",
+            "kind": "sym",
+            "group": "gems",
+            "name": "gem-star",
+            "scene": "an orange five-pointed star shaped gem."
+        },
+        {
+            "id": "gem-heart",
+            "kind": "sym",
+            "group": "gems",
+            "name": "gem-heart",
+            "scene": "a red heart shaped gem."
+        },
+        {
+            "id": "gem-square",
+            "kind": "sym",
+            "group": "gems",
+            "name": "gem-square",
+            "scene": "a deep blue rounded square gem."
+        },
+        {
+            "id": "gem-triangle",
+            "kind": "sym",
+            "group": "gems",
+            "name": "gem-triangle",
+            "scene": "a purple rounded triangle gem."
+        },
+        {
+            "id": "gem-moon",
+            "kind": "sym",
+            "group": "gems",
+            "name": "gem-moon",
+            "scene": "a pink crescent moon shaped gem."
+        },
+        {
+            "id": "gem-coin",
+            "kind": "sym",
+            "group": "gems",
+            "name": "gem-coin",
+            "scene": "a shiny gold coin with an embossed crown on its face."
+        },
+        {
+            "id": "kid-apple",
+            "kind": "sym-m",
+            "group": "kids",
+            "name": "kid-apple",
+            "scene": "a shiny green apple with a brown stem and a small leaf."
+        },
+        {
+            "id": "kid-whale",
+            "kind": "sym",
+            "group": "kids",
+            "name": "kid-whale",
+            "scene": "a cute light blue whale with a tiny water spout."
+        },
+        {
+            "id": "kid-orange",
+            "kind": "sym",
+            "group": "kids",
+            "name": "kid-orange",
+            "scene": "a round orange fruit with a short brown stem, no leaf."
+        },
+        {
+            "id": "kid-strawberry",
+            "kind": "sym-m",
+            "group": "kids",
+            "name": "kid-strawberry",
+            "scene": "a big red strawberry with small green leaves on top."
+        },
+        {
+            "id": "kid-car",
+            "kind": "sym-m",
+            "group": "kids",
+            "name": "kid-car",
+            "scene": "a small round cartoon toy car in blue."
+        },
+        {
+            "id": "kid-grapes",
+            "kind": "sym",
+            "group": "kids",
+            "name": "kid-grapes",
+            "scene": "a bunch of round purple grapes with a short brown stem, no leaf."
+        },
+        {
+            "id": "kid-cupcake",
+            "kind": "sym",
+            "group": "kids",
+            "name": "kid-cupcake",
+            "scene": "a cupcake with swirly pink frosting and a cherry on top, in a pink paper cup."
+        },
+        {
+            "id": "kid-bear",
+            "kind": "sym",
+            "group": "kids",
+            "name": "kid-bear",
+            "scene": "the round head of a cute brown teddy bear with two round ears and a light beige muzzle, seen from the front."
+        },
+        {
+            "id": "kid-star",
+            "kind": "sym",
+            "group": "kids",
+            "name": "kid-star",
+            "scene": "a smiling yellow star."
+        }
+    ],
+    "negatives": {
+        "ice-m": "text, letters, numbers, logo, brand, watermark, signature, background scenery, cast shadow, glow, halo, multiple objects, sketch, scribble, rough lines, stray marks, messy lines, pencil, hatching, crosshatching, double outline, broken outline, jagged edges, noise, grain, artifacts, intricate details, fine textures, many small parts, cropped, blurry, deformed, asymmetrical mess, face, eyes, scary, realistic, photorealistic, clay render, matte plastic, gradient background, vignette, spotlight, glossy, shiny, specular highlight, white highlight, reflection, sparkle, star flare, lens flare, light rays, glass, candy gloss, plastic, metallic sheen",
+        "cloud-m": "text, letters, numbers, logo, brand, watermark, signature, frame, border, background scenery, cast shadow, glow, halo, multiple objects, sketch, scribble, rough lines, stray marks, messy lines, pencil, hatching, crosshatching, double outline, broken outline, jagged edges, noise, grain, artifacts, intricate details, fine textures, many small parts, cropped, blurry, deformed, asymmetrical mess, face, eyes, scary, realistic, photorealistic, clay render, matte plastic, gradient background, vignette, spotlight, outline, dark lines"
+    }
+}

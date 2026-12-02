@@ -1,0 +1,154 @@
+{
+    "_comment": "Images du décor de Holo Worlds (art/ui/) : fond, nuages, cadre du plateau, cases, socle du lobby, logo. Chaque fichier déposé dans art/ui/ est repris tout seul par src/components/app/uiArt.ts (variables --art-… de src/styles/royaume.css) ; le logo par le lobby (Home.tsx). python scripts/art/generate.py --content content/ui-art.json --workflow scripts/art/workflow_qwen_fast.json --variants 3, puis --pick <id>=N. Cadre, cases et fond de Cascade refaits le 29 novembre 2026 (bois et trèfles, docs/CASCADE-ART.md) ; le cadre est détouré sur magenta (ses trèfles sont verts). Style : bible artistique « Royaume doré » (holocrate-free/art/BIBLE-ART.md dans le projet). « tight » : recadrage au ras du sujet (le carré par défaut déformerait le cadre). cell-lit n'est plus générée : scripts/art/finish_board.py la tire de cell (le même bois, en or).",
+    "template": "{scene} Bright premium casual mobile puzzle game art, stylized 3D cartoon, glossy candy-like materials, vibrant saturated colors, soft lighting from the top left, clean shapes, cheerful. Generic design, no brand. No text, no letters, no numbers, no logos, no watermark. A single object, centered, the whole object inside the frame, on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no shadow on the background, no green on the object.",
+    "templates": {
+        "bg": "{scene} Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no stray marks, no scribbles, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no watermark. Vertical mobile game background, soft and slightly blurred with a gentle depth of field and lower contrast, so that game pieces stay readable on top of it; the center of the image calm and empty, nothing important near the edges, no characters.",
+        "frame": "{scene} Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no stray marks, no scribbles, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no watermark. Seen exactly from the front, flat and perfectly symmetrical left to right, the frame touching all four edges of the image, everything outside the frame a perfectly flat uniform bright magenta (#FF00FF), no shadow outside the frame, no magenta, no pink and no purple on the frame.",
+        "cell": "{scene} Polished casual mobile game art, hand-painted, completely matte, no shine, no gloss, no highlights, no reflections, no light rays, very low detail, smooth plain surfaces, crisp clean edges. Seen exactly from the front, flat, no perspective, perfectly square with softly rounded corners and a thin soft bevelled border of even width on all four sides, filling about 85% of the image, centered, empty, nothing on it, on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no shadow on the background, no green on the object. No text, no letters, no watermark.",
+        "logo": "{scene} Mobile game title logo, chunky rounded 3D letters, glossy, thick dark outline, playful, slightly tilted, centered, on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no shadow on the background, no green on the object. No other text, no watermark.",
+        "frame-plain": "{scene} Polished casual mobile game art, stylized 3D painted wood, smooth soft gradients, matte, soft even light, no light rays, no sparkle, crisp clean edges, vector-clean finish. Seen exactly from the front, flat, perfectly symmetrical, no perspective, on a perfectly flat uniform bright magenta (#FF00FF) background, no shadow outside the frame, no magenta on the frame. No text, no letters, no watermark."
+    },
+    "negative": "realistic, photorealistic, dark, gritty, scary, blurry subject, deformed, cropped, watermark, signature, text, letters, numbers, logo, brand, busy pattern, sketch, scribble, rough lines, stray marks, messy lines, pencil, hatching, noise, grain, artifacts, jagged edges",
+    "negatives": {
+        "logo": "realistic, photorealistic, dark, blurry, deformed, cropped, watermark, extra words, misspelled, brand",
+        "cell": "text, letters, logo, watermark, icon, symbol, perspective, tilted, realistic, photorealistic, glossy, shiny, specular highlight, reflection, sparkle, light rays, sunlight, metallic sheen, strong wood grain, busy pattern, shadow, glow, blurry, multiple tiles",
+        "frame-plain": "leaves, plants, clover, vine, mushroom, flowers, decoration, ornament, nails, screws, text, letters, watermark, perspective, realistic, photorealistic, light rays, sunlight, sparkle, shadow outside, noise"
+    },
+    "kinds": {
+        "bg": {
+            "size": [928, 1664],
+            "out": [928, 1664],
+            "dir": "art/ui",
+            "max": 300000
+        },
+        "frame": {
+            "size": [1344, 1152],
+            "out": [1176, 1008],
+            "dir": "art/ui",
+            "max": 220000,
+            "alpha": true,
+            "key": [255, 0, 255],
+            "tight": true
+        },
+        "cell": {
+            "size": [1024, 1024],
+            "out": [256, 256],
+            "dir": "art/ui",
+            "max": 30000,
+            "alpha": true,
+            "key": [0, 255, 0],
+            "tight": true
+        },
+        "deco": {
+            "size": [1344, 768],
+            "out": [672, 384],
+            "dir": "art/ui",
+            "max": 60000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "logo": {
+            "size": [1344, 768],
+            "out": [900, 514],
+            "dir": "art/ui",
+            "max": 120000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "frame-plain": {
+            "size": [1344, 1152],
+            "out": [1176, 1008],
+            "dir": "art/ui",
+            "max": 220000,
+            "alpha": true,
+            "key": [255, 0, 255],
+            "tight": true
+        }
+    },
+    "items": [
+        {
+            "id": "bg-sky",
+            "kind": "bg",
+            "name": "bg-sky",
+            "scene": "A bright cheerful sky: light cyan at the top fading to deep royal blue at the bottom, a few soft fluffy white clouds, tiny golden sparkles, small distant floating islands with golden details at the very bottom."
+        },
+        {
+            "id": "bg-lobby",
+            "kind": "bg",
+            "name": "bg-lobby",
+            "scene": "A cheerful fairy-tale kingdom valley seen from slightly above, portrait format: soft rolling green hills, a winding sandy path coming from the bottom center towards a small golden castle with blue roofs far away near the top, a sparkling blue river, round bushes and little flowers, a few fluffy clouds in a bright blue sky at the very top. The center and the bottom third stay open and calm, no characters, no text."
+        },
+        {
+            "id": "bg-play",
+            "kind": "bg",
+            "name": "bg-play",
+            "scene": "A calm sunny forest clearing seen from the ground, portrait format: tall rounded cartoon trees with lush glossy green foliage framing the left and right edges, a bright soft blue sky with two small fluffy clouds through the leaves at the top, soft light rays, a gentle grassy meadow with a few tiny flowers and clovers at the bottom."
+        },
+        {
+            "id": "cloud-1",
+            "kind": "deco",
+            "name": "cloud-1",
+            "scene": "One single wide fluffy white cartoon cloud with soft light blue shading underneath."
+        },
+        {
+            "id": "cloud-2",
+            "kind": "deco",
+            "name": "cloud-2",
+            "scene": "One single small round puffy white cartoon cloud with soft light blue shading underneath."
+        },
+        {
+            "id": "cloud-3",
+            "kind": "deco",
+            "name": "cloud-3",
+            "scene": "One single long thin white cartoon cloud with soft light blue shading underneath."
+        },
+        {
+            "id": "board-frame",
+            "kind": "frame",
+            "name": "board-frame",
+            "scene": "A sturdy wooden game board frame shaped like a wide rounded rectangle (7 wide by 6 tall): thick polished honey-colored wooden planks with rounded edges, a lighter bevel on top and a few simple clean wood grain lines, chunky glossy four-leaf clovers and small round green leaves growing over the top-left and bottom-right corners, lush leafy foliage spilling over all four corners, curling green vines with small leaves running along the top and bottom edges, a few tiny pink and white blossoms tucked in the leaves, no mushroom. The inside of the frame is a flat, perfectly even, dark walnut-brown wooden panel without any pattern, where the game tiles will be placed; the decorations stay on the border and never cover the inner panel."
+        },
+        {
+            "id": "board-plain",
+            "kind": "frame-plain",
+            "name": "board-plain",
+            "scene": "A sturdy empty wooden game board frame shaped like a wide rounded rectangle (7 wide by 6 tall): thick polished honey-colored wooden planks of the same thickness on all four sides, rounded outer corners, a lighter bevel on top and a few simple clean wood grain lines, completely bare. The inside of the frame is a flat, perfectly even, dark walnut-brown wooden panel without any pattern."
+        },
+        {
+            "id": "cell",
+            "kind": "cell",
+            "name": "cell",
+            "scene": "One game board cell: a plain medium-brown wooden plate (#a8744a), almost uniform, with two or three barely visible grain lines and a slightly darker brown border."
+        },
+        {
+            "id": "cell-revealed",
+            "kind": "cell",
+            "name": "cell-revealed",
+            "scene": "One game board cell: a plain very dark walnut-brown wooden plate (#3a2213), uniform, with a thin flat yellow-gold border."
+        },
+        {
+            "id": "cell-ice",
+            "kind": "cell",
+            "name": "cell-ice",
+            "scene": "One game board cell: a plain frosty light blue ice plate (#a9dcf7), uniform, with a slightly darker blue border and a little white frost in the four corners, opaque."
+        },
+        {
+            "id": "cell-lock",
+            "kind": "cell",
+            "name": "cell-lock",
+            "scene": "One game board cell: a plain dark slate-grey iron plate (#59616e), uniform matte painted metal, with a thick lighter grey border and one small round rivet in each of the four corners."
+        },
+        {
+            "id": "podium",
+            "kind": "deco",
+            "name": "podium",
+            "scene": "A wide flat oval grassy stage seen slightly from above, bright green grass on top, light brown earth sides, a few tiny flowers, like a platform where cartoon characters stand."
+        },
+        {
+            "id": "logo",
+            "kind": "logo",
+            "name": "logo",
+            "scene": "The word \"HOLO WORLDS\" in big golden yellow-orange letters with a thick dark brown outline, with a few small golden sparkles around it."
+        }
+    ]
+}

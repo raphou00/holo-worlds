@@ -1,0 +1,277 @@
+{
+    "_comment": "Images de Holo Worlds (30 novembre 2026, IMAGES-A-GENERER.md) : bonus holographiques, cage, caisse, ampoule, étoile d'XP, feuillage du cadre, décor de l'accueil, icône de l'app, image Google Play. Les entrées de type holo, holo-m et deco sont des retouches d'une image existante (refs, sous art-review/) : --workflow scripts/art/workflow_qwen_edit.json ; les autres : workflow_qwen_hq.json. Toujours --variants 1 et nommer les entrées, puis --pick <id>=1, puis scripts/art/finish_holo.py (feuillage, icônes, image Google Play).",
+    "template": "A stylized 3D game icon of a game piece, readable at a very small size, for a children's mobile puzzle game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes, cute and friendly, hand-painted textures with soft color gradients, soft light from the top left, bold saturated cheerful colors, very low detail, only the few details that make the object recognizable, not realistic, not a product photo. A thick, even, dark brown (#3a1c08) outline all around the silhouette. A single object, centered, the whole object inside the frame filling about 80% of it, on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow on the background, no glow, no green on the object. Generic design, not any real brand. No text, no letters, no numbers, no logos, no watermark.",
+    "templates": {
+        "holo": "Add a subtle holographic foil shine to this {scene} Keep exactly the same object, the same shape, the same position, the same size, the same details, the same colors, the same thick dark navy outline and the same flat uniform background color. Only the light changes: two soft translucent pearly rainbow reflections (pink, cyan, violet) sweep diagonally across its outer surface, like light on a shiny trading card, and brighter glossy highlights, more vivid saturated colors. Every original color and detail stays clearly visible under the reflections. Stylized painted 3D cartoon icon for a children's mobile game. Nothing outside the outline, no glow, no shadow, no text.",
+        "holo-m": "Add a subtle holographic foil shine to this {scene} Keep exactly the same object, the same shape, the same position, the same size, the same details, the same colors, the same thick dark navy outline and the same flat uniform background color. Only the light changes: two soft translucent pearly rainbow reflections (pink, cyan, violet) sweep diagonally across its outer surface, like light on a shiny trading card, and brighter glossy highlights, more vivid saturated colors. Every original color and detail stays clearly visible under the reflections. Stylized painted 3D cartoon icon for a children's mobile game. Nothing outside the outline, no glow, no shadow, no text.",
+        "obj-m": "A stylized 3D game icon of a game piece, readable at a very small size, for a children's mobile puzzle game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes, cute and friendly, hand-painted textures with soft color gradients, soft light from the top left, bold saturated cheerful colors, very low detail, only the few details that make the object recognizable, not realistic, not a product photo. A thick, even, dark brown (#3a1c08) outline all around the silhouette. A single object, centered, the whole object inside the frame filling about 80% of it, on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow on the background, no glow, no magenta on the object. Generic design, not any real brand. No text, no letters, no numbers, no logos, no watermark.",
+        "bulb": "A stylized 3D game icon of a game piece, readable at a very small size, for a children's mobile puzzle game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes, cute and friendly, hand-painted textures with soft color gradients, soft light from the top left, bold saturated cheerful colors, very low detail, only the few details that make the object recognizable, not realistic, not a product photo. A thick, even, dark navy blue (#0d2463) outline all around the silhouette. A single object, centered, the whole object inside the frame filling about 80% of it, on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow on the background, no glow, no green on the object. Generic design, not any real brand. No text, no letters, no numbers, no logos, no watermark.",
+        "star": "A stylized 3D game icon of a game piece, readable at a very small size, for a children's mobile puzzle game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes, cute and friendly, hand-painted textures with soft color gradients, soft light from the top left, bold saturated cheerful colors, very low detail, only the few details that make the object recognizable, not realistic, not a product photo. A thick, even, dark brown (#3a1c08) outline all around the silhouette. A single object, centered, the whole object inside the frame filling about 80% of it, on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow on the background, no glow, no green on the object. Generic design, not any real brand. No logos, no watermark.",
+        "deco": "Keep this empty wooden game board frame exactly as it is: same position, same size, same wood, same empty dark panel, same flat blue background. {scene} Glossy stylized 3D cartoon plants, polished casual mobile game art, soft light from the top left. No text.",
+        "lobby": "{scene} Premium polished casual mobile game art, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no watermark, no characters. Vertical mobile game background, portrait orientation, the center calm and empty, lower contrast in the middle.",
+        "feature": "{scene} Premium polished casual mobile game art, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no watermark, no characters. Wide landscape banner.",
+        "iconbg": "{scene} Smooth soft gradients, rich saturated sky blue, perfectly crisp clean edges, perfectly symmetrical. No text.",
+        "iconfg": "A stylized 3D game icon of a game piece, readable at a very small size, for a children's mobile puzzle game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes, cute and friendly, hand-painted textures with soft color gradients, soft light from the top left, bold saturated cheerful colors, very low detail, only the few details that make the object recognizable, not realistic, not a product photo. A thick, even, dark navy blue (#0d2463) outline all around the silhouette. One compact round group of objects, centered, the whole group inside the frame filling about 80% of it, on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow on the background, no glow, no magenta on the object. Generic design, not any real brand. No text, no letters, no numbers, no logos, no watermark.",
+        "small": "A stylized 3D game icon of a game piece, readable at a very small size, for a children's mobile puzzle game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes, cute and friendly, hand-painted textures with soft color gradients, soft light from the top left, bold saturated cheerful colors, very low detail, only the few details that make the object recognizable, not realistic, not a product photo. A thick, even, dark brown (#3a1c08) outline all around the silhouette. A single object, centered, the whole object inside the frame filling about 80% of it, on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow on the background, no glow, no green on the object. Generic design, not any real brand. No text, no letters, no numbers, no logos, no watermark.",
+        "stars": "A stylized 3D game icon of a game piece, readable at a very small size, for a children's mobile puzzle game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes, cute and friendly, hand-painted textures with soft color gradients, soft light from the top left, bold saturated cheerful colors, very low detail, only the few details that make the object recognizable, not realistic, not a product photo. A thick, even, dark brown (#3a1c08) outline all around the silhouette. One single group, centered, the whole object inside the frame filling about 80% of it, on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow on the background, no glow, no green on the object. Generic design, not any real brand. No text, no letters, no numbers, no logos, no watermark.",
+        "slot": "A stylized 3D game icon of a game piece, readable at a very small size, for a children's mobile puzzle game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes, cute and friendly, hand-painted textures with soft color gradients, soft light from the top left, bold saturated cheerful colors, very low detail, only the few details that make the object recognizable, not realistic, not a product photo. A thin, even, lighter slate-blue rim all around the silhouette, no other outline. A single object, centered, the whole object inside the frame filling about 80% of it, on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow on the background, no glow, no green on the object. Generic design, not any real brand. No text, no letters, no numbers, no logos, no watermark.",
+        "small-m": "A stylized 3D game icon of a game piece, readable at a very small size, for a children's mobile puzzle game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes, cute and friendly, hand-painted textures with soft color gradients, soft light from the top left, bold saturated cheerful colors, very low detail, only the few details that make the object recognizable, not realistic, not a product photo. A thick, even, dark brown (#3a1c08) outline all around the silhouette. A single object, centered, the whole object inside the frame filling about 80% of it, on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow on the background, no glow, no magenta on the object. Generic design, not any real brand. No text, no letters, no numbers, no logos, no watermark.",
+        "plainstar": "A stylized 3D game icon of a game piece, readable at a very small size, for a children's mobile puzzle game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes, cute and friendly, hand-painted textures with soft color gradients, soft light from the top left, bold saturated cheerful colors, very low detail, only the few details that make the object recognizable, not realistic, not a product photo. A thick, even, dark brown (#3a1c08) outline all around the silhouette. A single object, centered, the whole object inside the frame filling about 80% of it, on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow on the background, no glow, no green on the object. Generic design, not any real brand. No text, no letters, no numbers, no logos, no watermark.",
+        "gold": "A stylized 3D game icon of a game piece, readable at a very small size, for a children's mobile puzzle game: {scene} Painted 3D look of a polished casual mobile game: chunky simplified rounded shapes, cute and friendly, hand-painted textures with soft color gradients, soft light from the top left, bold saturated cheerful colors, very low detail, only the few details that make the object recognizable, not realistic, not a product photo. A thick, even, dark navy blue (#0d2463) outline all around the silhouette. A single object, centered, the whole object inside the frame filling about 80% of it, on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow on the background, no glow, no green on the object. Generic design, not any real brand. No text, no letters, no numbers, no logos, no watermark."
+    },
+    "negative": "text, letters, numbers, logo, brand, watermark, signature, background scenery, ground, shadow, glow, halo, intricate details, cropped, blurry, deformed, scary, realistic, photorealistic, gradient background, vignette, spotlight",
+    "negatives": {
+        "star": "misspelled text, extra letters, logo, brand, watermark, signature, background scenery, ground, shadow, glow, halo, intricate details, cropped, blurry, deformed, scary, realistic, photorealistic, gradient background, vignette, spotlight",
+        "lobby": "realistic, photorealistic, dark, gritty, scary, blurry subject, deformed, watermark, signature, text, letters, numbers, logo, brand, people, characters, faces, sketch, rough lines, noise, grain, artifacts",
+        "feature": "realistic, photorealistic, dark, gritty, scary, blurry subject, deformed, watermark, signature, text, letters, numbers, logo, brand, people, characters, faces, sketch, rough lines, noise, grain, artifacts",
+        "iconbg": "realistic, photorealistic, dark, gritty, scary, blurry subject, deformed, watermark, signature, text, letters, numbers, logo, brand, people, characters, faces, sketch, rough lines, noise, grain, artifacts, sun, clouds, stars, objects",
+        "deco": "mushroom, text, letters, watermark, realistic, blurry, animals, fruits"
+    },
+    "kinds": {
+        "holo": {
+            "size": [1024, 1024],
+            "out": [512, 512],
+            "dir": "art/cascade",
+            "max": 60000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "holo-m": {
+            "size": [1024, 1024],
+            "out": [512, 512],
+            "dir": "art/cascade",
+            "max": 60000,
+            "alpha": true,
+            "key": [255, 0, 255]
+        },
+        "obj": {
+            "size": [1328, 1328],
+            "out": [512, 512],
+            "dir": "art/cascade",
+            "max": 60000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "obj-m": {
+            "size": [1328, 1328],
+            "out": [512, 512],
+            "dir": "art/cascade",
+            "max": 60000,
+            "alpha": true,
+            "key": [255, 0, 255]
+        },
+        "bulb": {
+            "size": [1328, 1328],
+            "out": [256, 256],
+            "dir": "art/cascade",
+            "max": 30000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "star": {
+            "size": [1328, 1328],
+            "out": [256, 256],
+            "dir": "art/cascade",
+            "max": 30000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "deco": {
+            "size": [1328, 1168],
+            "out": [1328, 1168],
+            "dir": "art-review/final",
+            "max": 300000
+        },
+        "lobby": {
+            "size": [864, 1872],
+            "out": [1080, 2340],
+            "dir": "art/ui",
+            "max": 300000
+        },
+        "feature": {
+            "size": [1856, 912],
+            "out": [1024, 500],
+            "dir": "art-review/final",
+            "max": 300000
+        },
+        "iconbg": {
+            "size": [1328, 1328],
+            "out": [1024, 1024],
+            "dir": "art-review/final",
+            "max": 300000
+        },
+        "iconfg": {
+            "size": [1328, 1328],
+            "out": [1024, 1024],
+            "dir": "art-review/final",
+            "max": 300000,
+            "alpha": true,
+            "key": [255, 0, 255]
+        },
+        "small": {
+            "size": [1328, 1328],
+            "out": [128, 128],
+            "dir": "art/cascade",
+            "max": 15000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "small-m": {
+            "size": [1328, 1328],
+            "out": [128, 128],
+            "dir": "art/cascade",
+            "max": 15000,
+            "alpha": true,
+            "key": [255, 0, 255]
+        },
+        "slot": {
+            "size": [1328, 1328],
+            "out": [256, 256],
+            "dir": "art/cascade",
+            "max": 30000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "stars": {
+            "size": [1328, 1328],
+            "out": [512, 512],
+            "dir": "art/cascade",
+            "max": 60000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "plainstar": {
+            "size": [1328, 1328],
+            "out": [256, 256],
+            "dir": "art/cascade",
+            "max": 30000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "gold": {
+            "size": [1328, 1328],
+            "out": [512, 512],
+            "dir": "art/cascade",
+            "max": 60000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        }
+    },
+    "items": [
+        {
+            "id": "special-gold",
+            "kind": "gold",
+            "name": "Pomme dorée",
+            "solid": true,
+            "scene": "a big shiny golden apple made of bright, warm, vivid polished yellow gold, with a brown stem and one small golden leaf, and a few iridescent holographic rainbow reflections (pink, cyan, violet) on its sides only; the gold stays clearly dominant."
+        },
+        {
+            "id": "special-dragon",
+            "kind": "holo",
+            "name": "Fruit du dragon",
+            "refs": ["art-review/dragonfruit/dragonfruit-v1.png"],
+            "solid": true,
+            "scene": "dragon fruit cut in half. Its skin stays vivid pink with green tips, its flesh stays white with all its small black seeds."
+        },
+        {
+            "id": "special-basket",
+            "kind": "holo-m",
+            "name": "Panier",
+            "refs": ["art-review/fruitbasket/fruitbasket-v1.png"],
+            "solid": true,
+            "scene": "basket of fruits. The basket stays brown wicker, the apples red, the bananas yellow and the oranges orange."
+        },
+        {
+            "id": "board-leaves",
+            "kind": "deco",
+            "name": "Feuillage du cadre",
+            "refs": ["art-review/refs/board-ref.png"],
+            "scene": "Add lush leafy foliage growing over all four corners of the wooden border, curling thin green vines with small leaves running along the top and bottom wooden planks, a few chunky glossy four-leaf clovers, and a few tiny pink and white five-petal blossoms tucked in the leaves. Everything stays on the wooden border: nothing covers the dark inner panel, and nothing covers the side planks between the corners. No mushroom."
+        },
+        {
+            "id": "cage",
+            "kind": "obj-m",
+            "name": "Cage",
+            "scene": "a small square golden bird cage seen straight from the front, perfectly square with rounded corners: a thick golden border frame and only four thick rounded vertical golden bars, with a little golden padlock at the bottom center. The cage is empty and hollow: between the bars only the flat magenta background is visible, no back wall, no floor."
+        },
+        {
+            "id": "crate",
+            "kind": "obj",
+            "name": "Caisse",
+            "scene": "a chunky square wooden crate seen straight from the front, flat front face only, light honey planks, a thick frame, two diagonal darker planks forming an X, a small metal nail in each corner, opaque."
+        },
+        {
+            "id": "bulb",
+            "kind": "bulb",
+            "name": "Ampoule",
+            "solid": true,
+            "scene": "a lit bright yellow light bulb with a small grey metal base, plump round shape, opaque, warm cream highlight, seen from the front, upright."
+        },
+        {
+            "id": "xp",
+            "kind": "star",
+            "name": "Étoile d'XP",
+            "solid": true,
+            "scene": "a chunky glossy golden five-pointed star with rounded points, seen from the front, with the two big bold letters \"XP\" embossed in the centre in dark brown."
+        },
+        {
+            "id": "bg-lobby",
+            "kind": "lobby",
+            "name": "Décor de l'accueil",
+            "scene": "A bright sunny orchard clearing in a cute cartoon style: fruit trees heavy with apples, oranges and bananas on the left and right sides, soft grass with clovers and little flowers at the bottom, a clear blue sky with a few round clouds, empty calm centre."
+        },
+        {
+            "id": "icon-fg",
+            "kind": "iconfg",
+            "name": "Icône : les fruits",
+            "solid": true,
+            "scene": "a big shiny golden apple with a small golden leaf and an iridescent holographic rainbow sheen (pink, cyan, violet, lime reflections) in front, with a red strawberry, a yellow banana and a bunch of deep purple grapes tucked closely behind it."
+        },
+        {
+            "id": "icon-bg",
+            "kind": "iconbg",
+            "name": "Icône : le fond",
+            "scene": "A plain bright sky-blue background with soft wide lighter sunburst rays spreading from the center, a little brighter in the middle, nothing else."
+        },
+        {
+            "id": "feature",
+            "kind": "feature",
+            "name": "Image Google Play",
+            "scene": "A sunny cartoon orchard with fruit trees and a clear blue sky. On the right half, a chunky wooden game board frame holding a neat grid of colourful cartoon fruits: strawberries, bananas, oranges, purple grapes, watermelon slices and coconuts. In the middle of the picture, in front of the edge of the board, one big shiny golden apple with an iridescent holographic rainbow sheen. The left part is calm open sky and grass, completely empty."
+        },
+        {
+            "id": "star-on",
+            "kind": "plainstar",
+            "name": "Étoile pleine",
+            "solid": true,
+            "scene": "a chunky glossy golden five-pointed star with rounded points, one bright highlight on the top left, seen straight from the front, upright, plain."
+        },
+        {
+            "id": "star-off",
+            "kind": "slot",
+            "name": "Étoile vide",
+            "solid": true,
+            "scene": "an empty slot in the shape of a chunky five-pointed star with rounded points: flat dark navy blue (#16244f), slightly sunken, no shine, seen straight from the front, upright, plain."
+        },
+        {
+            "id": "goal-crate",
+            "kind": "small",
+            "name": "Objectif : caisse",
+            "solid": true,
+            "scene": "a very simple square wooden crate seen straight from the front: honey-colored thick frame and one big X made of two wide darker brown planks, no nails, no wood grain, extremely simplified, readable at 24 pixels."
+        },
+        {
+            "id": "goal-cage",
+            "kind": "small-m",
+            "name": "Objectif : cage",
+            "scene": "a very simple square golden cage seen straight from the front: a thick rounded square golden frame and two thick vertical golden bars, flat front face only, no padlock, no depth, extremely simplified, readable at 24 pixels. Between the bars only the flat magenta background is visible."
+        },
+        {
+            "id": "help-stars",
+            "kind": "stars",
+            "name": "Mode d'emploi : étoiles",
+            "solid": true,
+            "scene": "three chunky glossy golden five-pointed stars in a row side by side, touching each other, the middle one bigger and higher, with a few tiny golden sparkles on them."
+        }
+    ]
+}
