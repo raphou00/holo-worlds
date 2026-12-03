@@ -350,7 +350,9 @@
                     "2": "Silbermedaille!",
                     "3": "Goldmedaille!"
                 },
-                "tomorrow": "Morgen wartet eine neue Aufgabe.",
+                "record": "Dein Rekord heute! Die Aufgabe bleibt bis Mitternacht gleich: Spiel sie so oft du willst.",
+                "best": "Dein Rekord heute: {xp} XP. Die Aufgabe bleibt bis Mitternacht gleich: Spiel sie so oft du willst.",
+                "again": "Aufgabe nochmal spielen",
                 "share": "Holo Worlds · Aufgabe vom {day}: {xp} XP {stars}",
                 "shareBtn": "Punkte teilen",
                 "copied": "Punkte kopiert, zum Teilen einfügen!",
@@ -411,7 +413,8 @@
             "play": "Aufgabe spielen",
             "resume": "Aufgabe fortsetzen",
             "new": "Neu",
-            "abandoned": "Nicht beendet",
+            "best": "Rekord: {xp} XP",
+            "again": "Nochmal",
             "medals": "{n, plural, =0 {Keine Medaille} one {# Medaille} other {# Medaillen}}"
         },
         "map": {

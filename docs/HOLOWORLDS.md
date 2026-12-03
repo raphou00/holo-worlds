@@ -128,8 +128,12 @@ une partie en cours d'un autre niveau est alors abandonnée, sans rien perdre.
 `content/cascade.js`, action `daily-start`. Le même plateau pour tout le
 monde ce jour-là (la graine est la date de l'appareil) **et les mêmes fruits
 qui tombent** (le hasard de chaque coup vient de la date et du numéro du
-coup) : deux joueurs qui font les mêmes échanges ont le même score. Un seul
-essai par jour, compté dès le départ. 15 coups, pas d'objectif qui arrête la
+coup) : deux joueurs qui font les mêmes échanges ont le même score. Les
+essais sont **libres** depuis le 3 décembre 2026 (avant : un seul par jour) :
+chaque essai repart du même défi, rejouer revient à chercher de meilleurs
+échanges, et le jour garde le meilleur score et les meilleures médailles
+(`prog.daily` : `score`, `stars`, `tries`). Le lobby montre ce record avec
+un bouton « Rejouer », le bilan propose « Rejouer le défi ». 15 coups, pas d'objectif qui arrête la
 partie : on garde l'XP. Médailles bronze, argent, or à 1 ; 1,4 ; 1,8 fois
 l'XP de référence du niveau 12 (dans les étoiles de la partie). Les objets
 viennent d'un monde qui change chaque jour. Le bilan propose de **partager**

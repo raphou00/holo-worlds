@@ -126,9 +126,10 @@ test("la carte et le défi du jour : un niveau choisi remplace la partie en cour
     play(g, { action: "daily-start" }, now);
     assert.ok(g.prog.cascade.daily);
     assert.equal(view(g, now).daily.played, true);
-    assert.throws(
-        () => play(g, { action: "daily-start" }, now),
-        (e) => e.code === "api.dailyPlayed"
-    );
+    // Les essais sont libres : un nouveau défi, le même plateau.
+    const daily = g.prog.cascade.board.slice();
+    play(g, { action: "daily-start" }, now);
+    assert.deepEqual(g.prog.cascade.board, daily);
+    assert.equal(view(g, now).daily.tries, 2);
     assert.equal(view(g, now + 86400000).daily.played, false);
 });

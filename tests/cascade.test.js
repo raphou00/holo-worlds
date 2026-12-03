@@ -441,7 +441,7 @@ test("les mondes : vingt niveaux chacun, six objets, puis on repart du premier",
     assert.equal(C.create(C.seeded("w"), 25).world, 1);
 });
 
-test("le défi du jour : même plateau et mêmes chutes pour tout le monde, un seul essai", () => {
+test("le défi du jour : même plateau et mêmes chutes pour tout le monde, essais libres", () => {
     const day = "2026-12-01";
     const a = C.createDaily(day),
         b = C.createDaily(day);
@@ -456,9 +456,13 @@ test("le défi du jour : même plateau et mêmes chutes pour tout le monde, un s
     // On joue jusqu'au bout : pas d'objectif qui arrête la partie.
     const now = Date.parse("2026-12-01T10:00:00");
     const prog = B.create(now);
-    const g = C.startDaily(prog, now);
+    let g = C.startDaily(prog, now);
     assert.equal(g.daily, C.dayKey(now));
-    assert.throws(() => C.startDaily(prog, now), /api\.dailyPlayed/);
+    // Un nouvel essai repart du même défi.
+    const first = structuredClone(g);
+    assert.deepEqual(C.startDaily(prog, now), first);
+    assert.equal(C.dailyInfo(prog, now).tries, 2);
+    g = prog.cascade;
     g.score = 1e6;
     while (!g.over) {
         const m = C.findMove(g.board, g.cage);
@@ -472,5 +476,18 @@ test("le défi du jour : même plateau et mêmes chutes pour tout le monde, un s
     const info = C.dailyInfo(prog, now);
     assert.equal(info.done, true);
     assert.equal(info.score, g.score);
+    assert.equal(info.stars, 3);
+
+    // Un essai moins bon ensuite ne fait pas perdre le record du jour.
+    const worse = C.startDaily(prog, now);
+    while (!worse.over) {
+        const m = C.findMove(worse.board, worse.cage);
+        C.swap(worse, m[0], m[1], C.seeded("z"));
+    }
+    C.finish(prog, worse);
+    assert.ok(worse.score < g.score);
+    assert.equal(C.dailyInfo(prog, now).score, g.score);
+    assert.equal(C.dailyInfo(prog, now).stars, 3);
+    assert.equal(C.dailyInfo(prog, now).tries, 3);
     assert.equal(C.dailyInfo(prog, now + 86400000).played, false);
 });

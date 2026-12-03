@@ -141,7 +141,7 @@ export function play(
             return { result: { started: true }, entry: null };
         }
         case "daily-start": {
-            // Le défi du jour : un essai par jour, le même plateau pour tout le monde.
+            // Le défi du jour : autant d'essais qu'on veut, toujours le même défi (le plateau et les chutes viennent de la date).
             C.startDaily(state.prog, now);
             return { result: { started: true }, entry: null };
         }

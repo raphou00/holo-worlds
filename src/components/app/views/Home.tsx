@@ -95,7 +95,8 @@ function Lobby() {
 }
 
 /* Le défi du jour : pas encore joué, le bouton brille et le lance ; joué, il
-   montre le score du jour et ses médailles jusqu'à minuit. */
+   montre le meilleur score du jour et ses médailles, et relance un essai (les
+   essais sont libres, le défi reste le même jusqu'à minuit). */
 function DailyButton() {
     const t = useTranslations("app.daily");
     const { state, act } = useApp();
@@ -124,34 +125,40 @@ function DailyButton() {
         setBusy(false);
         if (r) router.push("/play");
     };
-    if (d.played && !running) {
-        return (
-            <div className="lobby-daily is-done" role="status">
-                <Trophy />
-                <span>
-                    <small>{t("title")}</small>
-                    {d.done ? `${n(d.score)} XP` : t("abandoned")}
-                </span>
-                <b aria-label={t("medals", { n: d.stars })}>
-                    {"★".repeat(d.stars)}
-                    <em>{"★".repeat(3 - d.stars)}</em>
-                </b>
-            </div>
-        );
-    }
+    const again = d.played && !running;
     return (
         <button
             type="button"
-            className="lobby-daily"
+            className={`lobby-daily ${again ? "is-done" : ""}`}
             onClick={() => void go()}
             disabled={busy}
         >
             <Trophy />
             <span>
-                <small>{t("title")}</small>
-                {running ? t("resume") : t("play")}
+                <small>
+                    {t("title")}
+                    {again && d.done ? (
+                        <b
+                            className="lobby-daily-medals"
+                            aria-label={t("medals", { n: d.stars })}
+                        >
+                            {" "}
+                            {"★".repeat(d.stars)}
+                            <em>{"★".repeat(3 - d.stars)}</em>
+                        </b>
+                    ) : null}
+                </small>
+                {running
+                    ? t("resume")
+                    : again && d.done
+                      ? t("best", { xp: n(d.score) })
+                      : t("play")}
             </span>
-            <b className="lobby-daily-new">{t("new")}</b>
+            {again ? (
+                <b className="lobby-daily-again">{t("again")}</b>
+            ) : running ? null : (
+                <b className="lobby-daily-new">{t("new")}</b>
+            )}
         </button>
     );
 }

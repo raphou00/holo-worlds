@@ -350,7 +350,9 @@
                     "2": "Silver medal!",
                     "3": "Gold medal!"
                 },
-                "tomorrow": "A new challenge is waiting tomorrow.",
+                "record": "Your best score today! The challenge stays the same until midnight: play it as often as you like.",
+                "best": "Your best today: {xp} XP. The challenge stays the same until midnight: play it as often as you like.",
+                "again": "Play the challenge again",
                 "share": "Holo Worlds · challenge of {day}: {xp} XP {stars}",
                 "shareBtn": "Share my score",
                 "copied": "Score copied, paste it to share!",
@@ -411,7 +413,8 @@
             "play": "Play the challenge",
             "resume": "Resume the challenge",
             "new": "New",
-            "abandoned": "Not finished",
+            "best": "Best: {xp} XP",
+            "again": "Again",
             "medals": "{n, plural, =0 {No medal} one {# medal} other {# medals}}"
         },
         "map": {

@@ -478,16 +478,18 @@ export default function Cascade({
     };
 
     /* `level` : rejouer un niveau déjà réussi, pour ses étoiles ; sinon le
-       niveau où on en est. */
-    const start = async (level?: number) => {
+       niveau où on en est. "daily" : un nouvel essai du défi du jour (le même
+       plateau, les mêmes chutes). */
+    const start = async (level?: number | "daily") => {
         sfx.tap();
         setInfo(null);
         setShown(null);
         setStarting(true);
-        const r = await act({
-            action: "cascade-start",
-            ...(level ? { level } : {}),
-        });
+        const r = await act(
+            level === "daily"
+                ? { action: "daily-start" }
+                : { action: "cascade-start", ...(level ? { level } : {}) }
+        );
         if (r) track("game_start");
         if (r) setIntroWanted(true);
         else setStarting(false);
@@ -1140,7 +1142,11 @@ export default function Cascade({
                                 key={`${game.daily ?? ""}-${game.level}-${game.turns}`}
                                 game={game}
                                 onNext={() => void start()}
-                                onReplay={() => void start(game.level)}
+                                onReplay={() =>
+                                    void start(
+                                        game.daily ? "daily" : game.level
+                                    )
+                                }
                                 onHome={onHome}
                             />
                         ) : (
@@ -1388,14 +1394,16 @@ function EndCard({
     game: Game;
     /** Le niveau suivant, ou le même s'il est raté. */
     onNext: () => void;
-    /** Rejouer ce niveau réussi, pour ses étoiles. */
+    /** Rejouer ce niveau réussi, pour ses étoiles, ou le défi du jour. */
     onReplay: () => void;
     onHome?: () => void;
 }) {
     const t = useTranslations("app.cascade");
-    const { reduced } = useApp();
+    const { reduced, state } = useApp();
     const { n } = useFormat();
     const counted = useCountUp(game.score, reduced);
+    // Le meilleur essai du défi aujourd'hui (celui-ci compris : le moteur l'a déjà compté).
+    const best = state.daily.day === game.daily ? state.daily.score : 0;
     const won = game.reason === "won" || game.reason === "daily";
     const daily = game.reason === "daily";
     const { toast } = useApp();
@@ -1497,7 +1505,9 @@ function EndCard({
             ) : null}
             <p className="cz-muted">
                 {daily
-                    ? t("daily.tomorrow")
+                    ? game.score >= best
+                        ? t("daily.record")
+                        : t("daily.best", { xp: n(best) })
                     : won
                       ? nextStar
                           ? t("endNextStar", {
@@ -1513,14 +1523,26 @@ function EndCard({
                           })}
             </p>
             <div className="cz-end-actions">
+                {/* Le défi du jour : un nouvel essai d'abord (les essais sont
+                    libres, le défi reste le même), le partage sur sa propre
+                    ligne, puis les niveaux et l'accueil côte à côte. */}
                 {daily ? (
-                    <button
-                        type="button"
-                        className="btn primary big"
-                        onClick={() => void share()}
-                    >
-                        {t("daily.shareBtn")}
-                    </button>
+                    <>
+                        <button
+                            type="button"
+                            className="btn primary big"
+                            onClick={onReplay}
+                        >
+                            {t("daily.again")}
+                        </button>
+                        <button
+                            type="button"
+                            className="btn big is-wide"
+                            onClick={() => void share()}
+                        >
+                            {t("daily.shareBtn")}
+                        </button>
+                    </>
                 ) : null}
                 <button
                     type="button"

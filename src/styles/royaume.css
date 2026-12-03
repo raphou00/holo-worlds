@@ -3225,7 +3225,8 @@ a.balance {
 }
 /* « Rejouer » prend toute la largeur ; Accueil et Mes boîtes se partagent
    la rangée du dessous. */
-.cz-end-actions .btn.primary {
+.cz-end-actions .btn.primary,
+.cz-end-actions .btn.is-wide {
     flex-basis: 100%;
 }
 /* Le meilleur score : une pastille dorée avec un trophée, l'objectif à
@@ -5058,7 +5059,7 @@ html:has(.app.view-play) body {
     text-shadow: 0 2px 0 #0d2463;
     cursor: pointer;
 }
-.lobby-daily:active:not(.is-done) {
+.lobby-daily:active {
     transform: translateY(3px);
 }
 .lobby-daily > span {
@@ -5082,18 +5083,29 @@ html:has(.app.view-play) body {
     text-shadow: none;
     animation: rk-breathe 1.4s ease-in-out infinite;
 }
+/* Déjà joué aujourd'hui : plus calme, le record et ses médailles, et un
+   bouton pour un nouvel essai (3 décembre 2026 : les essais sont libres). */
 .lobby-daily.is-done {
-    cursor: default;
     background: linear-gradient(#8fa7d6, #5b74ad);
 }
-.lobby-daily.is-done b {
+.lobby-daily-medals {
     color: #ffd23f;
-    font: 400 22px/1 var(--display);
+    font: 400 15px/1 var(--display);
     letter-spacing: 0.06em;
 }
-.lobby-daily.is-done b em {
+.lobby-daily-medals em {
     font-style: normal;
     color: rgb(255 255 255 / 0.35);
+}
+.lobby-daily-again {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #ffd23f;
+    box-shadow: 0 0 0 2px #fff;
+    color: #0d2463;
+    font: 400 14px/1 var(--display);
+    letter-spacing: 0.04em;
+    text-shadow: none;
 }
 @media (max-height: 720px) {
     .lobby.is-solo .lobby-title {

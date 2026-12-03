@@ -18,7 +18,6 @@
         "cascadeBlocked": "Caged fruits and crates don't move: merge right next to them to free them.",
         "cascadeNoGroup": "This swap doesn't join 4 fruits.",
         "cascadeRunning": "A game is already in progress.",
-        "dailyPlayed": "You already played today's challenge. Come back tomorrow!",
         "seasonNotReady": "This album milestone isn't reached yet.",
         "seasonNoDupes": "You need more duplicates for the joker.",
         "cascadeNoBulb": "No bulbs left: clear a level to earn one.",

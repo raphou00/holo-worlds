@@ -694,7 +694,8 @@ function meta(prog) {
     return prog.cz;
 }
 
-/** Le défi du jour de l'appareil, tel qu'il est : déjà joué aujourd'hui ou pas, son score. */
+/** Le défi du jour de l'appareil, tel qu'il est : déjà joué aujourd'hui ou pas, le meilleur score du jour et ses
+    médailles, le nombre d'essais. */
 function dailyInfo(prog, now) {
     const day = dayKey(now);
     const d = prog.daily && prog.daily.day === day ? prog.daily : null;
@@ -704,16 +705,24 @@ function dailyInfo(prog, now) {
         done: !!d?.done,
         score: d?.score ?? 0,
         stars: d?.stars ?? 0,
+        tries: d?.tries ?? (d ? 1 : 0),
     };
 }
 
-/** Commence le défi du jour : un seul essai par jour, compté dès le départ (quitter ne le rend pas). Une partie de
-    niveau en cours est abandonnée : on la rejoue sans rien perdre, il n'y a pas de vies. */
+/** Commence un essai du défi du jour. Les essais sont libres (3 décembre 2026) : le plateau et les fruits qui
+    tombent viennent de la date, chaque essai repart donc du même défi, et rejouer revient à chercher de meilleurs
+    échanges. Le jour garde le meilleur score et les meilleures médailles. Une partie de niveau en cours est
+    abandonnée : on la rejoue sans rien perdre, il n'y a pas de vies. */
 function startDaily(prog, now) {
     const day = dayKey(now);
-    if (prog.daily && prog.daily.day === day)
-        throw new B.BoxError("api.dailyPlayed", 409);
-    prog.daily = { day, score: 0, stars: 0, done: false };
+    const d = prog.daily && prog.daily.day === day ? prog.daily : null;
+    prog.daily = {
+        day,
+        score: d?.score ?? 0,
+        stars: d?.stars ?? 0,
+        done: !!d?.done,
+        tries: (d?.tries ?? (d ? 1 : 0)) + 1,
+    };
     prog.cascade = createDaily(day);
     return prog.cascade;
 }
@@ -750,12 +759,14 @@ function hint(prog, game) {
 function finish(prog, game) {
     const m = meta(prog);
     if (game.daily) {
-        // Le défi du jour : son score et ses médailles restent jusqu'au lendemain.
+        // Le défi du jour : le meilleur essai du jour (score et médailles) reste jusqu'au lendemain.
+        const d = prog.daily?.day === game.daily ? prog.daily : null;
         prog.daily = {
             day: game.daily,
-            score: game.score,
-            stars: game.stars,
+            score: Math.max(d?.done ? d.score : 0, game.score),
+            stars: Math.max(d?.done ? d.stars : 0, game.stars),
             done: true,
+            tries: d?.tries ?? 1,
         };
         return game;
     }

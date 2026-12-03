@@ -350,7 +350,9 @@
                     "2": "Médaille d'argent !",
                     "3": "Médaille d'or !"
                 },
-                "tomorrow": "Un nouveau défi t'attend demain.",
+                "record": "Ton record du jour ! Le défi reste le même jusqu'à minuit : rejoue autant que tu veux.",
+                "best": "Ton record du jour : {xp} XP. Le défi reste le même jusqu'à minuit : rejoue autant que tu veux.",
+                "again": "Rejouer le défi",
                 "share": "Holo Worlds · défi du {day} : {xp} XP {stars}",
                 "shareBtn": "Partager mon score",
                 "copied": "Score copié, colle-le pour le partager !",
@@ -411,7 +413,8 @@
             "play": "Jouer le défi",
             "resume": "Reprendre le défi",
             "new": "Nouveau",
-            "abandoned": "Pas terminé",
+            "best": "Record : {xp} XP",
+            "again": "Rejouer",
             "medals": "{n, plural, =0 {Aucune médaille} one {# médaille} other {# médailles}}"
         },
         "map": {
