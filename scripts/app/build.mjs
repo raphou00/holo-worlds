@@ -5,6 +5,10 @@
 //    sert ; l'app n'a pas de serveur, ils partent avec elle. Seuls les fichiers que le jeu charge (webp, mp3) sont
 //    pris, pas les sources ni les brouillons.
 // 3. `bunx cap sync` recopie out/ dans les projets android/ et ios/ s'ils existent.
+//
+// `--web` (`bun run web:build`, la commande de build de Vercel, vercel.json) s'arrête après l'étape 2 : le site est
+// le même export statique, servi tel quel. Un `next build` ordinaire ne marcherait pas en ligne : la route des
+// images ne répond qu'en développement, et le serveur de Vercel n'emporte pas le dossier art/.
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, readdirSync, rmSync, statSync } from "node:fs";
 import path from "node:path";
@@ -40,6 +44,8 @@ const size = (dir) =>
         return sum + (e.isDirectory() ? size(p) : statSync(p).size);
     }, 0);
 console.log(`\nout/ : ${(size(path.join(root, "out")) / 1e6).toFixed(1)} Mo`);
+
+if (process.argv.includes("--web")) process.exit(0);
 
 if (
     existsSync(path.join(root, "android")) ||

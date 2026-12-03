@@ -12,6 +12,7 @@
         "test:watch": "vitest",
         "items:doc": "tsx scripts/items/doc.ts",
         "app:build": "node scripts/app/build.mjs",
+        "web:build": "node scripts/app/build.mjs --web",
         "app:shots": "node scripts/app/screenshots.mjs",
         "app:android": "cap open android",
         "app:ios": "cap open ios"

@@ -17,11 +17,12 @@ bun run lint                          # eslint (flat config)
 bun run fmt:check                     # prettier (4 spaces, double quotes, trailing commas es5)
 bun run items:doc                     # regenerate docs/ITEMS.md (tests fail if it's stale)
 bun run app:build                     # mobile app: static export in out/, synced to android/ and ios/ (docs/APP.md)
+bun run web:build                     # site web (Vercel, vercel.json) : le même export statique dans out/, sans Capacitor
 bun run app:shots                     # store screenshots from out/ (CHROMIUM_PATH to use an installed Chromium)
 bun scripts/cascade/mesure.mjs        # three bots play the fruit game: XP, win rate per level
 ```
 
-No `.env`, no database, no Docker: `bun install` then `bun run dev`. There is no production build of a site; the only build is the mobile app.
+No `.env`, no database, no Docker: `bun install` then `bun run dev`. The only builds are the mobile app and the same static export for the web (`web:build`, deployed on Vercel as plain static files: a plain `next build` would serve no images, the art route only answers in development).
 
 ## Architecture
 
