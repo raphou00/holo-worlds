@@ -16,9 +16,10 @@ ramener une partie.
 
 Voir [HOLOWORLDS.md](HOLOWORLDS.md). Reste à faire :
 
-- Générer les **fonds des 20 mondes** (jeu et carte, 40 images) :
-  prompts dans `IMAGES-MONDES.md`, le code les charge déjà
-  (`art/worlds/play-<monde>.webp`, `map-<monde>.webp`).
+- Regarder sur téléphone les **fonds des 20 mondes** (faits le 4 décembre
+  2026) : le plateau couvre-t-il bien le centre, les boutons des niveaux
+  restent-ils lisibles sur les chemins, les cartes s'empilent-elles sans
+  coupure (certaines finissent en haut par du ciel).
 - Vérifier sur téléphone que les objets de chaque monde se distinguent bien
   (20 mondes choisis sur planche, jamais joués sur un vrai écran) et changer ceux qui se
   confondent (`WORLDS` dans `content/cascade.js`).

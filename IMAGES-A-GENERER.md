@@ -1,20 +1,18 @@
 # Images à générer pour Holo Worlds
 
-**Nouveau (1er décembre 2026) : les fonds des 20 mondes**, un fond de jeu et
-un fond de carte par monde, 40 images. Prompts et marche à suivre dans
-[`IMAGES-MONDES.md`](IMAGES-MONDES.md) (`content/worlds-art.json`, sortie
-`art/worlds/`). Le code les charge déjà dès qu'ils existent.
+**Fait le 4 décembre 2026** (workflow_qwen_fast.json, 3 variantes, la
+variante 1 gardée partout) : les 40 fonds des 20 mondes (`art/worlds/`,
+`content/worlds-art.json`), les 20 icônes des mondes en médaillon doré
+(`art/future/badge-<monde>.webp`, `content/world-icons-art.json`) et le logo
+« HOLO WORLDS » (`art/ui/logo.webp`). Six cartes ont été refaites avant le
+choix (jardin, peluches, véhicules, cuisine, sport, école) ; celle du goûter
+a un prompt changé pour montrer tous les goûters de la série au lieu d'une
+colline de crêpes. L'écran de lancement est refait avec le nouveau logo
+(`finish_holo.py lancement`).
 
-**Nouveau (4 décembre 2026) : les icônes des 20 mondes**, refaites dans un
-seul style (anneau doré, un emblème par monde, lisible en petit). Prompts
-dans `content/world-icons-art.json`, liste lisible à la fin de
-[`IMAGES-MONDES.md`](IMAGES-MONDES.md). Elles remplacent les badges actuels
-au même chemin (`art/future/badge-<monde>.webp`).
-
-**Nouveau aussi : le logo « HOLO WORLDS »** (le jeu change de nom). Même
-prompt qu'avant avec le nouveau mot, dans `content/ui-art.json` (entrée du
-logo) : il sort dans `art/ui/logo.webp`. Ensuite, `scripts/art/finish_holo.py`
-refait l'écran de lancement et l'image Google Play avec lui. L'icône (des
+**Reste** : l'image Google Play (`finish_holo.py play`) demande le rendu
+`art-review/final/feature.webp`, effacé depuis : refaire l'entrée `feature`
+de `content/holo-art.json`, puis lancer `play`. L'icône de l'app (des
 fruits) peut rester, ou montrer plusieurs mondes : à toi de voir.
 
 Le reste : tout ce qui était demandé ici a été généré le

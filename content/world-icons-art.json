@@ -30,7 +30,6 @@
             "kind": "icon-m",
             "name": "badge-fruits",
             "solid": true,
-            "redo": true,
             "scene": "On a warm ivory disc, the emblem is a shiny red apple with one green leaf, a half orange showing its juicy slices tucked behind it."
         },
         {
@@ -38,7 +37,6 @@
             "kind": "icon",
             "name": "badge-sweets",
             "solid": true,
-            "redo": true,
             "scene": "On a pastel pink disc, the emblem is a big swirl lollipop in pink, white and yellow on a white stick, with a small wrapped candy at its foot."
         },
         {
@@ -46,7 +44,6 @@
             "kind": "icon",
             "name": "badge-ocean",
             "solid": true,
-            "redo": true,
             "scene": "On a deep ocean blue disc, the emblem is a friendly light blue dolphin leaping over a small curling white-capped wave."
         },
         {
@@ -54,7 +51,6 @@
             "kind": "icon",
             "name": "badge-space",
             "solid": true,
-            "redo": true,
             "scene": "On a deep navy blue disc with a few tiny white star dots, the emblem is a red and white cartoon rocket flying upward, a small orange ringed planet behind it."
         },
         {
@@ -62,7 +58,6 @@
             "kind": "icon",
             "name": "badge-toys",
             "solid": true,
-            "redo": true,
             "scene": "On a cherry red disc, the emblem is a bright yellow rubber duck with an orange beak, a few colorful toy building bricks at its feet."
         },
         {
@@ -70,7 +65,6 @@
             "kind": "icon",
             "name": "badge-animals",
             "solid": true,
-            "redo": true,
             "scene": "On a soft lavender disc, the emblem is the head of a cute cartoon fox, orange and white, with big friendly eyes and pointed ears."
         },
         {
@@ -78,7 +72,6 @@
             "kind": "icon",
             "name": "badge-snacks",
             "solid": true,
-            "redo": true,
             "scene": "On a sunny yellow disc, the emblem is a red and white striped popcorn bucket overflowing with fluffy popcorn."
         },
         {
@@ -86,7 +79,6 @@
             "kind": "icon-m",
             "name": "badge-garden",
             "solid": true,
-            "redo": true,
             "scene": "On a soft sky blue disc, the emblem is a big sunflower with a brown center and two green leaves, a small red ladybug on one leaf."
         },
         {
@@ -94,7 +86,6 @@
             "kind": "icon-m",
             "name": "badge-beach",
             "solid": true,
-            "redo": true,
             "scene": "On a bright turquoise sea blue disc, the emblem is a golden sand castle with three round towers and a small red flag, a pink seashell at its foot."
         },
         {
@@ -102,7 +93,6 @@
             "kind": "icon",
             "name": "badge-winter",
             "solid": true,
-            "redo": true,
             "scene": "On an icy pale blue disc, the emblem is a round cartoon snowman with a red scarf, a red beanie and a carrot nose, a few snowflakes around it."
         },
         {
@@ -110,7 +100,6 @@
             "kind": "icon",
             "name": "badge-school",
             "solid": true,
-            "redo": true,
             "scene": "On a bright sky blue disc, the emblem is a big yellow pencil with a pink eraser, set diagonally over an open notebook."
         },
         {
@@ -118,7 +107,6 @@
             "kind": "icon",
             "name": "badge-music",
             "solid": true,
-            "redo": true,
             "scene": "On a rich purple disc, the emblem is a red toy drum with a white top and gold trim, two wooden drumsticks crossed above it."
         },
         {
@@ -126,7 +114,6 @@
             "kind": "icon-m",
             "name": "badge-sport",
             "solid": true,
-            "redo": true,
             "scene": "On a fresh grass green disc, the emblem is a classic black and white football, slightly tilted, with a small motion swoosh."
         },
         {
@@ -134,7 +121,6 @@
             "kind": "icon",
             "name": "badge-plush",
             "solid": true,
-            "redo": true,
             "scene": "On a soft peach pink disc, the emblem is the head of a cuddly brown teddy bear with round ears, a light muzzle and a small stitched heart patch."
         },
         {
@@ -142,7 +128,6 @@
             "kind": "icon-m",
             "name": "badge-dinos",
             "solid": true,
-            "redo": true,
             "scene": "On a warm sandy orange disc, the emblem is a cute green baby triceratops with three small horns, standing beside a cracked spotted dinosaur egg."
         },
         {
@@ -150,7 +135,6 @@
             "kind": "icon-m",
             "name": "badge-vehicles",
             "solid": true,
-            "redo": true,
             "scene": "On a pale mint disc, the emblem is a hot air balloon with bold red, yellow and blue stripes and a small wicker basket."
         },
         {
@@ -158,7 +142,6 @@
             "kind": "icon",
             "name": "badge-kitchen",
             "solid": true,
-            "redo": true,
             "scene": "On a warm tomato orange disc, the emblem is a tall white chef's hat over a wooden rolling pin."
         },
         {
@@ -166,7 +149,6 @@
             "kind": "icon-m",
             "name": "badge-crafts",
             "solid": true,
-            "redo": true,
             "scene": "On a sunny yellow disc, the emblem is an artist's wooden palette with bright paint blobs in red, blue, green and purple, and a paintbrush across it."
         },
         {
@@ -174,7 +156,6 @@
             "kind": "icon",
             "name": "badge-magic",
             "solid": true,
-            "redo": true,
             "scene": "On a deep violet disc, the emblem is a magic wand with a big bright yellow star tip and a few small white sparkles around it."
         },
         {
@@ -182,7 +163,6 @@
             "kind": "icon",
             "name": "badge-treasure",
             "solid": true,
-            "redo": true,
             "scene": "On a royal blue disc, the emblem is an open wooden treasure chest with gold bands, overflowing with gold coins and red, blue and purple gems."
         }
     ]
