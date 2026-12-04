@@ -5,6 +5,12 @@ un fond de carte par monde, 40 images. Prompts et marche à suivre dans
 [`IMAGES-MONDES.md`](IMAGES-MONDES.md) (`content/worlds-art.json`, sortie
 `art/worlds/`). Le code les charge déjà dès qu'ils existent.
 
+**Nouveau (4 décembre 2026) : les icônes des 20 mondes**, refaites dans un
+seul style (anneau doré, un emblème par monde, lisible en petit). Prompts
+dans `content/world-icons-art.json`, liste lisible à la fin de
+[`IMAGES-MONDES.md`](IMAGES-MONDES.md). Elles remplacent les badges actuels
+au même chemin (`art/future/badge-<monde>.webp`).
+
 **Nouveau aussi : le logo « HOLO WORLDS »** (le jeu change de nom). Même
 prompt qu'avant avec le nouveau mot, dans `content/ui-art.json` (entrée du
 logo) : il sort dans `art/ui/logo.webp`. Ensuite, `scripts/art/finish_holo.py`

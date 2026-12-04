@@ -301,3 +301,181 @@ A treasure cave seen from inside: glittering crystal clusters and gold coin pile
 ```text
 A bird's-eye cartoon treasure island map: a winding dotted trail snaking from bottom to top, a pirate ship at the shore, palm trees, a skull-shaped rock, a jungle, a waterfall, a crystal cave and a big X with a treasure chest at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
+
+## Les icônes des mondes
+
+Raphaël, le 4 décembre 2026 : refaire les icônes des mondes. C'est le médaillon d'un monde, dans le lobby (44 px, à côté du nom du monde) et en tête de chaque monde sur la carte (54 px). Les anciennes étaient les badges des séries de la collection (`content/future-art.json`) : des anneaux de pâte à modeler de toutes les couleurs, en trois quarts, avec des trous dans le détourage.
+
+Les nouvelles ont toutes le même médaillon, pour aller ensemble : **un anneau doré** (le look « Royaume doré » du jeu), un disque d'une couleur propre au monde, et **un seul emblème, gros et simple**, vu de face, qui reste lisible à 44 px. Même finition brillante que les fonds des mondes.
+
+- Le fichier est `content/world-icons-art.json`. L'image retenue remplace l'ancienne au même chemin, `art/future/badge-<monde>.webp` : rien à changer dans le code.
+
+    ```bash
+    python scripts/art/generate.py --content content/world-icons-art.json --workflow scripts/art/workflow_qwen_fast.json --variants 3
+    python scripts/art/generate.py --content content/world-icons-art.json --pick badge-fruits=2
+    ```
+
+- Le fond à détourer est vert, ou magenta quand le monde a du vert (Fruits, Jardin, Plage, Sport, Dinosaures, Véhicules, Arts plastiques).
+- Les entrées sont marquées « redo » : le script les refait même si l'ancien badge existe ; `--pick` retire la marque.
+
+Négatif commun : `text, letters, numbers, logo, brand, watermark, signature, banner, ribbon, wings, gems on the rim, multicolored rim, several rings, background scenery, shadow, glow, halo, cropped, blurry, deformed, scary, creepy, realistic, photorealistic, gradient background, vignette, spotlight, thin details, clutter, transparent glass`
+
+### 1. Fruits (`fruits`)
+
+`art/future/badge-fruits.webp`, fond magenta
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a warm ivory disc, the emblem is a shiny red apple with one green leaf, a half orange showing its juicy slices tucked behind it. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 2. Bonbons (`sweets`)
+
+`art/future/badge-sweets.webp`, fond vert
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a pastel pink disc, the emblem is a big swirl lollipop in pink, white and yellow on a white stick, with a small wrapped candy at its foot. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 3. Océan (`ocean`)
+
+`art/future/badge-ocean.webp`, fond vert
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a deep ocean blue disc, the emblem is a friendly light blue dolphin leaping over a small curling white-capped wave. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 4. Espace (`space`)
+
+`art/future/badge-space.webp`, fond vert
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a deep navy blue disc with a few tiny white star dots, the emblem is a red and white cartoon rocket flying upward, a small orange ringed planet behind it. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 5. Jouets (`toys`)
+
+`art/future/badge-toys.webp`, fond vert
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a cherry red disc, the emblem is a bright yellow rubber duck with an orange beak, a few colorful toy building bricks at its feet. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 6. Animaux (`animals`)
+
+`art/future/badge-animals.webp`, fond vert
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a soft lavender disc, the emblem is the head of a cute cartoon fox, orange and white, with big friendly eyes and pointed ears. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 7. Goûter (`snacks`)
+
+`art/future/badge-snacks.webp`, fond vert
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a sunny yellow disc, the emblem is a red and white striped popcorn bucket overflowing with fluffy popcorn. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 8. Jardin (`garden`)
+
+`art/future/badge-garden.webp`, fond magenta
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a soft sky blue disc, the emblem is a big sunflower with a brown center and two green leaves, a small red ladybug on one leaf. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 9. Plage (`beach`)
+
+`art/future/badge-beach.webp`, fond magenta
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a bright turquoise sea blue disc, the emblem is a golden sand castle with three round towers and a small red flag, a pink seashell at its foot. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 10. Hiver (`winter`)
+
+`art/future/badge-winter.webp`, fond vert
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On an icy pale blue disc, the emblem is a round cartoon snowman with a red scarf, a red beanie and a carrot nose, a few snowflakes around it. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 11. École (`school`)
+
+`art/future/badge-school.webp`, fond vert
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a bright sky blue disc, the emblem is a big yellow pencil with a pink eraser, set diagonally over an open notebook. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 12. Musique (`music`)
+
+`art/future/badge-music.webp`, fond vert
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a rich purple disc, the emblem is a red toy drum with a white top and gold trim, two wooden drumsticks crossed above it. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 13. Sport (`sport`)
+
+`art/future/badge-sport.webp`, fond magenta
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a fresh grass green disc, the emblem is a classic black and white football, slightly tilted, with a small motion swoosh. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 14. Peluches (`plush`)
+
+`art/future/badge-plush.webp`, fond vert
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a soft peach pink disc, the emblem is the head of a cuddly brown teddy bear with round ears, a light muzzle and a small stitched heart patch. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 15. Dinosaures (`dinos`)
+
+`art/future/badge-dinos.webp`, fond magenta
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a warm sandy orange disc, the emblem is a cute green baby triceratops with three small horns, standing beside a cracked spotted dinosaur egg. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 16. Véhicules (`vehicles`)
+
+`art/future/badge-vehicles.webp`, fond magenta
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a pale mint disc, the emblem is a hot air balloon with bold red, yellow and blue stripes and a small wicker basket. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 17. Cuisine (`kitchen`)
+
+`art/future/badge-kitchen.webp`, fond vert
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a warm tomato orange disc, the emblem is a tall white chef's hat over a wooden rolling pin. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 18. Arts plastiques (`crafts`)
+
+`art/future/badge-crafts.webp`, fond magenta
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a sunny yellow disc, the emblem is an artist's wooden palette with bright paint blobs in red, blue, green and purple, and a paintbrush across it. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 19. Contes et magie (`magic`)
+
+`art/future/badge-magic.webp`, fond vert
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a deep violet disc, the emblem is a magic wand with a big bright yellow star tip and a few small white sparkles around it. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```
+
+### 20. Trésors (`treasure`)
+
+`art/future/badge-treasure.webp`, fond vert
+
+```text
+A round medallion icon for one world of a cheerful mobile puzzle game: On a royal blue disc, the emblem is an open wooden treasure chest with gold bands, overflowing with gold coins and red, blue and purple gems. The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.
+```

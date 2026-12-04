@@ -1,0 +1,189 @@
+{
+    "_comment": "Les icônes des 20 mondes (4 décembre 2026, demandées par Raphaël) : le médaillon d'un monde, montré dans le lobby (Home.tsx, 44 px) et en tête de chaque monde sur la carte (Map.tsx, 54 px). Elles remplacent les badges de série de content/future-art.json (badge-<série>, anneaux de pâte à modeler multicolores, des trous dans le détourage) : même chemin art/future/badge-<monde>.webp, donc rien à changer dans le code. Un seul style pour les 20 : un anneau doré (le look « Royaume doré »), un disque d'une couleur propre au monde, un emblème gros et simple pour rester lisible à 44 px. Vert ou magenta selon le monde, pour que la couleur du fond à détourer n'apparaisse pas sur le médaillon ; « solid » : un médaillon n'a pas de trou. Les entrées portent « redo » : le script les refait même si l'ancien badge existe, et --pick retire la marque. python scripts/art/generate.py --content content/world-icons-art.json --workflow scripts/art/workflow_qwen_fast.json --variants 3, puis --pick badge-<monde>=N. Prompts lisibles : IMAGES-MONDES.md.",
+    "template": "A round medallion icon for one world of a cheerful mobile puzzle game: {scene} The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.",
+    "templates": {
+        "icon": "A round medallion icon for one world of a cheerful mobile puzzle game: {scene} The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright chroma green (#00FF00) background, no gradient, no vignette, no spotlight, no shadow, no glow, no green on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark.",
+        "icon-m": "A round medallion icon for one world of a cheerful mobile puzzle game: {scene} The medallion: a thick polished gold rim with a soft rounded bevel and one small shine, the same simple smooth gold ring all around, no gems, no ribbons, no wings, no banner; inside it a smooth glossy disc in that one color, slightly lighter in the middle; the emblem big and bold, sitting in the middle of the disc and filling about 70% of it, its top slightly overlapping the inner edge of the rim. Premium polished casual mobile game art, the finish of a top-grossing match-3 game, stylized 3D cartoon, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm light from the top left, perfectly crisp clean edges, simple bold shapes that stay readable at a very small size, no thin details, no clutter. Front view, perfectly round, centered, the whole medallion inside the frame filling about 85% of it, opaque (nothing see-through), on a perfectly flat uniform bright magenta (#FF00FF) background, no gradient, no vignette, no spotlight, no shadow, no glow, no magenta on the medallion. Generic design, not any real product, character or brand. No text, no letters, no numbers, no logos, no watermark."
+    },
+    "negative": "text, letters, numbers, logo, brand, watermark, signature, banner, ribbon, wings, gems on the rim, multicolored rim, several rings, background scenery, shadow, glow, halo, cropped, blurry, deformed, scary, creepy, realistic, photorealistic, gradient background, vignette, spotlight, thin details, clutter, transparent glass",
+    "kinds": {
+        "icon": {
+            "size": [1024, 1024],
+            "out": [512, 512],
+            "dir": "art/future",
+            "max": 60000,
+            "alpha": true,
+            "key": [0, 255, 0]
+        },
+        "icon-m": {
+            "size": [1024, 1024],
+            "out": [512, 512],
+            "dir": "art/future",
+            "max": 60000,
+            "alpha": true,
+            "key": [255, 0, 255]
+        }
+    },
+    "items": [
+        {
+            "id": "badge-fruits",
+            "kind": "icon-m",
+            "name": "badge-fruits",
+            "solid": true,
+            "redo": true,
+            "scene": "On a warm ivory disc, the emblem is a shiny red apple with one green leaf, a half orange showing its juicy slices tucked behind it."
+        },
+        {
+            "id": "badge-sweets",
+            "kind": "icon",
+            "name": "badge-sweets",
+            "solid": true,
+            "redo": true,
+            "scene": "On a pastel pink disc, the emblem is a big swirl lollipop in pink, white and yellow on a white stick, with a small wrapped candy at its foot."
+        },
+        {
+            "id": "badge-ocean",
+            "kind": "icon",
+            "name": "badge-ocean",
+            "solid": true,
+            "redo": true,
+            "scene": "On a deep ocean blue disc, the emblem is a friendly light blue dolphin leaping over a small curling white-capped wave."
+        },
+        {
+            "id": "badge-space",
+            "kind": "icon",
+            "name": "badge-space",
+            "solid": true,
+            "redo": true,
+            "scene": "On a deep navy blue disc with a few tiny white star dots, the emblem is a red and white cartoon rocket flying upward, a small orange ringed planet behind it."
+        },
+        {
+            "id": "badge-toys",
+            "kind": "icon",
+            "name": "badge-toys",
+            "solid": true,
+            "redo": true,
+            "scene": "On a cherry red disc, the emblem is a bright yellow rubber duck with an orange beak, a few colorful toy building bricks at its feet."
+        },
+        {
+            "id": "badge-animals",
+            "kind": "icon",
+            "name": "badge-animals",
+            "solid": true,
+            "redo": true,
+            "scene": "On a soft lavender disc, the emblem is the head of a cute cartoon fox, orange and white, with big friendly eyes and pointed ears."
+        },
+        {
+            "id": "badge-snacks",
+            "kind": "icon",
+            "name": "badge-snacks",
+            "solid": true,
+            "redo": true,
+            "scene": "On a sunny yellow disc, the emblem is a red and white striped popcorn bucket overflowing with fluffy popcorn."
+        },
+        {
+            "id": "badge-garden",
+            "kind": "icon-m",
+            "name": "badge-garden",
+            "solid": true,
+            "redo": true,
+            "scene": "On a soft sky blue disc, the emblem is a big sunflower with a brown center and two green leaves, a small red ladybug on one leaf."
+        },
+        {
+            "id": "badge-beach",
+            "kind": "icon-m",
+            "name": "badge-beach",
+            "solid": true,
+            "redo": true,
+            "scene": "On a bright turquoise sea blue disc, the emblem is a golden sand castle with three round towers and a small red flag, a pink seashell at its foot."
+        },
+        {
+            "id": "badge-winter",
+            "kind": "icon",
+            "name": "badge-winter",
+            "solid": true,
+            "redo": true,
+            "scene": "On an icy pale blue disc, the emblem is a round cartoon snowman with a red scarf, a red beanie and a carrot nose, a few snowflakes around it."
+        },
+        {
+            "id": "badge-school",
+            "kind": "icon",
+            "name": "badge-school",
+            "solid": true,
+            "redo": true,
+            "scene": "On a bright sky blue disc, the emblem is a big yellow pencil with a pink eraser, set diagonally over an open notebook."
+        },
+        {
+            "id": "badge-music",
+            "kind": "icon",
+            "name": "badge-music",
+            "solid": true,
+            "redo": true,
+            "scene": "On a rich purple disc, the emblem is a red toy drum with a white top and gold trim, two wooden drumsticks crossed above it."
+        },
+        {
+            "id": "badge-sport",
+            "kind": "icon-m",
+            "name": "badge-sport",
+            "solid": true,
+            "redo": true,
+            "scene": "On a fresh grass green disc, the emblem is a classic black and white football, slightly tilted, with a small motion swoosh."
+        },
+        {
+            "id": "badge-plush",
+            "kind": "icon",
+            "name": "badge-plush",
+            "solid": true,
+            "redo": true,
+            "scene": "On a soft peach pink disc, the emblem is the head of a cuddly brown teddy bear with round ears, a light muzzle and a small stitched heart patch."
+        },
+        {
+            "id": "badge-dinos",
+            "kind": "icon-m",
+            "name": "badge-dinos",
+            "solid": true,
+            "redo": true,
+            "scene": "On a warm sandy orange disc, the emblem is a cute green baby triceratops with three small horns, standing beside a cracked spotted dinosaur egg."
+        },
+        {
+            "id": "badge-vehicles",
+            "kind": "icon-m",
+            "name": "badge-vehicles",
+            "solid": true,
+            "redo": true,
+            "scene": "On a pale mint disc, the emblem is a hot air balloon with bold red, yellow and blue stripes and a small wicker basket."
+        },
+        {
+            "id": "badge-kitchen",
+            "kind": "icon",
+            "name": "badge-kitchen",
+            "solid": true,
+            "redo": true,
+            "scene": "On a warm tomato orange disc, the emblem is a tall white chef's hat over a wooden rolling pin."
+        },
+        {
+            "id": "badge-crafts",
+            "kind": "icon-m",
+            "name": "badge-crafts",
+            "solid": true,
+            "redo": true,
+            "scene": "On a sunny yellow disc, the emblem is an artist's wooden palette with bright paint blobs in red, blue, green and purple, and a paintbrush across it."
+        },
+        {
+            "id": "badge-magic",
+            "kind": "icon",
+            "name": "badge-magic",
+            "solid": true,
+            "redo": true,
+            "scene": "On a deep violet disc, the emblem is a magic wand with a big bright yellow star tip and a few small white sparkles around it."
+        },
+        {
+            "id": "badge-treasure",
+            "kind": "icon",
+            "name": "badge-treasure",
+            "solid": true,
+            "redo": true,
+            "scene": "On a royal blue disc, the emblem is an open wooden treasure chest with gold bands, overflowing with gold coins and red, blue and purple gems."
+        }
+    ]
+}
