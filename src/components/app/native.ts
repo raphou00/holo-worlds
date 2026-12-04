@@ -77,3 +77,26 @@ export async function scheduleReminders(texts: ReminderTexts) {
     await clearReminders();
     if (list.length) await LocalNotifications.schedule({ notifications: list });
 }
+
+/* Le partage du score sur Android (4 décembre 2026). La WebView d'Android
+   n'a pas le partage du navigateur (navigator.share) : le message (le score
+   et l'adresse du jeu) passe par celui de Capacitor. Du texte seulement :
+   WhatsApp laissait tomber le texte, donc le lien, quand une image partait
+   avec ; l'aperçu sous le lien vient des balises Open Graph du site.
+   iOS garde navigator.share, que sa WebView connaît. */
+
+/** Partage le message par le partage d'Android. Renvoie false hors Android
+    (le navigateur s'en charge) ; lève une erreur si le partage échoue, pour
+    que l'écran copie le message à la place. */
+export async function shareNative(text: string): Promise<boolean> {
+    if (Capacitor.getPlatform() !== "android") return false;
+    const { Share } = await import("@capacitor/share");
+    try {
+        await Share.share({ text });
+    } catch (e) {
+        // Le joueur a fermé le partage sans choisir : rien de plus à faire.
+        if (/cancel/i.test(String((e as Error)?.message ?? e))) return true;
+        throw e;
+    }
+    return true;
+}

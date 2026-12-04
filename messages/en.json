@@ -9,6 +9,9 @@
             "saveLabel": "Save my game: create an account",
             "saveTip": "Save my game",
             "save": "Save"
+        },
+        "meta": {
+            "description": "A free puzzle game: merge fruits, sweets and treasures across 20 worlds. No account, nothing to buy."
         }
     },
     "app": {
@@ -261,16 +264,16 @@
             "label": "Game board",
             "level": "Level {n}",
             "first": "{goal} You have {moves} moves.",
-            "hint": "Hint: swap the two bouncing fruits.",
+            "hint": "Hint: swap the two bouncing pieces.",
             "hintBtn": "{n, plural, =0 {No bulbs left: clear a level to earn one} one {A hint (# bulb)} other {A hint (# bulbs)}}",
-            "nope": "This swap doesn't join 4 fruits. It costs nothing, try elsewhere.",
+            "nope": "This swap doesn't join 4 matching pieces. It costs nothing, try elsewhere.",
             "cage": "Caged",
             "crate": "Wooden crate",
-            "blocked": "Caged fruits and crates don't move: merge right next to them to free them.",
+            "blocked": "Caged pieces and crates don't move: merge right next to them to free them.",
             "chain": "Chain reaction ×{n}",
             "extra": "+1 move!",
-            "nothingLit": "No lit tile: the golden apple had nothing to pay.",
-            "shuffled": "No swap left: the fruits are shuffled.",
+            "nothingLit": "No lit tile: the bonus had nothing to pay.",
+            "shuffled": "No swap left: the pieces are shuffled.",
             "endGreat": "Level cleared!",
             "endAlmost": "So close!",
             "endWonKicker": "Level {n}",
@@ -353,7 +356,7 @@
                 "record": "Your best score today! The challenge stays the same until midnight: play it as often as you like.",
                 "best": "Your best today: {xp} XP. The challenge stays the same until midnight: play it as often as you like.",
                 "again": "Play the challenge again",
-                "share": "Holo Worlds · challenge of {day}: {xp} XP {stars}",
+                "share": "Holo Worlds · daily challenge {day}: {xp} XP {stars}",
                 "shareBtn": "Share my score",
                 "copied": "Score copied, paste it to share!",
                 "toLevels": "Levels"
@@ -365,7 +368,8 @@
                 "basket": "{item} blasts everything around!",
                 "dragon": "{item} takes a whole kind!",
                 "gold": "{item} starts the bonus!"
-            }
+            },
+            "shareInvite": "Come play, it's free!"
         },
         "lobby": {
             "label": "Game lobby",

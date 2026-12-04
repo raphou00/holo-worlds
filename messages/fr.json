@@ -9,6 +9,9 @@
             "saveLabel": "Sauvegarder ma partie : créer un compte",
             "saveTip": "Sauvegarder ma partie",
             "save": "Sauvegarder"
+        },
+        "meta": {
+            "description": "Un jeu de casse-tête gratuit : fusionne fruits, bonbons et trésors à travers 20 mondes. Sans compte, rien à acheter."
         }
     },
     "app": {
@@ -261,16 +264,16 @@
             "label": "Plateau de jeu",
             "level": "Niveau {n}",
             "first": "{goal} Tu as {moves} coups.",
-            "hint": "Indice : échange les deux fruits qui rebondissent.",
+            "hint": "Indice : échange les deux objets qui rebondissent.",
             "hintBtn": "{n, plural, =0 {Plus d'ampoule : réussis un niveau pour en gagner une} one {Un indice (# ampoule)} other {Un indice (# ampoules)}}",
-            "nope": "Cet échange ne réunit pas 4 fruits. Il ne coûte rien, essaie ailleurs.",
+            "nope": "Cet échange ne réunit pas 4 objets pareils. Il ne coûte rien, essaie ailleurs.",
             "cage": "En cage",
             "crate": "Caisse en bois",
-            "blocked": "Les fruits en cage et les caisses ne bougent pas : fusionne juste à côté pour les libérer.",
+            "blocked": "Les objets en cage et les caisses ne bougent pas : fusionne juste à côté pour les libérer.",
             "chain": "Réaction en chaîne ×{n}",
             "extra": "+1 coup !",
-            "nothingLit": "Aucune case allumée : la pomme dorée n'a rien eu à payer.",
-            "shuffled": "Plus aucun échange : les fruits sont mélangés.",
+            "nothingLit": "Aucune case allumée : le bonus n'avait rien à payer.",
+            "shuffled": "Plus aucun échange : les objets sont mélangés.",
             "endGreat": "Niveau réussi !",
             "endAlmost": "Presque !",
             "endWonKicker": "Niveau {n}",
@@ -362,10 +365,11 @@
             "shareBtn": "Partager",
             "madeItem": "Bonus : {item} !",
             "firedItem": {
-                "basket": "{item} explose tout autour !",
-                "dragon": "{item} rafle toute une sorte !",
-                "gold": "{item} lance le bonus !"
-            }
+                "basket": "{item} : tout explose autour !",
+                "dragon": "{item} : toute une sorte disparaît !",
+                "gold": "{item} : le bonus commence !"
+            },
+            "shareInvite": "Viens jouer, c'est gratuit !"
         },
         "lobby": {
             "label": "Accueil du jeu",

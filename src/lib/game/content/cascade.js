@@ -32,7 +32,9 @@ export const SYMBOLS = [
 ];
 
 /* Les mondes (1er décembre 2026) : tous les `size` niveaux, le plateau change d'objets. Il y a un monde par série de
-   la collection (art/kids, `id` = la série, pour son nom : content.series.<id>), les 20.
+   la collection (art/kids, `id` = la série, pour son nom : content.series.<id>), les 20. Dix niveaux par monde depuis
+   le 4 décembre 2026 (vingt avant) : le fond de carte dessiné d'un monde (art/worlds/map-<monde>.webp) a la place
+   pour dix boutons sur son chemin ; avec vingt, la carte devait l'afficher deux fois de suite.
    - `symbols` : six objets de la série, choisis comme les fruits pour ne pas se confondre sur une petite case (couleur
      ET silhouette), parmi les moins rares.
    - `specials` : les trois objets les plus rares de la série deviennent les trois bonus du monde, dans l'ordre de
@@ -45,7 +47,7 @@ export const SYMBOLS = [
    TYPES - 1) et le rôle du bonus : changer de monde ne change pas la difficulté. */
 const sym = (image, tint) => ({ image, tint });
 export const WORLDS = {
-    size: 20,
+    size: 10,
     list: [
         {
             id: "fruits",

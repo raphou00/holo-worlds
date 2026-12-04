@@ -417,14 +417,14 @@ test("le même coup avec la même graine donne exactement le même résultat", (
     assert.deepEqual(g1, g2);
 });
 
-test("les mondes : vingt niveaux chacun, six objets, puis on repart du premier", () => {
+test("les mondes : dix niveaux chacun, six objets, puis on repart du premier", () => {
     const { WORLDS } = C;
     assert.equal(C.level(1).world, 0);
-    assert.equal(C.level(20).world, 0);
-    assert.equal(C.level(21).world, 1);
-    const w = C.worldOf(21);
-    assert.equal(w.first, 21);
-    assert.equal(w.last, 40);
+    assert.equal(C.level(10).world, 0);
+    assert.equal(C.level(11).world, 1);
+    const w = C.worldOf(11);
+    assert.equal(w.first, 11);
+    assert.equal(w.last, 20);
     for (const x of WORLDS.list) {
         assert.equal(x.symbols.length, C.TYPES, x.id);
         assert.equal(new Set(x.symbols.map((s) => s.image)).size, C.TYPES);
@@ -438,7 +438,7 @@ test("les mondes : vingt niveaux chacun, six objets, puis on repart du premier",
     assert.equal(new Set(WORLDS.list.map((x) => x.id)).size, 20);
     const after = WORLDS.list.length * WORLDS.size + 1;
     assert.equal(C.worldOf(after).id, WORLDS.list[0].id);
-    assert.equal(C.create(C.seeded("w"), 25).world, 1);
+    assert.equal(C.create(C.seeded("w"), 15).world, 1);
 });
 
 test("le défi du jour : même plateau et mêmes chutes pour tout le monde, essais libres", () => {

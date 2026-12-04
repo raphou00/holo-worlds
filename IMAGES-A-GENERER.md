@@ -2,13 +2,18 @@
 
 **Fait le 4 décembre 2026** (workflow_qwen_fast.json, 3 variantes, la
 variante 1 gardée partout) : les 40 fonds des 20 mondes (`art/worlds/`,
-`content/worlds-art.json`), les 20 icônes des mondes en médaillon doré
-(`art/future/badge-<monde>.webp`, `content/world-icons-art.json`) et le logo
-« HOLO WORLDS » (`art/ui/logo.webp`). Six cartes ont été refaites avant le
-choix (jardin, peluches, véhicules, cuisine, sport, école) ; celle du goûter
-a un prompt changé pour montrer tous les goûters de la série au lieu d'une
-colline de crêpes. L'écran de lancement est refait avec le nouveau logo
-(`finish_holo.py lancement`).
+`content/worlds-art.json`) et les 20 icônes des mondes en médaillon doré
+(`art/future/badge-<monde>.webp`, `content/world-icons-art.json`). Six cartes
+ont été refaites avant le choix (jardin, peluches, véhicules, cuisine, sport,
+école) ; celle du goûter a un prompt changé pour montrer tous les goûters de
+la série au lieu d'une colline de crêpes.
+
+**Le logo « HOLO WORLDS » est fait** (4 décembre 2026, `art/ui/logo.webp`) :
+un premier logo tout doré est sorti de ComfyUI, puis remplacé par celui
+généré avec Gemini (`gemini-3-pro-image`), l'ancien logo Holo Fruits et
+l'icône en modèles, « HOLO » holographique, « WORLDS » doré, une planète à
+la place du O ; détouré, trous des lettres compris. L'écran de lancement
+natif est refait avec lui (`scripts/art/finish_holo.py lancement`).
 
 **Reste** : l'image Google Play (`finish_holo.py play`) demande le rendu
 `art-review/final/feature.webp`, effacé depuis : refaire l'entrée `feature`

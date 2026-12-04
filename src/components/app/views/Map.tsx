@@ -7,6 +7,7 @@ import C from "@/lib/game/cascade.js";
 import { useApp } from "../context";
 import { sfx, vibrate } from "../sound";
 import { art } from "@/lib/art";
+import { pathOf } from "../worldPaths";
 
 /* La carte des niveaux (/map), par monde : un chemin de niveaux qui serpente,
  * les étoiles gagnées sous chacun, le niveau où on en est qui bat. Toucher un
@@ -14,7 +15,9 @@ import { art } from "@/lib/art";
  * lance. Le monde suivant se montre déjà, fermé : on voit ce qui attend.
  *
  * Un monde = WORLDS.size niveaux (content/cascade.js) ; ses objets
- * remplacent les fruits sur le plateau. */
+ * remplacent les fruits sur le plateau. Sous le titre du monde, son fond de
+ * carte dessiné, entier et une seule fois, avec un bouton par niveau posé sur
+ * le chemin de l'image (worldPaths.ts). */
 
 export default function MapView() {
     const t = useTranslations("app.map");
@@ -60,18 +63,12 @@ export default function MapView() {
                     (_, k) => w.first + k
                 );
                 const got = levels.reduce((s, n) => s + (stars[n] ?? 0), 0);
+                const points = pathOf(w.id);
                 return (
                     <section
                         key={w.index}
                         className={`map-world ${open ? "" : "is-locked"}`}
                         aria-label={tc(`series.${w.id}`)}
-                        /* Le fond dessiné du monde (uiArtSlots.ts), s'il
-                           existe : sinon « none » et le fond crème reste. */
-                        style={
-                            {
-                                "--map-bg": `var(--art-map-${w.id}, none)`,
-                            } as CSSProperties
-                        }
                     >
                         <header className="map-world-head">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -104,7 +101,17 @@ export default function MapView() {
                             ))}
                         </div>
                         {w.index > current + 1 ? null : (
-                            <ol className="map-path">
+                            <ol
+                                className="map-path"
+                                /* Le fond dessiné du monde (uiArtSlots.ts),
+                                   s'il existe : sinon « none » et le fond
+                                   crème reste. */
+                                style={
+                                    {
+                                        "--map-bg": `var(--art-map-${w.id}, none)`,
+                                    } as CSSProperties
+                                }
+                            >
                                 {levels.map((n, k) => {
                                     const done = n < reached;
                                     const now = n === reached;
@@ -113,11 +120,10 @@ export default function MapView() {
                                     return (
                                         <li
                                             key={n}
-                                            style={
-                                                {
-                                                    "--x": `${Math.round(Math.sin(k * 0.9) * 32)}%`,
-                                                } as CSSProperties
-                                            }
+                                            style={{
+                                                left: `${points[k][0]}%`,
+                                                top: `${points[k][1]}%`,
+                                            }}
                                         >
                                             <button
                                                 type="button"
