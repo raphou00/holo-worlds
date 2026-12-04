@@ -116,6 +116,42 @@ test("chaque clé citée dans le code existe", () => {
     assert.deepEqual(missing, []);
 });
 
+/* Les noms que l'écran fabrique à partir des mondes (content/cascade.js) :
+   la série (carte, accueil), les six objets du plateau (objectif « récolte »)
+   et, hors fruits, les trois objets bonus (« Un {item} ! »). Les bonus des
+   fruits sont des dessins sans nom dans content.items : leurs phrases sont à
+   part (app.cascade.made, fired, special). Le 4 décembre 2026, l'écran
+   cherchait quand même « content.items.special-basket » : MISSING_MESSAGE. */
+test("chaque monde a ses noms dans chaque langue", async () => {
+    const { WORLDS } = await import("../src/lib/game/content/cascade.js");
+    const item = (image) => image.replace(/^.*\//, "").replace(/\.webp$/, "");
+    for (const [lang, game] of [
+        ["fr", gameFr],
+        ["en", gameEn],
+        ["de", gameDe],
+    ]) {
+        const keys = new Set(leaves(game).map(([k]) => k));
+        const missing = [];
+        for (const w of WORLDS.list) {
+            const wanted = [
+                `content.series.${w.id}`,
+                ...w.symbols.map((s) => `content.items.${s.image}`),
+                ...(w.id === "fruits"
+                    ? []
+                    : Object.values(w.specials).map(
+                          (s) => `content.items.${item(s)}`
+                      )),
+            ];
+            missing.push(...wanted.filter((k) => !keys.has(k)));
+        }
+        assert.deepEqual(missing, [], lang);
+    }
+    const app = new Set(leaves(fr).map(([k]) => k));
+    for (const k of ["basket", "dragon", "gold"])
+        for (const g of ["special", "made", "fired", "firedItem"])
+            assert.ok(app.has(`app.cascade.${g}.${k}`), `${g}.${k}`);
+});
+
 /* Le français s'écrit dans messages/, pas dans le code. Le test cherche les
    lettres accentuées hors commentaires : un texte français sans accent passe
    entre les mailles, mais il est rare qu'une phrase entière n'en ait aucun. */

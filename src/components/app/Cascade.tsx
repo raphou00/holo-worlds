@@ -18,6 +18,8 @@ import { Icon } from "./icons";
 import { sfx, vibrate } from "./sound";
 import { track } from "./track";
 import { Modal } from "./ui";
+import { SITE_URL } from "@/lib/site";
+import { shareNative } from "./native";
 
 /* Cascade, le jeu du plateau (règles : src/lib/game/cascade.js).
  *
@@ -641,8 +643,10 @@ export default function Cascade({
                         const key = SPECIAL_KEY[special.kind];
                         /* Les fruits ont leurs phrases (le panier, le fruit
                            du dragon, la pomme dorée) ; les autres mondes
-                           nomment l'objet qui joue ce rôle. */
-                        const item = tc(`items.${itemOf(world.specials[key])}`);
+                           nomment l'objet qui joue ce rôle. Le nom n'est
+                           cherché que pour eux : les bonus des fruits sont
+                           des dessins (cascade/special-*.webp), sans nom
+                           dans content.items. */
                         flashes.current += 1;
                         setFlash({
                             text:
@@ -656,7 +660,11 @@ export default function Cascade({
                                           s.fired.length
                                               ? `firedItem.${key}`
                                               : "madeItem",
-                                          { item }
+                                          {
+                                              item: tc(
+                                                  `items.${itemOf(world.specials[key])}`
+                                              ),
+                                          }
                                       ),
                             key: flashes.current,
                         });
@@ -1400,7 +1408,7 @@ function EndCard({
 }) {
     const t = useTranslations("app.cascade");
     const { reduced, state } = useApp();
-    const { n } = useFormat();
+    const { n, date } = useFormat();
     const counted = useCountUp(game.score, reduced);
     // Le meilleur essai du défi aujourd'hui (celui-ci compris : le moteur l'a déjà compté).
     const best = state.daily.day === game.daily ? state.daily.score : 0;
@@ -1408,23 +1416,38 @@ function EndCard({
     const daily = game.reason === "daily";
     const { toast } = useApp();
     const done = game.goal.kind === "xp" ? game.score : game.done;
-    /* Un niveau réussi et le défi du jour se partagent : un texte court, avec
-       les étoiles (ou les médailles), par le partage du téléphone
-       (navigator.share). Là où il n'existe pas, ou s'il est refusé (une page
-       dans un cadre, un ordinateur), le texte est copié. */
+    /* Un niveau réussi et le défi du jour se partagent par un message
+       texte : le score, les étoiles (ou les médailles), l'invitation et
+       l'adresse du jeu. Pas d'image jointe (4 décembre 2026) : WhatsApp
+       laissait tomber le texte, donc le lien, dès qu'une image partait avec.
+       L'aperçu sous le lien vient du site lui-même (balises Open Graph de
+       layout.tsx, bannière public/og.jpg), comme pour les jeux mobiles.
+       Le partage du navigateur (navigator.share) d'abord, appelé tout de
+       suite, car il n'est permis que juste après le toucher ; la WebView
+       d'Android ne l'a pas : là, celui de Capacitor (shareNative, native.ts) ;
+       sinon (un ordinateur sans partage), le message est copié. */
+    const stars = "★".repeat(game.stars) + "☆".repeat(3 - game.stars);
+    // Le jour du défi (« 2026-12-04 ») lu à midi, heure de l'appareil : lu
+    // seul, il tombe à minuit UTC, donc la veille sur le continent américain.
+    const day = game.daily ? date(`${game.daily}T12:00:00`, false) : "";
+    const shareText = `${
+        daily
+            ? t("daily.share", { xp: n(game.score), stars, day })
+            : t("shareLevel", { n: game.level, xp: n(game.score), stars })
+    }\n${t("shareInvite")} ${SITE_URL}`;
+    const copyText = async () => {
+        try {
+            await navigator.clipboard.writeText(shareText);
+            toast(t("daily.copied"), "good");
+        } catch {
+            toast(shareText, "info");
+        }
+    };
     const share = async () => {
         sfx.tap();
-        const stars = "★".repeat(game.stars) + "☆".repeat(3 - game.stars);
-        const text = daily
-            ? t("daily.share", {
-                  xp: n(game.score),
-                  stars,
-                  day: game.daily ?? "",
-              })
-            : t("shareLevel", { n: game.level, xp: n(game.score), stars });
         if (navigator.share) {
             try {
-                await navigator.share({ text });
+                await navigator.share({ text: shareText });
                 return;
             } catch (e) {
                 // Le joueur a fermé le partage : rien de plus.
@@ -1432,11 +1455,11 @@ function EndCard({
             }
         }
         try {
-            await navigator.clipboard.writeText(text);
-            toast(t("daily.copied"), "good");
+            if (await shareNative(shareText)) return;
         } catch {
-            toast(text, "info");
+            // Le partage d'Android a échoué : le message est copié.
         }
+        await copyText();
     };
     const nextStar = game.starsAt.find((x) => game.score < x);
     /* Les rayons tournent autour du titre, où qu'il tombe : on mesure le

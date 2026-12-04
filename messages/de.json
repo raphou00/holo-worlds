@@ -9,6 +9,9 @@
             "saveLabel": "Mein Spiel sichern: ein Konto erstellen",
             "saveTip": "Mein Spiel sichern",
             "save": "Sichern"
+        },
+        "meta": {
+            "description": "Ein kostenloses Puzzlespiel: Verbinde Früchte, Süßigkeiten und Schätze in 20 Welten. Ohne Konto, nichts zu kaufen."
         }
     },
     "app": {
@@ -261,16 +264,16 @@
             "label": "Spielfeld",
             "level": "Level {n}",
             "first": "{goal} Du hast {moves} Züge.",
-            "hint": "Tipp: Tausche die beiden hüpfenden Früchte.",
+            "hint": "Tipp: Tausche die beiden hüpfenden Teile.",
             "hintBtn": "{n, plural, =0 {Keine Glühbirne mehr: Schaffe ein Level, um eine zu bekommen} one {Ein Tipp (# Glühbirne)} other {Ein Tipp (# Glühbirnen)}}",
-            "nope": "Dieser Tausch verbindet keine 4 Früchte. Er kostet nichts, versuch es woanders.",
+            "nope": "Dieser Tausch verbindet keine 4 gleichen Teile. Er kostet nichts, versuch es woanders.",
             "cage": "Im Käfig",
             "crate": "Holzkiste",
-            "blocked": "Früchte im Käfig und Kisten bewegen sich nicht: Verschmelze direkt daneben, um sie zu befreien.",
+            "blocked": "Teile im Käfig und Kisten bewegen sich nicht: Verbinde direkt daneben, um sie zu befreien.",
             "chain": "Kettenreaktion ×{n}",
             "extra": "+1 Zug!",
-            "nothingLit": "Kein Feld leuchtet: Der goldene Apfel hatte nichts auszuzahlen.",
-            "shuffled": "Kein Tausch mehr: Die Früchte werden gemischt.",
+            "nothingLit": "Kein Feld leuchtet: Der Bonus hatte nichts auszuzahlen.",
+            "shuffled": "Kein Tausch mehr: Die Teile werden gemischt.",
             "endGreat": "Level geschafft!",
             "endAlmost": "Fast geschafft!",
             "endWonKicker": "Level {n}",
@@ -323,7 +326,7 @@
             "movesLeft": "{n, plural, =0 {Keine Züge mehr} one {Noch # Zug} other {Noch # Züge}}",
             "bonusFlash": "Bonus! +{xp} XP",
             "goalText": {
-                "xp": "Hole {n} XP.",
+                "xp": "Hol dir {n} XP.",
                 "fruit": "Sammle {n} × {fruit}.",
                 "crates": "Zerbrich {n} Kisten.",
                 "cages": "Öffne {n} Käfige."
@@ -350,8 +353,8 @@
                     "2": "Silbermedaille!",
                     "3": "Goldmedaille!"
                 },
-                "record": "Dein Rekord heute! Die Aufgabe bleibt bis Mitternacht gleich: Spiel sie so oft du willst.",
-                "best": "Dein Rekord heute: {xp} XP. Die Aufgabe bleibt bis Mitternacht gleich: Spiel sie so oft du willst.",
+                "record": "Dein Rekord heute! Die Aufgabe bleibt bis Mitternacht gleich: Spiel sie, so oft du willst.",
+                "best": "Dein Rekord heute: {xp} XP. Die Aufgabe bleibt bis Mitternacht gleich: Spiel sie, so oft du willst.",
                 "again": "Aufgabe nochmal spielen",
                 "share": "Holo Worlds · Aufgabe vom {day}: {xp} XP {stars}",
                 "shareBtn": "Punkte teilen",
@@ -362,10 +365,11 @@
             "shareBtn": "Teilen",
             "madeItem": "Bonus: {item}!",
             "firedItem": {
-                "basket": "{item} sprengt alles ringsum!",
-                "dragon": "{item} holt eine ganze Sorte!",
-                "gold": "{item} startet den Bonus!"
-            }
+                "basket": "{item}: Alles ringsum fliegt weg!",
+                "dragon": "{item}: Eine ganze Sorte verschwindet!",
+                "gold": "{item}: Der Bonus startet!"
+            },
+            "shareInvite": "Spiel mit, es ist gratis!"
         },
         "lobby": {
             "label": "Spielmenü",

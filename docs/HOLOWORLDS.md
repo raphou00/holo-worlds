@@ -101,11 +101,11 @@ Règles : `src/lib/game/cascade.js`. Réglages : `src/lib/game/content/cascade.j
 
 ## Les mondes
 
-`WORLDS` et `worldOf(n)` dans `content/cascade.js` : tous les **20 niveaux**,
+`WORLDS` et `worldOf(n)` dans `content/cascade.js` : tous les **10 niveaux**,
 le plateau change d'objets. Il y a un monde par série de la collection, les
 **20** (Fruits, Bonbons, Océan, Espace, Jouets, Animaux, Goûter, Jardin,
 Plage, Hiver, École, Musique, Sport, Peluches, Dinosaures, Véhicules,
-Cuisine, Arts plastiques, Contes et magie, Trésors : 400 niveaux), puis on
+Cuisine, Arts plastiques, Contes et magie, Trésors : 200 niveaux), puis on
 repart des fruits. Six objets par monde, parmi les moins rares de la série,
 choisis pour ne pas se confondre (couleur et silhouette). **Les trois objets
 les plus rares de la série sont les trois bonus du monde** (idée de Raphaël,
@@ -118,7 +118,7 @@ ne change pas d'un monde à l'autre. L'icône d'un monde est
 `art/future/badge-<série>.webp`.
 
 **La carte** (`views/Map.tsx`) montre les mondes ouverts et le suivant
-(fermé), chacun avec son chemin de 20 niveaux, les étoiles de chaque niveau
+(fermé), chacun avec son chemin de 10 niveaux, les étoiles de chaque niveau
 réussi et le niveau en cours qui bat. Toucher un niveau réussi le rejoue ;
 une partie en cours d'un autre niveau est alors abandonnée, sans rien perdre.
 
@@ -137,8 +137,24 @@ un bouton « Rejouer », le bilan propose « Rejouer le défi ». 15 coups, pas 
 partie : on garde l'XP. Médailles bronze, argent, or à 1 ; 1,4 ; 1,8 fois
 l'XP de référence du niveau 12 (dans les étoiles de la partie). Les objets
 viennent d'un monde qui change chaque jour. Le bilan propose de **partager**
-le score (le partage du téléphone, sinon une copie). Le défi ne fait pas
-avancer les niveaux.
+le score. Le défi ne fait pas avancer les niveaux.
+
+**Le partage** (défi du jour et niveau réussi, 4 décembre 2026) : un
+**message texte**, sans image : le score, les étoiles (ou les médailles),
+« Viens jouer, c'est gratuit ! » et l'adresse du jeu (`SITE_URL` dans
+`src/lib/site.ts`, https://holo-worlds.vercel.app), dont la messagerie fait
+un lien. Une image du score a été essayée le même jour puis retirée :
+WhatsApp laissait tomber le texte, donc le lien, dès qu'une image partait
+avec. **L'aperçu sous le lien** vient du site, comme pour les jeux mobiles :
+balises Open Graph et Twitter dans `src/app/layout.tsx`, bannière
+`public/og.jpg` (1200 × 630 : le décor des mondes généré par Gemini, sans
+lettres, et le vrai logo posé dessus), le nom et une phrase
+(`shell.meta.description`, en anglais, la langue par défaut : une page
+statique n'en a qu'une). Les messageries gardent l'aperçu en cache : une
+nouvelle bannière prend un nouveau nom de fichier. Le partage du navigateur
+(`navigator.share`) d'abord ; dans l'app Android, dont la WebView ne l'a pas,
+celui de Capacitor (`shareNative`, `native.ts`) ; sinon le message est
+copié.
 
 ### Mesure
 

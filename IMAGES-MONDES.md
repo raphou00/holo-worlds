@@ -1,6 +1,6 @@
 # Images des mondes à générer
 
-Raphaël, le 1er décembre 2026 : chaque monde a besoin de **son fond de jeu** (derrière le plateau) et de **son fond de carte** (derrière le chemin de ses 20 niveaux), avec des éléments de son thème. Il y a 20 mondes, donc 40 images.
+Raphaël, le 1er décembre 2026 : chaque monde a besoin de **son fond de jeu** (derrière le plateau) et de **son fond de carte** (derrière le chemin de ses 10 niveaux), avec des éléments de son thème. Il y a 20 mondes, donc 40 images.
 
 ## Comment faire
 
@@ -22,7 +22,7 @@ Négatif commun : `realistic, photorealistic, dark, gritty, scary, blurry subjec
 
 ## Les 20 mondes
 
-### 1. Fruits (`fruits`), niveaux 1 à 20
+### 1. Fruits (`fruits`), niveaux 1 à 10
 
 **Fond de jeu**, `art/worlds/play-fruits.webp`
 
@@ -36,7 +36,7 @@ A sunny orchard seen from the ground: rounded cartoon fruit trees heavy with red
 A bird's-eye cartoon landscape of a sunny fruit orchard: a winding light sandy path snaking from the bottom to the top through rows of round fruit trees, a little wooden fruit stand, wicker baskets of apples, a small pond, a red barn at the top, strawberry patches and a watermelon field along the edges. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 2. Bonbons (`sweets`), niveaux 21 à 40
+### 2. Bonbons (`sweets`), niveaux 11 à 20
 
 **Fond de jeu**, `art/worlds/play-sweets.webp`
 
@@ -50,7 +50,7 @@ A candy land seen from the ground: giant swirl lollipops and candy cane trees fr
 A bird's-eye cartoon candy land: a winding path of pastel candy tiles snaking from bottom to top, gumdrop hills, giant lollipops, a chocolate river with a wafer bridge, a gingerbread village, cupcake houses and a frosted castle at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 3. Océan (`ocean`), niveaux 41 à 60
+### 3. Océan (`ocean`), niveaux 21 à 30
 
 **Fond de jeu**, `art/worlds/play-ocean.webp`
 
@@ -64,7 +64,7 @@ An underwater lagoon seen from the sea floor: colorful coral reefs and swaying s
 A bird's-eye cartoon tropical sea: a winding path of light sandbars and stepping stones snaking from bottom to top through turquoise water, coral reefs, a small lighthouse island, a sunken pirate ship, sea turtles and a whale tail in the deep blue at the edges. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 4. Espace (`space`), niveaux 61 à 80
+### 4. Espace (`space`), niveaux 31 à 40
 
 **Fond de jeu**, `art/worlds/play-space.webp`
 
@@ -78,7 +78,7 @@ Outer space seen from a small moon: a deep blue and purple starry sky with soft 
 A bird's-eye cartoon outer space map: a winding glowing star trail snaking from bottom to top between floating planets, a rocket launch pad on a small moon at the bottom, asteroids, a ringed planet, a space station and a swirling nebula at the top, deep blue and purple background with stars. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 5. Jouets (`toys`), niveaux 81 à 100
+### 5. Jouets (`toys`), niveaux 41 à 50
 
 **Fond de jeu**, `art/worlds/play-toys.webp`
 
@@ -92,7 +92,7 @@ A cozy toy room seen from the floor: tall shelves of colorful toys, building blo
 A bird's-eye cartoon toy land on a playroom floor: a winding wooden toy train track snaking from bottom to top, building block towers, a toy town with little houses, a spinning top, a rubber duck in a tub, a toy castle at the top, a soft carpet background. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 6. Animaux (`animals`), niveaux 101 à 120
+### 6. Animaux (`animals`), niveaux 51 à 60
 
 **Fond de jeu**, `art/worlds/play-animals.webp`
 
@@ -106,7 +106,7 @@ A friendly farm meadow seen from the ground: round cartoon trees and a wooden fe
 A bird's-eye cartoon animal park: a winding dirt path snaking from bottom to top through green meadows, a red barn, a duck pond, a small forest, wooden fences, a little savanna area with acacia trees and a jungle at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 7. Goûter (`snacks`), niveaux 121 à 140
+### 7. Goûter (`snacks`), niveaux 61 à 70
 
 **Fond de jeu**, `art/worlds/play-snacks.webp`
 
@@ -120,7 +120,7 @@ A sunny picnic park seen from the ground: leafy cartoon trees framing the left a
 A bird's-eye cartoon snack town: a winding path of cookie and waffle tiles snaking from bottom to top, a bakery, a popcorn stand, an ice cream kiosk, picnic blankets in a park, a lemonade fountain and a big pancake hill at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 8. Jardin (`garden`), niveaux 141 à 160
+### 8. Jardin (`garden`), niveaux 71 à 80
 
 **Fond de jeu**, `art/worlds/play-garden.webp`
 
@@ -134,7 +134,7 @@ A blooming flower garden seen from the ground: tall sunflowers, rose bushes and 
 A bird's-eye cartoon flower garden: a winding stepping-stone path snaking from bottom to top through flower beds, a vegetable patch, a greenhouse, a little pond with lily pads, a beehive, a garden shed and a gazebo at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 9. Plage (`beach`), niveaux 161 à 180
+### 9. Plage (`beach`), niveaux 81 à 90
 
 **Fond de jeu**, `art/worlds/play-beach.webp`
 
@@ -148,7 +148,7 @@ A tropical beach seen from the sand: leaning palm trees framing the left and rig
 A bird's-eye cartoon tropical beach: a winding boardwalk path snaking from bottom to top along the shore, colorful beach umbrellas, sandcastles, a surf shack, palm trees, a small pier with a sailboat and a little lighthouse at the top, turquoise water along one side. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 10. Hiver (`winter`), niveaux 181 à 200
+### 10. Hiver (`winter`), niveaux 91 à 100
 
 **Fond de jeu**, `art/worlds/play-winter.webp`
 
@@ -162,7 +162,7 @@ A snowy winter forest seen from the ground: snow-covered pine trees framing the 
 A bird's-eye cartoon winter land: a winding snowy path snaking from bottom to top, snow-covered pine forests, a frozen lake with skaters' marks, a little log cabin with smoke from the chimney, a sled hill and an ice palace at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 11. École (`school`), niveaux 201 à 220
+### 11. École (`school`), niveaux 101 à 110
 
 **Fond de jeu**, `art/worlds/play-school.webp`
 
@@ -176,7 +176,7 @@ A bright classroom seen from a desk: tall bookshelves and a globe framing the le
 A bird's-eye cartoon school campus: a winding path snaking from bottom to top, a red brick school building with a clock tower, a playground with a slide, a library, a science garden, a school bus and a big observatory dome at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 12. Musique (`music`), niveaux 221 à 240
+### 12. Musique (`music`), niveaux 111 à 120
 
 **Fond de jeu**, `art/worlds/play-music.webp`
 
@@ -190,7 +190,7 @@ A festive concert stage seen from the front: red velvet curtains framing the lef
 A bird's-eye cartoon music land: a winding path shaped like piano keys snaking from bottom to top, a bandstand, a drum-shaped house, a guitar-shaped lake, floating music notes, an outdoor concert stage and an opera house at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 13. Sport (`sport`), niveaux 241 à 260
+### 13. Sport (`sport`), niveaux 121 à 130
 
 **Fond de jeu**, `art/worlds/play-sport.webp`
 
@@ -204,7 +204,7 @@ A sunny sports stadium seen from the field: colorful stadium stands with flags f
 A bird's-eye cartoon sports park: a winding running track path snaking from bottom to top, a football pitch, a basketball court, a tennis court, a skate park, a swimming pool and a big stadium with a podium at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 14. Peluches (`plush`), niveaux 261 à 280
+### 14. Peluches (`plush`), niveaux 131 à 140
 
 **Fond de jeu**, `art/worlds/play-plush.webp`
 
@@ -218,7 +218,7 @@ A soft cozy bedroom seen from a bed: plush pillows and a stitched curtain framin
 A bird's-eye cartoon plush land made of fabric: a winding stitched ribbon path snaking from bottom to top across patchwork hills, button flowers, yarn-ball trees, a pillow fort, a toy chest house and a cloud of cotton at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 15. Dinosaures (`dinos`), niveaux 281 à 300
+### 15. Dinosaures (`dinos`), niveaux 141 à 150
 
 **Fond de jeu**, `art/worlds/play-dinos.webp`
 
@@ -232,7 +232,7 @@ A prehistoric jungle seen from the ground: giant ferns and palm-like cycads fram
 A bird's-eye cartoon prehistoric valley: a winding dirt path with dinosaur footprints snaking from bottom to top, giant ferns, a lake, a nest with eggs, a fossil dig site, a waterfall and a smoking volcano at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 16. Véhicules (`vehicles`), niveaux 301 à 320
+### 16. Véhicules (`vehicles`), niveaux 151 à 160
 
 **Fond de jeu**, `art/worlds/play-vehicles.webp`
 
@@ -246,7 +246,7 @@ A cheerful little town street seen from the sidewalk: colorful toy-like houses a
 A bird's-eye cartoon toy city: a winding road snaking from bottom to top, a gas station, a fire station, a train station with rails, a harbor with boats, a small airport with a runway and a hot air balloon field at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 17. Cuisine (`kitchen`), niveaux 321 à 340
+### 17. Cuisine (`kitchen`), niveaux 161 à 170
 
 **Fond de jeu**, `art/worlds/play-kitchen.webp`
 
@@ -260,7 +260,7 @@ A warm cozy kitchen seen from the counter: wooden shelves with jars and copper p
 A bird's-eye cartoon kitchen land: a winding path of checkered tiles snaking from bottom to top across a giant kitchen table, cutting boards, bowls of dough, a cupcake tray, a teapot tower, a big oven and a chef's market at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 18. Arts plastiques (`crafts`), niveaux 341 à 360
+### 18. Arts plastiques (`crafts`), niveaux 171 à 180
 
 **Fond de jeu**, `art/worlds/play-crafts.webp`
 
@@ -274,7 +274,7 @@ A bright art studio seen from a table: easels with colorful paintings and paint 
 A bird's-eye cartoon art land: a winding rainbow paint-stroke path snaking from bottom to top, paint pot lakes, crayon trees, paper origami houses, a clay village, yarn hills and a giant easel at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 19. Contes et magie (`magic`), niveaux 361 à 380
+### 19. Contes et magie (`magic`), niveaux 181 à 190
 
 **Fond de jeu**, `art/worlds/play-magic.webp`
 
@@ -288,7 +288,7 @@ An enchanted fairy forest seen from the ground: twisted magical trees with glowi
 A bird's-eye cartoon fairy-tale kingdom: a winding sparkling path snaking from bottom to top, an enchanted forest, a wizard tower, a fairy village of mushroom houses, a rainbow bridge over a river and a pink fairy-tale castle at the top. Premium polished casual mobile game art, the finish of the world map of a top-grossing match-3 game, stylized 3D cartoon seen from high above at a slight angle, glossy rounded shapes, smooth soft gradients, rich saturated colors, warm sunlight from the top left, perfectly crisp clean edges, vector-clean finish, no sketch lines, no texture noise, no grain. Generic design, no brand. No text, no letters, no numbers, no logos, no signs, no watermark, no characters, no people. Tall vertical image; the path is wide, calm and light-colored, running mostly through the middle third, so that round level buttons can sit on top of it and stay readable; landmarks and decorations along the left and right edges; the top and bottom edges blend softly into plain matching ground so several images can be stacked.
 ```
 
-### 20. Trésors (`treasure`), niveaux 381 à 400
+### 20. Trésors (`treasure`), niveaux 191 à 200
 
 **Fond de jeu**, `art/worlds/play-treasure.webp`
 

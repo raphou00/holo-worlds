@@ -5,11 +5,14 @@ un fond de carte par monde, 40 images. Prompts et marche à suivre dans
 [`IMAGES-MONDES.md`](IMAGES-MONDES.md) (`content/worlds-art.json`, sortie
 `art/worlds/`). Le code les charge déjà dès qu'ils existent.
 
-**Nouveau aussi : le logo « HOLO WORLDS »** (le jeu change de nom). Même
-prompt qu'avant avec le nouveau mot, dans `content/ui-art.json` (entrée du
-logo) : il sort dans `art/ui/logo.webp`. Ensuite, `scripts/art/finish_holo.py`
-refait l'écran de lancement et l'image Google Play avec lui. L'icône (des
-fruits) peut rester, ou montrer plusieurs mondes : à toi de voir.
+**Le logo « HOLO WORLDS » est fait** (4 décembre 2026, `art/ui/logo.webp`) :
+généré avec Gemini (`gemini-3-pro-image`), l'ancien logo Holo Fruits et
+l'icône en modèles, « HOLO » holographique, « WORLDS » doré, une planète à
+la place du O ; détouré, trous des lettres compris. L'écran de lancement
+natif est refait avec lui (`scripts/art/finish_holo.py lancement`). Reste
+l'image Google Play (`finish_holo.py play`) : elle part du rendu
+`art-review/final/feature.webp`, resté sur le PC. L'icône (des fruits) peut
+rester, ou montrer plusieurs mondes : à toi de voir.
 
 Le reste : tout ce qui était demandé ici a été généré le
 30 novembre 2026 et branché : prompts dans `content/holo-art.json`, finitions

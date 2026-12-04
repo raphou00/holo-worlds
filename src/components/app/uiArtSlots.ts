@@ -15,7 +15,9 @@ import { WORLDS } from "@/lib/game/content/cascade.js";
    partie de ce monde (Cascade.tsx pose --art-play-world), --art-map-<monde>
    derrière le chemin de ses niveaux sur la carte (Map.tsx). Le fond de jeu
    des fruits reprend la clairière d'avant tant qu'il n'a pas le sien. La
-   carte empile ses images vers le bas (repeat-y). */
+   carte montre l'image entière une seule fois, étirée sur sa boîte, qui a
+   ses proportions (.map-path) : les boutons des niveaux y sont placés en
+   pour cent de l'image (worldPaths.ts). */
 const WORLD_SLOTS: [string, string[], string][] = WORLDS.list.flatMap(
     (w: { id: string }) => [
         [
@@ -29,7 +31,7 @@ const WORLD_SLOTS: [string, string[], string][] = WORLDS.list.flatMap(
         [
             `--art-map-${w.id}`,
             [`worlds/map-${w.id}`],
-            "center top / 100% auto repeat-y",
+            "center / 100% 100% no-repeat",
         ] as [string, string[], string],
     ]
 );
